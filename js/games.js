@@ -36,7 +36,7 @@ export async function ready() {
   SKILLS.frise_rois = "🏰 Rois de France — frise";
   SKILLS.date_rois = "🏰 Rois de France — dates";
 
-  const roisFranceCards = data.cache.roisFrance.map((r) => ({ id: r.id, label: r.label, year: r.debut, fin: r.fin }));
+  const roisFranceCards = data.cache.roisFrance.map((r) => ({ id: r.id, label: r.label, year: r.debut, fin: r.fin, img: r.img }));
   roisFranceCards.forEach((c) => (ITEMS[c.id] = c.label));
 
   GAMES.push(

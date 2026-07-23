@@ -63,7 +63,7 @@ export function createDateGame({ key, title, sub, skill, cards, noun = "" }) {
       skill,
       item: card.id,
       prompt: `Quelle est la période ${noun ? noun + " " : ""}<b>${card.label}</b> ?`,
-      stimulus: { kind: "text" },
+      stimulus: card.img ? { kind: "image", value: card.img } : { kind: "text" },
       options,
       correct: card.id,
       correctLabel: periodLabel(card),

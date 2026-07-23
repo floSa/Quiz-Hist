@@ -63,7 +63,7 @@ connaissances faibles/en retard via `srs.weight`) et les derniers items posés
   skill:   "cle_competence",      // préfixe srs, ex. "date", "personnage"
   item:    "identifiant_item",    // la connaissance suivie, ex. "revolution_francaise"
   prompt:  "Énoncé de la question",
-  stimulus: { kind: "text" } | { kind: "image", value: "url_ou_chemin" },
+  stimulus: { kind: "text" } | { kind: "image", value: "chemin_relatif" },  // ex. un portrait
   options: [{ id, label }, ...], // QCM, 2 à 4 propositions
   correct: "id_de_la_bonne_option",
   explain: "précision optionnelle affichée après la réponse",

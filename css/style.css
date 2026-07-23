@@ -74,11 +74,12 @@ h3 { margin: 0 0 8px; font-size: 0.95rem; color: var(--muted); }
 .prompt { font-size: 1.4rem; margin: 8px 0; min-height: 1.6rem; text-align: center; }
 .prompt b { color: #fff; }
 
-/* zone de stimulus optionnelle (image) */
-.stim { display: flex; flex-direction: column; align-items: center; }
+/* zone de stimulus optionnelle (image : portrait, illustration…) */
+.stim { display: flex; flex-direction: column; align-items: center; margin: 8px 0; }
 .stim-image {
-  width: 100%; height: auto; max-height: 55vh; object-fit: contain;
+  width: auto; max-width: 100%; height: auto; max-height: 40vh; object-fit: contain;
   border-radius: 8px; box-shadow: 0 6px 24px rgba(0,0,0,0.5);
+  background: var(--panel2);
 }
 
 /* ---------- Options ---------- */
@@ -135,6 +136,7 @@ h3 { margin: 0 0 8px; font-size: 0.95rem; color: var(--muted); }
 .l-table td { padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
 .l-table tbody tr:hover { background: var(--panel); }
 .l-name { font-weight: 600; }
+.l-portrait { width: 48px; height: 60px; object-fit: cover; border-radius: 6px; display: block; background: var(--panel2); box-shadow: 0 0 0 1px var(--line); }
 
 /* volets repliables */
 .l-group { margin-bottom: 10px; }

@@ -93,7 +93,7 @@ export function createTimelineGame({ key, title, sub, skill, cards }) {
       skill,
       item: card.id,
       prompt: `Place « <b>${card.label}</b> » sur la frise.`,
-      stimulus: { kind: "text" },
+      stimulus: card.img ? { kind: "image", value: card.img } : { kind: "text" },
       options: shown.map((g) => ({ id: String(g.index), label: g.label })),
       correct: String(correctIndex),
       correctLabel: gaps[correctIndex].label,

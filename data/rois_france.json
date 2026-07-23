@@ -1,43 +1,330 @@
 [
-  { "id": "clovis-i", "label": "Clovis Ier", "dynastie": "Mérovingiens", "debut": 481, "fin": 511 },
-  { "id": "dagobert-i", "label": "Dagobert Ier", "dynastie": "Mérovingiens", "debut": 629, "fin": 639 },
-  { "id": "pepin-le-bref", "label": "Pépin le Bref", "dynastie": "Carolingiens", "debut": 751, "fin": 768 },
-  { "id": "charlemagne", "label": "Charlemagne", "dynastie": "Carolingiens", "debut": 768, "fin": 814 },
-  { "id": "louis-i-le-pieux", "label": "Louis Ier le Pieux", "dynastie": "Carolingiens", "debut": 814, "fin": 840 },
-  { "id": "charles-ii-le-chauve", "label": "Charles II le Chauve", "dynastie": "Carolingiens", "debut": 843, "fin": 877 },
-  { "id": "hugues-capet", "label": "Hugues Capet", "dynastie": "Capétiens directs", "debut": 987, "fin": 996 },
-  { "id": "robert-ii-le-pieux", "label": "Robert II le Pieux", "dynastie": "Capétiens directs", "debut": 996, "fin": 1031 },
-  { "id": "henri-i", "label": "Henri Ier", "dynastie": "Capétiens directs", "debut": 1031, "fin": 1060 },
-  { "id": "philippe-i", "label": "Philippe Ier", "dynastie": "Capétiens directs", "debut": 1060, "fin": 1108 },
-  { "id": "louis-vi-le-gros", "label": "Louis VI le Gros", "dynastie": "Capétiens directs", "debut": 1108, "fin": 1137 },
-  { "id": "louis-vii-le-jeune", "label": "Louis VII le Jeune", "dynastie": "Capétiens directs", "debut": 1137, "fin": 1180 },
-  { "id": "philippe-ii-auguste", "label": "Philippe II Auguste", "dynastie": "Capétiens directs", "debut": 1180, "fin": 1223 },
-  { "id": "louis-viii-le-lion", "label": "Louis VIII le Lion", "dynastie": "Capétiens directs", "debut": 1223, "fin": 1226 },
-  { "id": "louis-ix-saint-louis", "label": "Louis IX (Saint Louis)", "dynastie": "Capétiens directs", "debut": 1226, "fin": 1270 },
-  { "id": "philippe-iii-le-hardi", "label": "Philippe III le Hardi", "dynastie": "Capétiens directs", "debut": 1270, "fin": 1285 },
-  { "id": "philippe-iv-le-bel", "label": "Philippe IV le Bel", "dynastie": "Capétiens directs", "debut": 1285, "fin": 1314 },
-  { "id": "louis-x-le-hutin", "label": "Louis X le Hutin", "dynastie": "Capétiens directs", "debut": 1314, "fin": 1316 },
-  { "id": "philippe-v-le-long", "label": "Philippe V le Long", "dynastie": "Capétiens directs", "debut": 1316, "fin": 1322 },
-  { "id": "charles-iv-le-bel", "label": "Charles IV le Bel", "dynastie": "Capétiens directs", "debut": 1322, "fin": 1328 },
-  { "id": "philippe-vi", "label": "Philippe VI", "dynastie": "Valois", "debut": 1328, "fin": 1350 },
-  { "id": "jean-ii-le-bon", "label": "Jean II le Bon", "dynastie": "Valois", "debut": 1350, "fin": 1364 },
-  { "id": "charles-v-le-sage", "label": "Charles V le Sage", "dynastie": "Valois", "debut": 1364, "fin": 1380 },
-  { "id": "charles-vi", "label": "Charles VI", "dynastie": "Valois", "debut": 1380, "fin": 1422 },
-  { "id": "charles-vii", "label": "Charles VII", "dynastie": "Valois", "debut": 1422, "fin": 1461 },
-  { "id": "louis-xi", "label": "Louis XI", "dynastie": "Valois", "debut": 1461, "fin": 1483 },
-  { "id": "charles-viii", "label": "Charles VIII", "dynastie": "Valois", "debut": 1483, "fin": 1498 },
-  { "id": "louis-xii", "label": "Louis XII", "dynastie": "Valois", "debut": 1498, "fin": 1515 },
-  { "id": "francois-i", "label": "François Ier", "dynastie": "Valois", "debut": 1515, "fin": 1547 },
-  { "id": "henri-ii", "label": "Henri II", "dynastie": "Valois", "debut": 1547, "fin": 1559 },
-  { "id": "francois-ii", "label": "François II", "dynastie": "Valois", "debut": 1559, "fin": 1560 },
-  { "id": "charles-ix", "label": "Charles IX", "dynastie": "Valois", "debut": 1560, "fin": 1574 },
-  { "id": "henri-iii", "label": "Henri III", "dynastie": "Valois", "debut": 1574, "fin": 1589 },
-  { "id": "henri-iv", "label": "Henri IV", "dynastie": "Bourbons", "debut": 1589, "fin": 1610 },
-  { "id": "louis-xiii", "label": "Louis XIII", "dynastie": "Bourbons", "debut": 1610, "fin": 1643 },
-  { "id": "louis-xiv", "label": "Louis XIV", "dynastie": "Bourbons", "debut": 1643, "fin": 1715 },
-  { "id": "louis-xv", "label": "Louis XV", "dynastie": "Bourbons", "debut": 1715, "fin": 1774 },
-  { "id": "louis-xvi", "label": "Louis XVI", "dynastie": "Bourbons", "debut": 1774, "fin": 1792 },
-  { "id": "louis-xviii", "label": "Louis XVIII", "dynastie": "Bourbons (Restauration)", "debut": 1814, "fin": 1824 },
-  { "id": "charles-x", "label": "Charles X", "dynastie": "Bourbons (Restauration)", "debut": 1824, "fin": 1830 },
-  { "id": "louis-philippe-i", "label": "Louis-Philippe Ier", "dynastie": "Maison d'Orléans", "debut": 1830, "fin": 1848 }
+  {
+    "id": "clovis-i",
+    "label": "Clovis Ier",
+    "dynastie": "Mérovingiens",
+    "debut": 481,
+    "fin": 511,
+    "img": "data/portraits/clovis-i.jpg"
+  },
+  {
+    "id": "dagobert-i",
+    "label": "Dagobert Ier",
+    "dynastie": "Mérovingiens",
+    "debut": 629,
+    "fin": 639,
+    "img": "data/portraits/dagobert-i.jpg"
+  },
+  {
+    "id": "pepin-le-bref",
+    "label": "Pépin le Bref",
+    "dynastie": "Carolingiens",
+    "debut": 751,
+    "fin": 768,
+    "img": "data/portraits/pepin-le-bref.jpg"
+  },
+  {
+    "id": "charlemagne",
+    "label": "Charlemagne",
+    "dynastie": "Carolingiens",
+    "debut": 768,
+    "fin": 814,
+    "img": "data/portraits/charlemagne.jpg"
+  },
+  {
+    "id": "louis-i-le-pieux",
+    "label": "Louis Ier le Pieux",
+    "dynastie": "Carolingiens",
+    "debut": 814,
+    "fin": 840,
+    "img": "data/portraits/louis-i-le-pieux.jpg"
+  },
+  {
+    "id": "charles-ii-le-chauve",
+    "label": "Charles II le Chauve",
+    "dynastie": "Carolingiens",
+    "debut": 843,
+    "fin": 877,
+    "img": "data/portraits/charles-ii-le-chauve.jpg"
+  },
+  {
+    "id": "hugues-capet",
+    "label": "Hugues Capet",
+    "dynastie": "Capétiens directs",
+    "debut": 987,
+    "fin": 996,
+    "img": "data/portraits/hugues-capet.jpg"
+  },
+  {
+    "id": "robert-ii-le-pieux",
+    "label": "Robert II le Pieux",
+    "dynastie": "Capétiens directs",
+    "debut": 996,
+    "fin": 1031,
+    "img": "data/portraits/robert-ii-le-pieux.jpg"
+  },
+  {
+    "id": "henri-i",
+    "label": "Henri Ier",
+    "dynastie": "Capétiens directs",
+    "debut": 1031,
+    "fin": 1060,
+    "img": "data/portraits/henri-i.jpg"
+  },
+  {
+    "id": "philippe-i",
+    "label": "Philippe Ier",
+    "dynastie": "Capétiens directs",
+    "debut": 1060,
+    "fin": 1108,
+    "img": "data/portraits/philippe-i.jpg"
+  },
+  {
+    "id": "louis-vi-le-gros",
+    "label": "Louis VI le Gros",
+    "dynastie": "Capétiens directs",
+    "debut": 1108,
+    "fin": 1137,
+    "img": "data/portraits/louis-vi-le-gros.jpg"
+  },
+  {
+    "id": "louis-vii-le-jeune",
+    "label": "Louis VII le Jeune",
+    "dynastie": "Capétiens directs",
+    "debut": 1137,
+    "fin": 1180,
+    "img": "data/portraits/louis-vii-le-jeune.jpg"
+  },
+  {
+    "id": "philippe-ii-auguste",
+    "label": "Philippe II Auguste",
+    "dynastie": "Capétiens directs",
+    "debut": 1180,
+    "fin": 1223,
+    "img": "data/portraits/philippe-ii-auguste.jpg"
+  },
+  {
+    "id": "louis-viii-le-lion",
+    "label": "Louis VIII le Lion",
+    "dynastie": "Capétiens directs",
+    "debut": 1223,
+    "fin": 1226,
+    "img": "data/portraits/louis-viii-le-lion.jpg"
+  },
+  {
+    "id": "louis-ix-saint-louis",
+    "label": "Louis IX (Saint Louis)",
+    "dynastie": "Capétiens directs",
+    "debut": 1226,
+    "fin": 1270,
+    "img": "data/portraits/louis-ix-saint-louis.jpg"
+  },
+  {
+    "id": "philippe-iii-le-hardi",
+    "label": "Philippe III le Hardi",
+    "dynastie": "Capétiens directs",
+    "debut": 1270,
+    "fin": 1285,
+    "img": "data/portraits/philippe-iii-le-hardi.jpg"
+  },
+  {
+    "id": "philippe-iv-le-bel",
+    "label": "Philippe IV le Bel",
+    "dynastie": "Capétiens directs",
+    "debut": 1285,
+    "fin": 1314,
+    "img": "data/portraits/philippe-iv-le-bel.jpg"
+  },
+  {
+    "id": "louis-x-le-hutin",
+    "label": "Louis X le Hutin",
+    "dynastie": "Capétiens directs",
+    "debut": 1314,
+    "fin": 1316,
+    "img": "data/portraits/louis-x-le-hutin.jpg"
+  },
+  {
+    "id": "philippe-v-le-long",
+    "label": "Philippe V le Long",
+    "dynastie": "Capétiens directs",
+    "debut": 1316,
+    "fin": 1322,
+    "img": "data/portraits/philippe-v-le-long.jpg"
+  },
+  {
+    "id": "charles-iv-le-bel",
+    "label": "Charles IV le Bel",
+    "dynastie": "Capétiens directs",
+    "debut": 1322,
+    "fin": 1328,
+    "img": "data/portraits/charles-iv-le-bel.jpg"
+  },
+  {
+    "id": "philippe-vi",
+    "label": "Philippe VI",
+    "dynastie": "Valois",
+    "debut": 1328,
+    "fin": 1350,
+    "img": "data/portraits/philippe-vi.jpg"
+  },
+  {
+    "id": "jean-ii-le-bon",
+    "label": "Jean II le Bon",
+    "dynastie": "Valois",
+    "debut": 1350,
+    "fin": 1364,
+    "img": "data/portraits/jean-ii-le-bon.jpg"
+  },
+  {
+    "id": "charles-v-le-sage",
+    "label": "Charles V le Sage",
+    "dynastie": "Valois",
+    "debut": 1364,
+    "fin": 1380,
+    "img": "data/portraits/charles-v-le-sage.jpg"
+  },
+  {
+    "id": "charles-vi",
+    "label": "Charles VI",
+    "dynastie": "Valois",
+    "debut": 1380,
+    "fin": 1422,
+    "img": "data/portraits/charles-vi.jpg"
+  },
+  {
+    "id": "charles-vii",
+    "label": "Charles VII",
+    "dynastie": "Valois",
+    "debut": 1422,
+    "fin": 1461,
+    "img": "data/portraits/charles-vii.jpg"
+  },
+  {
+    "id": "louis-xi",
+    "label": "Louis XI",
+    "dynastie": "Valois",
+    "debut": 1461,
+    "fin": 1483,
+    "img": "data/portraits/louis-xi.jpg"
+  },
+  {
+    "id": "charles-viii",
+    "label": "Charles VIII",
+    "dynastie": "Valois",
+    "debut": 1483,
+    "fin": 1498,
+    "img": "data/portraits/charles-viii.jpg"
+  },
+  {
+    "id": "louis-xii",
+    "label": "Louis XII",
+    "dynastie": "Valois",
+    "debut": 1498,
+    "fin": 1515,
+    "img": "data/portraits/louis-xii.jpg"
+  },
+  {
+    "id": "francois-i",
+    "label": "François Ier",
+    "dynastie": "Valois",
+    "debut": 1515,
+    "fin": 1547,
+    "img": "data/portraits/francois-i.jpg"
+  },
+  {
+    "id": "henri-ii",
+    "label": "Henri II",
+    "dynastie": "Valois",
+    "debut": 1547,
+    "fin": 1559,
+    "img": "data/portraits/henri-ii.jpg"
+  },
+  {
+    "id": "francois-ii",
+    "label": "François II",
+    "dynastie": "Valois",
+    "debut": 1559,
+    "fin": 1560,
+    "img": "data/portraits/francois-ii.jpg"
+  },
+  {
+    "id": "charles-ix",
+    "label": "Charles IX",
+    "dynastie": "Valois",
+    "debut": 1560,
+    "fin": 1574,
+    "img": "data/portraits/charles-ix.jpg"
+  },
+  {
+    "id": "henri-iii",
+    "label": "Henri III",
+    "dynastie": "Valois",
+    "debut": 1574,
+    "fin": 1589,
+    "img": "data/portraits/henri-iii.jpg"
+  },
+  {
+    "id": "henri-iv",
+    "label": "Henri IV",
+    "dynastie": "Bourbons",
+    "debut": 1589,
+    "fin": 1610,
+    "img": "data/portraits/henri-iv.jpg"
+  },
+  {
+    "id": "louis-xiii",
+    "label": "Louis XIII",
+    "dynastie": "Bourbons",
+    "debut": 1610,
+    "fin": 1643,
+    "img": "data/portraits/louis-xiii.jpg"
+  },
+  {
+    "id": "louis-xiv",
+    "label": "Louis XIV",
+    "dynastie": "Bourbons",
+    "debut": 1643,
+    "fin": 1715,
+    "img": "data/portraits/louis-xiv.jpg"
+  },
+  {
+    "id": "louis-xv",
+    "label": "Louis XV",
+    "dynastie": "Bourbons",
+    "debut": 1715,
+    "fin": 1774,
+    "img": "data/portraits/louis-xv.jpg"
+  },
+  {
+    "id": "louis-xvi",
+    "label": "Louis XVI",
+    "dynastie": "Bourbons",
+    "debut": 1774,
+    "fin": 1792,
+    "img": "data/portraits/louis-xvi.jpg"
+  },
+  {
+    "id": "louis-xviii",
+    "label": "Louis XVIII",
+    "dynastie": "Bourbons (Restauration)",
+    "debut": 1814,
+    "fin": 1824,
+    "img": "data/portraits/louis-xviii.jpg"
+  },
+  {
+    "id": "charles-x",
+    "label": "Charles X",
+    "dynastie": "Bourbons (Restauration)",
+    "debut": 1824,
+    "fin": 1830,
+    "img": "data/portraits/charles-x.jpg"
+  },
+  {
+    "id": "louis-philippe-i",
+    "label": "Louis-Philippe Ier",
+    "dynastie": "Maison d'Orléans",
+    "debut": 1830,
+    "fin": 1848,
+    "img": "data/portraits/louis-philippe-i.jpg"
+  }
 ]

@@ -23,8 +23,11 @@ python scripts/serve.py        # serveur de dev statique sans cache, port 8531
 
 | Jeu | Principe |
 |---|---|
-| 🏰 **Timeline — Rois de France** | on pioche un roi, on doit le placer entre deux rois déjà posés sur la frise (sans connaître sa date à l'avance). 41 rois, de Clovis Ier (481) à Louis-Philippe Ier (1830). |
-| 📅 **Dater les rois** | on montre un roi, on retrouve sa période de règne parmi 4 propositions. En difficile, les leurres sont les règnes immédiatement voisins. |
+| 🏰 **Timeline — Rois de France** | on pioche un roi (avec son portrait), on doit le placer entre deux rois déjà posés sur la frise (sans connaître sa date à l'avance). 41 rois, de Clovis Ier (481) à Louis-Philippe Ier (1830). |
+| 📅 **Dater les rois** | on montre le portrait d'un roi, on retrouve sa période de règne parmi 4 propositions. En difficile, les leurres sont les règnes immédiatement voisins. |
+
+Chaque roi est illustré par un portrait (ou, pour les souverains médiévaux dont
+aucun portrait n'existe, une pièce, un sceau ou une enluminure d'époque).
 
 D'autres paquets de cartes sont prévus pour le même moteur Timeline
 (découvertes scientifiques, personnalités historiques, grands événements),
@@ -77,16 +80,31 @@ quiz-histo/
 │   ├── games.js             catalogue des jeux (Rois de France pour l'instant)
 │   ├── learn.js               page Apprendre (tableau des rois)
 │   └── app.js                   navigation, cycle de jeu QCM, tableau de bord
-├── data/rois_france.json  cartes du jeu Timeline — Rois de France
-├── scripts/serve.py   serveur de dev statique sans cache
+├── data/
+│   ├── rois_france.json  cartes des jeux (rois + périodes + portraits)
+│   └── portraits/         un JPEG par roi (Wikimedia Commons)
+├── scripts/
+│   ├── serve.py           serveur de dev statique sans cache
+│   └── build_portraits.py récupère les portraits (Wikipédia FR / Commons)
 ├── tests/               run.mjs (srs), run_timeline.mjs, run_datequiz.mjs
 └── docs/               CADRAGE.md, ARCHITECTURE.md
 ```
+
+## Données & crédits
+
+- **Dates de règne** : liste des monarques de France (Wikipédia), 41 rois de
+  Clovis Ier à Louis-Philippe Ier (empereurs exclus).
+- **Portraits** : [Wikimedia Commons](https://commons.wikimedia.org) via l'API
+  `pageimages` de Wikipédia FR (`python scripts/build_portraits.py`). Licences
+  libres variées selon chaque fichier — voir la page correspondante sur
+  Commons. Merci aux contributeurs. À défaut de portrait (souverains
+  médiévaux), une pièce, un sceau ou une enluminure d'époque est utilisé.
 
 ## Licences & composants
 
 | Composant | Rôle | Licence |
 |---|---|---|
+| [Wikimedia Commons](https://commons.wikimedia.org) | Portraits des rois | licences libres variées (voir chaque fichier) |
 | **Ce projet** | Code applicatif | MIT — Copyright (c) 2026 floSa |
 
 > Le dépôt ne contient pas de fichier `LICENSE` : le code est destiné à être
