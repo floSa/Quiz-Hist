@@ -23,6 +23,7 @@
 // le détail par connaissance du tableau de bord).
 import * as data from "./data.js";
 import { createTimelineGame } from "./timeline.js";
+import { createDateGame } from "./datequiz.js";
 
 export const GAMES = [];
 export const SKILLS = {};
@@ -32,7 +33,8 @@ export async function ready() {
   await data.load();
 
   GAMES.length = 0;
-  SKILLS.roi_france = "🏰 Rois de France";
+  SKILLS.frise_rois = "🏰 Rois de France — frise";
+  SKILLS.date_rois = "🏰 Rois de France — dates";
 
   const roisFranceCards = data.cache.roisFrance.map((r) => ({ id: r.id, label: r.label, year: r.debut, fin: r.fin }));
   roisFranceCards.forEach((c) => (ITEMS[c.id] = c.label));
@@ -42,8 +44,16 @@ export async function ready() {
       key: "timeline_rois_france",
       title: "🏰 Rois de France",
       sub: "Timeline — place le roi sur la frise",
-      skill: "roi_france",
+      skill: "frise_rois",
       cards: roisFranceCards,
+    }),
+    createDateGame({
+      key: "date_rois_france",
+      title: "📅 Dater les rois",
+      sub: "Rois de France — retrouve la période de règne",
+      skill: "date_rois",
+      cards: roisFranceCards,
+      noun: "du règne de",
     })
   );
 }

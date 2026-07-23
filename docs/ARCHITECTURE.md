@@ -34,8 +34,9 @@ flowchart LR
 | [`js/store.js`](../js/store.js) | Persistance `localStorage` de la progression | ✅ générique |
 | [`js/settings.js`](../js/settings.js) | Difficulté globale, persistée | ✅ générique |
 | [`js/app.js`](../js/app.js) | Navigation, cycle de jeu QCM, tableau de bord | ✅ générique |
-| [`js/timeline.js`](../js/timeline.js) | Moteur du jeu Timeline (pur, testé) — voir §3 | ✅ générique, réutilisable |
-| [`js/games.js`](../js/games.js) | Catalogue des jeux (contrat documenté en tête de fichier) | 🏰 Rois de France |
+| [`js/timeline.js`](../js/timeline.js) | Moteur du jeu Timeline (pur, testé) — voir §3bis | ✅ générique, réutilisable |
+| [`js/datequiz.js`](../js/datequiz.js) | Moteur du jeu Datation (pur, testé) — voir §3ter | ✅ générique, réutilisable |
+| [`js/games.js`](../js/games.js) | Catalogue des jeux (contrat documenté en tête de fichier) | 🏰 Timeline + Datation des rois |
 | [`js/data.js`](../js/data.js) | Chargement des données de jeu (`fetch` + cache) | 🏰 charge `data/rois_france.json` |
 | [`js/learn.js`](../js/learn.js) | Page « Apprendre » (tableaux de référence) | 🏰 tableau des rois |
 
@@ -95,6 +96,16 @@ Pour ajouter une nouvelle catégorie Timeline (découvertes, personnages…) :
 adapter les données au format `{ id, label, year }` dans `games.js` et
 appeler `createTimelineGame` avec une nouvelle `skill`. Rien à toucher dans
 `timeline.js` ni `app.js`.
+
+### 3ter. Le jeu Datation
+
+[`js/datequiz.js`](../js/datequiz.js) fournit `createDateGame({ key, title,
+sub, skill, cards, noun })` : à partir des mêmes cartes `{ id, label, year,
+fin }`, il génère un QCM « quelle est la période de X ? ». Les 4 propositions
+sont des périodes de règne (triées chronologiquement) ; les 3 leurres sont
+choisis selon la difficulté — les périodes les plus éloignées en facile, les
+règnes immédiatement voisins en difficile. Se branche exactement comme le jeu
+Timeline (nouveau paquet de cartes → nouvel appel dans `games.js`).
 
 ## 4. Moteur de maîtrise (répétition espacée)
 
