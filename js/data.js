@@ -3,9 +3,15 @@ export const cache = {};
 
 const FILES = {
   roisFrance: "data/rois_france.json",
+  presidents: "data/presidents.json",
+  empereursRomains: "data/empereurs_romains.json",
   decouvertes: "data/decouvertes.json",
   evenements: "data/evenements.json",
+  batailles: "data/batailles.json",
   monuments: "data/monuments.json",
+  peinture: "data/peinture.json",
+  compositeurs: "data/compositeurs.json",
+  ecrivains: "data/ecrivains.json",
 };
 
 let loaded = null;

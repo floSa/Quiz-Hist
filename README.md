@@ -21,25 +21,32 @@ python scripts/serve.py        # serveur de dev statique sans cache, port 8531
 
 ## Les jeux
 
-Quatre **thématiques** (paquets de cartes), chacune illustrée et jouable de deux
-façons ; les rois ont en plus un jeu de règne ; une frise mélange tout.
+Dix **thématiques** (paquets de cartes), chacune illustrée et jouable de deux
+façons ; rois, présidents et empereurs ont en plus un jeu « qui régnait » ; une
+frise mélange tout.
 
 | Thématique | Cartes |
 |---|---|
 | 🏰 **Rois de France** | 41 rois, de Clovis Ier (481) à Louis-Philippe Ier (1830) |
+| 🇫🇷 **Présidents de la Ve République** | de De Gaulle à Macron |
+| 🏛️ **Empereurs romains** | 16 empereurs, d'Auguste à Théodose Ier |
 | 🔬 **Découvertes & inventions** | de l'imprimerie (1455) au Web (1989) |
 | ⚔️ **Grands événements** | de la fondation de Rome (−753) à la chute du mur de Berlin (1989) |
-| 🏛️ **Monuments & merveilles** | de la pyramide de Khéops à Burj Khalifa (dates de construction) |
+| 🛡️ **Batailles célèbres** | de Marathon (−490) au débarquement de Normandie (1944) |
+| 🕌 **Monuments & merveilles** | de la pyramide de Khéops à Burj Khalifa (construction) |
+| 🎨 **Chefs-d'œuvre de la peinture** | de Botticelli (1485) à Guernica (1937) |
+| 🎼 **Compositeurs** | de Vivaldi à Stravinsky (dates de vie) |
+| ✍️ **Écrivains** | de Cervantès à Camus (dates de vie) |
 
 | Mode de jeu | Principe |
 |---|---|
 | **Timeline** | on pioche une carte (avec son image) et on la place entre deux cartes déjà posées, sans connaître sa date à l'avance. En difficile, les positions candidates encadrent la bonne. |
 | **Dater** | on montre l'image d'une carte, on retrouve sa date/période parmi 4 propositions. En difficile, les leurres sont les dates les plus proches. |
-| 👑 **Quel roi régnait ?** | on donne une année, on trouve le souverain (rois uniquement). |
+| 👑 **Qui régnait ?** | on donne une année, on trouve la bonne personne (rois, présidents, empereurs). |
 | 🌍 **Timeline mélangée** | comme la Timeline, mais toutes catégories confondues. |
 
-Chaque carte est illustrée (portrait, gravure, photo…). Pour les rois médiévaux
-sans portrait, on utilise une pièce, un sceau ou une enluminure d'époque.
+Chaque carte est illustrée (portrait, tableau, photo, gravure…). Pour les rois
+médiévaux sans portrait, on utilise une pièce, un sceau ou une enluminure.
 
 ## Comment ça marche (le moteur, déjà en place)
 
@@ -90,12 +97,11 @@ quiz-histo/
 │   ├── learn.js              page Apprendre (sections par thème)
 │   └── app.js                 navigation, cycle de jeu QCM, tableau de bord
 ├── data/
-│   ├── rois_france.json   cartes (rois + règnes + portraits)
-│   ├── decouvertes.json   découvertes & inventions
-│   ├── evenements.json    grands événements
-│   ├── monuments.json     monuments & merveilles
+│   ├── rois_france.json   + presidents, empereurs_romains, decouvertes,
+│   │                        evenements, batailles, monuments, peinture,
+│   │                        compositeurs, ecrivains  (un paquet par thème)
 │   ├── portraits/         un JPEG par roi (Wikimedia Commons)
-│   └── images/            illustrations des autres thèmes (Commons)
+│   └── images/<thème>/    illustrations des autres thèmes (Commons)
 ├── scripts/
 │   ├── serve.py           serveur de dev statique sans cache
 │   ├── build_portraits.py récupère les portraits des rois

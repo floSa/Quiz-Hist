@@ -1,0 +1,66 @@
+[
+  {
+    "id": "de-gaulle",
+    "label": "Charles de Gaulle",
+    "year": 1959,
+    "fin": 1969,
+    "wp": "Charles de Gaulle",
+    "img": "data/images/presidents/de-gaulle.jpg"
+  },
+  {
+    "id": "pompidou",
+    "label": "Georges Pompidou",
+    "year": 1969,
+    "fin": 1974,
+    "wp": "Georges Pompidou",
+    "img": "data/images/presidents/pompidou.jpg"
+  },
+  {
+    "id": "giscard",
+    "label": "Valéry Giscard d'Estaing",
+    "year": 1974,
+    "fin": 1981,
+    "wp": "Valéry Giscard d'Estaing",
+    "img": "data/images/presidents/giscard.jpg"
+  },
+  {
+    "id": "mitterrand",
+    "label": "François Mitterrand",
+    "year": 1981,
+    "fin": 1995,
+    "wp": "François Mitterrand",
+    "img": "data/images/presidents/mitterrand.jpg"
+  },
+  {
+    "id": "chirac",
+    "label": "Jacques Chirac",
+    "year": 1995,
+    "fin": 2007,
+    "wp": "Jacques Chirac",
+    "img": "data/images/presidents/chirac.jpg"
+  },
+  {
+    "id": "sarkozy",
+    "label": "Nicolas Sarkozy",
+    "year": 2007,
+    "fin": 2012,
+    "wp": "Nicolas Sarkozy",
+    "img": "data/images/presidents/sarkozy.jpg"
+  },
+  {
+    "id": "hollande",
+    "label": "François Hollande",
+    "year": 2012,
+    "fin": 2017,
+    "wp": "François Hollande",
+    "img": "data/images/presidents/hollande.jpg"
+  },
+  {
+    "id": "macron",
+    "label": "Emmanuel Macron",
+    "year": 2017,
+    "fin": 2027,
+    "wp": "Emmanuel Macron",
+    "img": "data/images/presidents/macron.jpg"
+  }
+]

@@ -1,0 +1,112 @@
+[
+  {
+    "id": "naissance-venus",
+    "label": "La Naissance de Vénus (Botticelli)",
+    "year": 1485,
+    "wp": "La Naissance de Vénus (Botticelli)",
+    "img": "data/images/peinture/naissance-venus.jpg"
+  },
+  {
+    "id": "cene",
+    "label": "La Cène (Vinci)",
+    "year": 1498,
+    "wp": "La Cène (Léonard de Vinci)",
+    "img": "data/images/peinture/cene.jpg"
+  },
+  {
+    "id": "joconde",
+    "label": "La Joconde (Vinci)",
+    "year": 1503,
+    "wp": "La Joconde",
+    "img": "data/images/peinture/joconde.jpg"
+  },
+  {
+    "id": "ecole-athenes",
+    "label": "L'École d'Athènes (Raphaël)",
+    "year": 1511,
+    "wp": "L'École d'Athènes",
+    "img": "data/images/peinture/ecole-athenes.jpg"
+  },
+  {
+    "id": "sixtine",
+    "label": "Plafond de la chapelle Sixtine (Michel-Ange)",
+    "year": 1512,
+    "wp": "Plafond de la chapelle Sixtine",
+    "img": "data/images/peinture/sixtine.jpg"
+  },
+  {
+    "id": "ronde-nuit",
+    "label": "La Ronde de nuit (Rembrandt)",
+    "year": 1642,
+    "wp": "La Ronde de nuit",
+    "img": "data/images/peinture/ronde-nuit.jpg"
+  },
+  {
+    "id": "jeune-fille-perle",
+    "label": "La Jeune Fille à la perle (Vermeer)",
+    "year": 1665,
+    "wp": "La Jeune Fille à la perle",
+    "img": "data/images/peinture/jeune-fille-perle.jpg"
+  },
+  {
+    "id": "radeau-meduse",
+    "label": "Le Radeau de la Méduse (Géricault)",
+    "year": 1819,
+    "wp": "Le Radeau de la Méduse",
+    "img": "data/images/peinture/radeau-meduse.jpg"
+  },
+  {
+    "id": "liberte-peuple",
+    "label": "La Liberté guidant le peuple (Delacroix)",
+    "year": 1830,
+    "wp": "La Liberté guidant le peuple",
+    "img": "data/images/peinture/liberte-peuple.jpg"
+  },
+  {
+    "id": "impression-soleil",
+    "label": "Impression, soleil levant (Monet)",
+    "year": 1872,
+    "wp": "Impression, soleil levant",
+    "img": "data/images/peinture/impression-soleil.jpg"
+  },
+  {
+    "id": "grande-jatte",
+    "label": "Un dimanche à la Grande Jatte (Seurat)",
+    "year": 1886,
+    "wp": "Un dimanche après-midi à l'île de la Grande Jatte",
+    "img": "data/images/peinture/grande-jatte.jpg"
+  },
+  {
+    "id": "nuit-etoilee",
+    "label": "La Nuit étoilée (Van Gogh)",
+    "year": 1889,
+    "wp": "La Nuit étoilée",
+    "img": "data/images/peinture/nuit-etoilee.jpg"
+  },
+  {
+    "id": "le-cri",
+    "label": "Le Cri (Munch)",
+    "year": 1893,
+    "wp": "Le Cri",
+    "img": "data/images/peinture/le-cri.jpg"
+  },
+  {
+    "id": "demoiselles-avignon",
+    "label": "Les Demoiselles d'Avignon (Picasso)",
+    "year": 1907,
+    "wp": "Les Demoiselles d'Avignon"
+  },
+  {
+    "id": "persistance-memoire",
+    "label": "La Persistance de la mémoire (Dalí)",
+    "year": 1931,
+    "wp": "La Persistance de la mémoire"
+  },
+  {
+    "id": "guernica",
+    "label": "Guernica (Picasso)",
+    "year": 1937,
+    "wp": "Guernica (Picasso)",
+    "img": "data/images/peinture/guernica.jpg"
+  }
+]

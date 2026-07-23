@@ -1,0 +1,122 @@
+[
+  {
+    "id": "cervantes",
+    "label": "Miguel de Cervantès",
+    "year": 1547,
+    "fin": 1616,
+    "wp": "Miguel de Cervantès",
+    "img": "data/images/ecrivains/cervantes.jpg"
+  },
+  {
+    "id": "shakespeare",
+    "label": "William Shakespeare",
+    "year": 1564,
+    "fin": 1616,
+    "wp": "William Shakespeare",
+    "img": "data/images/ecrivains/shakespeare.jpg"
+  },
+  {
+    "id": "moliere",
+    "label": "Molière",
+    "year": 1622,
+    "fin": 1673,
+    "wp": "Molière",
+    "img": "data/images/ecrivains/moliere.jpg"
+  },
+  {
+    "id": "racine",
+    "label": "Jean Racine",
+    "year": 1639,
+    "fin": 1699,
+    "wp": "Jean Racine",
+    "img": "data/images/ecrivains/racine.jpg"
+  },
+  {
+    "id": "voltaire",
+    "label": "Voltaire",
+    "year": 1694,
+    "fin": 1778,
+    "wp": "Voltaire",
+    "img": "data/images/ecrivains/voltaire.jpg"
+  },
+  {
+    "id": "rousseau",
+    "label": "Jean-Jacques Rousseau",
+    "year": 1712,
+    "fin": 1778,
+    "wp": "Jean-Jacques Rousseau",
+    "img": "data/images/ecrivains/rousseau.jpg"
+  },
+  {
+    "id": "goethe",
+    "label": "Johann Wolfgang von Goethe",
+    "year": 1749,
+    "fin": 1832,
+    "wp": "Johann Wolfgang von Goethe",
+    "img": "data/images/ecrivains/goethe.jpg"
+  },
+  {
+    "id": "balzac",
+    "label": "Honoré de Balzac",
+    "year": 1799,
+    "fin": 1850,
+    "wp": "Honoré de Balzac",
+    "img": "data/images/ecrivains/balzac.jpg"
+  },
+  {
+    "id": "hugo",
+    "label": "Victor Hugo",
+    "year": 1802,
+    "fin": 1885,
+    "wp": "Victor Hugo",
+    "img": "data/images/ecrivains/hugo.jpg"
+  },
+  {
+    "id": "baudelaire",
+    "label": "Charles Baudelaire",
+    "year": 1821,
+    "fin": 1867,
+    "wp": "Charles Baudelaire",
+    "img": "data/images/ecrivains/baudelaire.jpg"
+  },
+  {
+    "id": "dostoievski",
+    "label": "Fiodor Dostoïevski",
+    "year": 1821,
+    "fin": 1881,
+    "wp": "Fiodor Dostoïevski",
+    "img": "data/images/ecrivains/dostoievski.jpg"
+  },
+  {
+    "id": "tolstoi",
+    "label": "Léon Tolstoï",
+    "year": 1828,
+    "fin": 1910,
+    "wp": "Léon Tolstoï",
+    "img": "data/images/ecrivains/tolstoi.jpg"
+  },
+  {
+    "id": "zola",
+    "label": "Émile Zola",
+    "year": 1840,
+    "fin": 1902,
+    "wp": "Émile Zola",
+    "img": "data/images/ecrivains/zola.jpg"
+  },
+  {
+    "id": "proust",
+    "label": "Marcel Proust",
+    "year": 1871,
+    "fin": 1922,
+    "wp": "Marcel Proust",
+    "img": "data/images/ecrivains/proust.jpg"
+  },
+  {
+    "id": "camus",
+    "label": "Albert Camus",
+    "year": 1913,
+    "fin": 1960,
+    "wp": "Albert Camus",
+    "img": "data/images/ecrivains/camus.jpg"
+  }
+]

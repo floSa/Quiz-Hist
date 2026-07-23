@@ -6,6 +6,7 @@ import * as store from "./store.js";
 import * as srs from "./srs.js";
 import * as settings from "./settings.js";
 import { pickDistractors } from "./datequiz.js";
+import { formatYear, periodLabel } from "./format.js";
 
 // --------------------------------------------------------------------------- //
 // Fonctions pures (testées dans tests/run_reign.mjs)
@@ -45,7 +46,10 @@ function pickCard(cards, state, skill, recent, rng = Math.random) {
 }
 
 // --------------------------------------------------------------------------- //
-export function createReignGame({ key, title, sub, skill, cards }) {
+// `question(yearLabel)` construit l'énoncé (défaut : formulation royale).
+export function createReignGame({ key, title, sub, skill, cards, question }) {
+  const ask = question || ((y) => `Quel souverain régnait en <b>${y}</b> ?`);
+
   function build(state, recent) {
     const card = pickCard(cards, state, skill, recent);
     let year = unambiguousYear(card);
@@ -62,12 +66,12 @@ export function createReignGame({ key, title, sub, skill, cards }) {
     return {
       skill,
       item: card.id,
-      prompt: `Quel souverain régnait en <b>${year}</b> ?`,
+      prompt: ask(formatYear(year)),
       stimulus: { kind: "text" },
       options,
       correct: card.id,
       correctLabel: card.label,
-      explain: `${card.label} a régné de ${card.year} à ${card.fin || card.year}`,
+      explain: `${card.label} : ${periodLabel(card)}`,
     };
   }
 

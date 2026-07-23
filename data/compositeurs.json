@@ -1,0 +1,122 @@
+[
+  {
+    "id": "vivaldi",
+    "label": "Antonio Vivaldi",
+    "year": 1678,
+    "fin": 1741,
+    "wp": "Antonio Vivaldi",
+    "img": "data/images/compositeurs/vivaldi.jpg"
+  },
+  {
+    "id": "bach",
+    "label": "Jean-Sébastien Bach",
+    "year": 1685,
+    "fin": 1750,
+    "wp": "Jean-Sébastien Bach",
+    "img": "data/images/compositeurs/bach.jpg"
+  },
+  {
+    "id": "haendel",
+    "label": "Georg Friedrich Haendel",
+    "year": 1685,
+    "fin": 1759,
+    "wp": "Georg Friedrich Haendel",
+    "img": "data/images/compositeurs/haendel.jpg"
+  },
+  {
+    "id": "mozart",
+    "label": "Wolfgang Amadeus Mozart",
+    "year": 1756,
+    "fin": 1791,
+    "wp": "Wolfgang Amadeus Mozart",
+    "img": "data/images/compositeurs/mozart.jpg"
+  },
+  {
+    "id": "beethoven",
+    "label": "Ludwig van Beethoven",
+    "year": 1770,
+    "fin": 1827,
+    "wp": "Ludwig van Beethoven",
+    "img": "data/images/compositeurs/beethoven.jpg"
+  },
+  {
+    "id": "schubert",
+    "label": "Franz Schubert",
+    "year": 1797,
+    "fin": 1828,
+    "wp": "Franz Schubert",
+    "img": "data/images/compositeurs/schubert.jpg"
+  },
+  {
+    "id": "chopin",
+    "label": "Frédéric Chopin",
+    "year": 1810,
+    "fin": 1849,
+    "wp": "Frédéric Chopin",
+    "img": "data/images/compositeurs/chopin.jpg"
+  },
+  {
+    "id": "liszt",
+    "label": "Franz Liszt",
+    "year": 1811,
+    "fin": 1886,
+    "wp": "Franz Liszt",
+    "img": "data/images/compositeurs/liszt.jpg"
+  },
+  {
+    "id": "verdi",
+    "label": "Giuseppe Verdi",
+    "year": 1813,
+    "fin": 1901,
+    "wp": "Giuseppe Verdi",
+    "img": "data/images/compositeurs/verdi.jpg"
+  },
+  {
+    "id": "wagner",
+    "label": "Richard Wagner",
+    "year": 1813,
+    "fin": 1883,
+    "wp": "Richard Wagner",
+    "img": "data/images/compositeurs/wagner.jpg"
+  },
+  {
+    "id": "brahms",
+    "label": "Johannes Brahms",
+    "year": 1833,
+    "fin": 1897,
+    "wp": "Johannes Brahms",
+    "img": "data/images/compositeurs/brahms.jpg"
+  },
+  {
+    "id": "tchaikovski",
+    "label": "Piotr Ilitch Tchaïkovski",
+    "year": 1840,
+    "fin": 1893,
+    "wp": "Piotr Ilitch Tchaïkovski",
+    "img": "data/images/compositeurs/tchaikovski.jpg"
+  },
+  {
+    "id": "debussy",
+    "label": "Claude Debussy",
+    "year": 1862,
+    "fin": 1918,
+    "wp": "Claude Debussy",
+    "img": "data/images/compositeurs/debussy.jpg"
+  },
+  {
+    "id": "ravel",
+    "label": "Maurice Ravel",
+    "year": 1875,
+    "fin": 1937,
+    "wp": "Maurice Ravel",
+    "img": "data/images/compositeurs/ravel.jpg"
+  },
+  {
+    "id": "stravinsky",
+    "label": "Igor Stravinsky",
+    "year": 1882,
+    "fin": 1971,
+    "wp": "Igor Stravinsky",
+    "img": "data/images/compositeurs/stravinsky.jpg"
+  }
+]

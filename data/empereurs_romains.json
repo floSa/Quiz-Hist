@@ -1,0 +1,130 @@
+[
+  {
+    "id": "auguste",
+    "label": "Auguste",
+    "year": -27,
+    "fin": 14,
+    "wp": "Auguste",
+    "img": "data/images/empereurs_romains/auguste.jpg"
+  },
+  {
+    "id": "tibere",
+    "label": "Tibère",
+    "year": 14,
+    "fin": 37,
+    "wp": "Tibère",
+    "img": "data/images/empereurs_romains/tibere.jpg"
+  },
+  {
+    "id": "caligula",
+    "label": "Caligula",
+    "year": 37,
+    "fin": 41,
+    "wp": "Caligula",
+    "img": "data/images/empereurs_romains/caligula.jpg"
+  },
+  {
+    "id": "claude",
+    "label": "Claude",
+    "year": 41,
+    "fin": 54,
+    "wp": "Claude (empereur romain)",
+    "img": "data/images/empereurs_romains/claude.jpg"
+  },
+  {
+    "id": "neron",
+    "label": "Néron",
+    "year": 54,
+    "fin": 68,
+    "wp": "Néron",
+    "img": "data/images/empereurs_romains/neron.jpg"
+  },
+  {
+    "id": "vespasien",
+    "label": "Vespasien",
+    "year": 69,
+    "fin": 79,
+    "wp": "Vespasien",
+    "img": "data/images/empereurs_romains/vespasien.jpg"
+  },
+  {
+    "id": "titus",
+    "label": "Titus",
+    "year": 79,
+    "fin": 81,
+    "wp": "Titus (empereur romain)",
+    "img": "data/images/empereurs_romains/titus.jpg"
+  },
+  {
+    "id": "domitien",
+    "label": "Domitien",
+    "year": 81,
+    "fin": 96,
+    "wp": "Domitien",
+    "img": "data/images/empereurs_romains/domitien.jpg"
+  },
+  {
+    "id": "trajan",
+    "label": "Trajan",
+    "year": 98,
+    "fin": 117,
+    "wp": "Trajan",
+    "img": "data/images/empereurs_romains/trajan.jpg"
+  },
+  {
+    "id": "hadrien",
+    "label": "Hadrien",
+    "year": 117,
+    "fin": 138,
+    "wp": "Hadrien",
+    "img": "data/images/empereurs_romains/hadrien.jpg"
+  },
+  {
+    "id": "marc-aurele",
+    "label": "Marc Aurèle",
+    "year": 161,
+    "fin": 180,
+    "wp": "Marc Aurèle",
+    "img": "data/images/empereurs_romains/marc-aurele.jpg"
+  },
+  {
+    "id": "commode",
+    "label": "Commode",
+    "year": 180,
+    "fin": 192,
+    "wp": "Commode (empereur)",
+    "img": "data/images/empereurs_romains/commode.jpg"
+  },
+  {
+    "id": "septime-severe",
+    "label": "Septime Sévère",
+    "year": 193,
+    "fin": 211,
+    "wp": "Septime Sévère",
+    "img": "data/images/empereurs_romains/septime-severe.jpg"
+  },
+  {
+    "id": "diocletien",
+    "label": "Dioclétien",
+    "year": 284,
+    "fin": 305,
+    "wp": "Dioclétien",
+    "img": "data/images/empereurs_romains/diocletien.jpg"
+  },
+  {
+    "id": "constantin",
+    "label": "Constantin Ier",
+    "year": 306,
+    "fin": 337,
+    "wp": "Constantin Ier (empereur romain)",
+    "img": "data/images/empereurs_romains/constantin.jpg"
+  },
+  {
+    "id": "theodose",
+    "label": "Théodose Ier",
+    "year": 379,
+    "fin": 395,
+    "wp": "Théodose Ier",
+    "img": "data/images/empereurs_romains/theodose.jpg"
+  }
+]

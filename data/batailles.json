@@ -1,0 +1,115 @@
+[
+  {
+    "id": "marathon",
+    "label": "Bataille de Marathon",
+    "year": -490,
+    "wp": "Bataille de Marathon",
+    "img": "data/images/batailles/marathon.jpg"
+  },
+  {
+    "id": "thermopyles",
+    "label": "Bataille des Thermopyles",
+    "year": -480,
+    "wp": "Bataille des Thermopyles",
+    "img": "data/images/batailles/thermopyles.jpg"
+  },
+  {
+    "id": "gaugameles",
+    "label": "Bataille de Gaugamèles",
+    "year": -331,
+    "wp": "Bataille de Gaugamèles",
+    "img": "data/images/batailles/gaugameles.jpg"
+  },
+  {
+    "id": "alesia",
+    "label": "Siège d'Alésia",
+    "year": -52,
+    "wp": "Bataille d'Alésia",
+    "img": "data/images/batailles/alesia.jpg"
+  },
+  {
+    "id": "poitiers-732",
+    "label": "Bataille de Poitiers (732)",
+    "year": 732,
+    "wp": "Bataille de Poitiers (732)",
+    "img": "data/images/batailles/poitiers-732.jpg"
+  },
+  {
+    "id": "bouvines",
+    "label": "Bataille de Bouvines",
+    "year": 1214,
+    "wp": "Bataille de Bouvines",
+    "img": "data/images/batailles/bouvines.jpg"
+  },
+  {
+    "id": "azincourt",
+    "label": "Bataille d'Azincourt",
+    "year": 1415,
+    "wp": "Bataille d'Azincourt",
+    "img": "data/images/batailles/azincourt.jpg"
+  },
+  {
+    "id": "orleans",
+    "label": "Siège d'Orléans",
+    "year": 1429,
+    "wp": "Siège d'Orléans (1428-1429)",
+    "img": "data/images/batailles/orleans.jpg"
+  },
+  {
+    "id": "lepante",
+    "label": "Bataille de Lépante",
+    "year": 1571,
+    "wp": "Bataille de Lépante",
+    "img": "data/images/batailles/lepante.jpg"
+  },
+  {
+    "id": "rocroi",
+    "label": "Bataille de Rocroi",
+    "year": 1643,
+    "wp": "Bataille de Rocroi",
+    "img": "data/images/batailles/rocroi.jpg"
+  },
+  {
+    "id": "yorktown",
+    "label": "Bataille de Yorktown",
+    "year": 1781,
+    "wp": "Bataille de Yorktown",
+    "img": "data/images/batailles/yorktown.jpg"
+  },
+  {
+    "id": "austerlitz",
+    "label": "Bataille d'Austerlitz",
+    "year": 1805,
+    "wp": "Bataille d'Austerlitz",
+    "img": "data/images/batailles/austerlitz.jpg"
+  },
+  {
+    "id": "trafalgar",
+    "label": "Bataille de Trafalgar",
+    "year": 1805,
+    "wp": "Bataille de Trafalgar",
+    "img": "data/images/batailles/trafalgar.jpg"
+  },
+  {
+    "id": "verdun",
+    "label": "Bataille de Verdun",
+    "year": 1916,
+    "wp": "Bataille de Verdun",
+    "img": "data/images/batailles/verdun.jpg"
+  },
+  {
+    "id": "stalingrad",
+    "label": "Bataille de Stalingrad",
+    "year": 1942,
+    "fin": 1943,
+    "wp": "Bataille de Stalingrad",
+    "img": "data/images/batailles/stalingrad.jpg"
+  },
+  {
+    "id": "normandie",
+    "label": "Débarquement de Normandie",
+    "year": 1944,
+    "wp": "Débarquement de Normandie",
+    "img": "data/images/batailles/normandie.jpg"
+  }
+]

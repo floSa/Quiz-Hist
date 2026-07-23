@@ -34,11 +34,20 @@ flowchart LR
 | [`js/store.js`](../js/store.js) | Persistance `localStorage` de la progression | ✅ générique |
 | [`js/settings.js`](../js/settings.js) | Difficulté globale, persistée | ✅ générique |
 | [`js/app.js`](../js/app.js) | Navigation, cycle de jeu QCM, tableau de bord | ✅ générique |
+| [`js/format.js`](../js/format.js) | Formatage des années (dont « av. J.-C. »), pur | ✅ générique |
 | [`js/timeline.js`](../js/timeline.js) | Moteur du jeu Timeline (pur, testé) — voir §3bis | ✅ générique, réutilisable |
 | [`js/datequiz.js`](../js/datequiz.js) | Moteur du jeu Datation (pur, testé) — voir §3ter | ✅ générique, réutilisable |
-| [`js/games.js`](../js/games.js) | Catalogue des jeux (contrat documenté en tête de fichier) | 🏰 Timeline + Datation des rois |
-| [`js/data.js`](../js/data.js) | Chargement des données de jeu (`fetch` + cache) | 🏰 charge `data/rois_france.json` |
-| [`js/learn.js`](../js/learn.js) | Page « Apprendre » (tableaux de référence) | 🏰 tableau des rois |
+| [`js/reign.js`](../js/reign.js) | Moteur du jeu « qui régnait ? » (pur, testé) | ✅ générique, réutilisable |
+| [`js/games.js`](../js/games.js) | Assemble les jeux depuis la liste `cats` (10 thématiques) | catalogue |
+| [`js/data.js`](../js/data.js) | Chargement des paquets (`fetch` + cache) | charge `data/*.json` |
+| [`js/learn.js`](../js/learn.js) | Page « Apprendre » (une section repliable par thème) | générique |
+
+Ajouter une thématique = un fichier `data/<thème>.json` (cartes
+`{ id, label, year, fin?, wp }`), une entrée dans `data.js` (`FILES`) et une
+dans le tableau `cats` de `games.js`. Les jeux Timeline + Datation (et, si
+`reign: true`, le jeu « qui régnait ») sont créés automatiquement, la carte est
+ajoutée à la Timeline mélangée, et la page Apprendre gagne une section. Aucun
+autre fichier à toucher.
 
 ## 3. Contrat d'un jeu
 

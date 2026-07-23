@@ -27,13 +27,31 @@ export async function ready() {
 
   const cats = [
     { key: "rois", emoji: "🏰", name: "Rois de France", cards: data.cache.roisFrance,
-      periodNoun: "du règne de", info: "dynastie", reign: true },
+      periodNoun: "du règne de", info: "dynastie",
+      reign: true, reignTitle: "👑 Quel roi régnait ?",
+      reignQuestion: (y) => `Quel roi régnait en <b>${y}</b> ?` },
+    { key: "presidents", emoji: "🇫🇷", name: "Présidents de la Ve République", cards: data.cache.presidents,
+      periodNoun: "de la présidence de",
+      reign: true, reignTitle: "🗳️ Qui présidait ?",
+      reignQuestion: (y) => `Qui présidait la France en <b>${y}</b> ?` },
+    { key: "empereurs", emoji: "🏛️", name: "Empereurs romains", cards: data.cache.empereursRomains,
+      periodNoun: "du règne de",
+      reign: true, reignTitle: "⚜️ Quel empereur régnait ?",
+      reignQuestion: (y) => `Quel empereur romain régnait en <b>${y}</b> ?` },
     { key: "decouvertes", emoji: "🔬", name: "Découvertes & inventions", cards: data.cache.decouvertes,
       periodNoun: "de" },
     { key: "evenements", emoji: "⚔️", name: "Grands événements", cards: data.cache.evenements,
       periodNoun: "de" },
-    { key: "monuments", emoji: "🏛️", name: "Monuments & merveilles", cards: data.cache.monuments,
+    { key: "batailles", emoji: "🛡️", name: "Batailles célèbres", cards: data.cache.batailles,
+      periodNoun: "de" },
+    { key: "monuments", emoji: "🕌", name: "Monuments & merveilles", cards: data.cache.monuments,
       periodNoun: "de construction de" },
+    { key: "peinture", emoji: "🎨", name: "Chefs-d'œuvre de la peinture", cards: data.cache.peinture,
+      periodNoun: "de" },
+    { key: "compositeurs", emoji: "🎼", name: "Compositeurs", cards: data.cache.compositeurs,
+      periodNoun: "de la vie de" },
+    { key: "ecrivains", emoji: "✍️", name: "Écrivains", cards: data.cache.ecrivains,
+      periodNoun: "de la vie de" },
   ];
 
   const all = [];
@@ -67,14 +85,15 @@ export async function ready() {
 
     if (cat.reign) {
       const reignSkill = `regne_${cat.key}`;
-      SKILLS[reignSkill] = `${cat.emoji} ${cat.name} — règnes`;
+      SKILLS[reignSkill] = `${cat.emoji} ${cat.name} — qui régnait`;
       GAMES.push(
         createReignGame({
           key: `reign_${cat.key}`,
-          title: "👑 Quel roi régnait ?",
-          sub: "On donne une année, trouve le souverain",
+          title: cat.reignTitle,
+          sub: "On donne une année, trouve la bonne personne",
           skill: reignSkill,
           cards,
+          question: cat.reignQuestion,
         })
       );
     }

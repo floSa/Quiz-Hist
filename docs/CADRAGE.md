@@ -13,17 +13,22 @@ cousin dont ce projet reprend l'architecture.
 
 ## 2. État actuel
 
-**Ce qui existe** : le moteur générique (maîtrise, persistance, difficulté),
-le squelette de navigation (jeu / Apprendre / tableau de bord), l'outillage de
-dev (serveur statique, tests) et un premier jeu : **Timeline — Rois de
-France** (41 rois, de Clovis Ier à Louis-Philippe Ier), sur un moteur Timeline
-générique ([`js/timeline.js`](../js/timeline.js)) réutilisable pour d'autres
-paquets de cartes.
+**Dix thématiques** illustrées, chacune jouable en **Timeline** (placer une
+carte sur la frise) et en **Datation** (retrouver sa date) : rois de France,
+présidents de la Ve République, empereurs romains, découvertes & inventions,
+grands événements, batailles célèbres, monuments, peinture, compositeurs,
+écrivains. Rois, présidents et empereurs ont en plus un jeu **« qui régnait ? »**
+(année → personne). Une **Timeline mélangée** réunit toutes les cartes.
 
-**Prochaines catégories envisagées** (mêmes mécaniques Timeline, nouveaux
-paquets de cartes) : découvertes scientifiques, personnalités historiques,
-grands événements — avec, une fois plusieurs catégories disponibles, un mode
-« toutes les cartes mélangées ».
+Trois moteurs de jeu **génériques et purs** (testés) : Timeline
+([`js/timeline.js`](../js/timeline.js)), Datation
+([`js/datequiz.js`](../js/datequiz.js)) et « qui régnait ? »
+([`js/reign.js`](../js/reign.js)). Ajouter une thématique ne demande qu'un
+fichier de données et une entrée de configuration (voir
+[ARCHITECTURE.md](ARCHITECTURE.md) §2).
+
+**Pistes** : nouvelles thématiques (explorateurs, sciences, cinéma…), mode
+« frise complète » chronométré, filtres par thème dans la Timeline mélangée.
 
 ## 3. Objectifs & périmètre
 
@@ -31,7 +36,7 @@ grands événements — avec, une fois plusieurs catégories disponibles, un mod
 - App **statique**, jouable depuis un simple serveur de fichiers, sans compte.
 - Une **progression persistante** locale, pilotée par un moteur de maîtrise.
 - Un **système de difficulté** unique s'appliquant à tous les jeux.
-- Un **catalogue de jeux** à définir (voir §2).
+- Un **catalogue de jeux** extensible par simple ajout de données.
 
 **Hors périmètre** :
 - Pas de **backend**, de **comptes** ni de **synchronisation multi-appareils**.
