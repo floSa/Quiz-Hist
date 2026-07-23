@@ -1,0 +1,11 @@
+{
+  "name": "quiz-histo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "App web de quiz d'histoire (répétition espacée). HTML/CSS/JS statique.",
+  "scripts": {
+    "test": "node tests/run.mjs && node tests/run_timeline.mjs",
+    "serve": "python scripts/serve.py"
+  }
+}

@@ -1,0 +1,276 @@
+// Orchestrateur : navigation, cycle de jeu (QCM), tableau de bord.
+// Générique — ne connaît aucun jeu en particulier (voir js/games.js).
+import * as store from "./store.js";
+import * as games from "./games.js";
+import * as learn from "./learn.js";
+import * as settings from "./settings.js";
+
+let state = store.load();
+let gameKey = null;
+const recent = {};
+const session = {};
+let currentQ = null;
+let answered = false;
+let advanceTimer = null; // enchaînement auto vers la question suivante
+const ADVANCE_OK = 850; // ms affichés quand c'est bon
+const ADVANCE_KO = 2100; // ms quand c'est raté (le temps de lire la bonne réponse)
+
+const $ = (id) => document.getElementById(id);
+
+async function init() {
+  await games.ready();
+  gameKey = games.GAMES[0]?.key || null;
+  buildSidebar();
+  if (gameKey) selectGame(gameKey);
+  else selectDashboard();
+}
+
+// --------------------------------------------------------------------------- //
+function buildSidebar() {
+  const nav = $("nav");
+  nav.innerHTML = "";
+  games.GAMES.forEach((g) => {
+    const b = document.createElement("button");
+    b.className = "nav-item";
+    b.dataset.game = g.key;
+    b.innerHTML = `<span class="nav-title">${g.title}</span>${g.sub ? `<span class="nav-sub">${g.sub}</span>` : ""}`;
+    b.onclick = () => selectGame(g.key);
+    nav.appendChild(b);
+  });
+  const lrn = document.createElement("button");
+  lrn.className = "nav-item nav-dash";
+  lrn.innerHTML = `<span class="nav-title">📚 Apprendre</span><span class="nav-sub">Tableaux de référence</span>`;
+  lrn.onclick = selectLearn;
+  nav.appendChild(lrn);
+
+  const dash = document.createElement("button");
+  dash.className = "nav-item";
+  dash.innerHTML = `<span class="nav-title">📊 Tableau de bord</span>`;
+  dash.onclick = selectDashboard;
+  nav.appendChild(dash);
+
+  const dl = $("difficulty-list");
+  dl.innerHTML = "";
+  settings.DIFFICULTY_LEVELS.forEach((d) => {
+    const b = document.createElement("button");
+    b.className = "diff-btn" + (settings.difficulty() === d.key ? " active" : "");
+    b.textContent = d.label;
+    b.onclick = () => {
+      settings.setDifficulty(d.key);
+      dl.querySelectorAll(".diff-btn").forEach((x) => x.classList.toggle("active", x === b));
+      if (gameKey && $("game") && !$("game").hidden) newRound(); // nouvelle manche avec la nouvelle difficulté
+    };
+    dl.appendChild(b);
+  });
+
+  $("reset").onclick = () => {
+    if (confirm("Effacer toute ta progression ?")) {
+      store.reset();
+      state = store.load();
+      gameKey ? selectGame(gameKey) : selectDashboard();
+    }
+  };
+}
+
+// --------------------------------------------------------------------------- //
+function selectGame(key) {
+  clearTimeout(advanceTimer);
+  gameKey = key;
+  $("dashboard").hidden = true;
+  $("learn").hidden = true;
+  $("game").hidden = false;
+  document.querySelectorAll(".nav-item").forEach((b) => b.classList.toggle("active", b.dataset.game === key));
+  const g = games.GAMES.find((x) => x.key === key);
+  $("g-title").textContent = g.title;
+  $("g-sub").textContent = g.sub || "";
+  newRound();
+}
+
+const recentOf = () => (recent[gameKey] = recent[gameKey] || []);
+const sessionOf = () => (session[gameKey] = session[gameKey] || { asked: 0, ok: 0, streak: 0, best: 0 });
+
+function newRound() {
+  clearTimeout(advanceTimer);
+  const g = games.GAMES.find((x) => x.key === gameKey);
+  currentQ = g.build(state, recentOf());
+  answered = false;
+  renderStimulus(currentQ);
+  renderOptions(currentQ);
+  $("feedback").innerHTML = "";
+  renderSession();
+}
+
+// --------------------------------------------------------------------------- //
+function renderStimulus(q) {
+  $("prompt").innerHTML = q.prompt || "";
+  const stim = $("stim");
+  stim.innerHTML = "";
+  if (q.stimulus && q.stimulus.kind === "image") {
+    const img = document.createElement("img");
+    img.className = "stim-image";
+    img.src = q.stimulus.value;
+    stim.appendChild(img);
+  }
+}
+
+function renderOptions(q) {
+  const box = $("options");
+  box.innerHTML = "";
+  box.className = "options";
+  q.options.forEach((o) => {
+    const b = document.createElement("button");
+    b.className = "opt";
+    b.dataset.id = o.id;
+    b.textContent = o.label;
+    b.onclick = () => answer(o.id);
+    box.appendChild(b);
+  });
+}
+
+function answer(chosenId) {
+  if (answered) return;
+  const correct = chosenId === currentQ.correct;
+  grade(correct);
+  markOptions(chosenId);
+  showFeedback(correct);
+}
+
+function grade(correct) {
+  answered = true;
+  store.record(state, currentQ.skill, currentQ.item, correct);
+  const g = games.GAMES.find((x) => x.key === gameKey);
+  if (g && g.onAnswered) g.onAnswered(currentQ, correct);
+  const r = recentOf();
+  r.push(currentQ.item);
+  if (r.length > 8) r.splice(0, r.length - 8);
+  const s = sessionOf();
+  s.asked++;
+  if (correct) {
+    s.ok++;
+    s.streak++;
+    if (s.streak > s.best) s.best = s.streak;
+  } else {
+    s.streak = 0;
+  }
+  renderSession();
+}
+
+function markOptions(chosenId) {
+  document.querySelectorAll("#options [data-id]").forEach((b) => {
+    b.disabled = true;
+    if (b.dataset.id === currentQ.correct) b.classList.add("good");
+    else if (b.dataset.id === chosenId) b.classList.add("bad");
+  });
+}
+
+function labelFor(id) {
+  if (currentQ.correctLabel && id === currentQ.correct) return currentQ.correctLabel;
+  const o = (currentQ.options || []).find((o) => o.id === id);
+  return o ? o.label : id;
+}
+
+function showFeedback(correct) {
+  const fb = $("feedback");
+  const badge = correct
+    ? `<span class="badge ok">✅ Bravo !</span>`
+    : `<span class="badge ko">❌ Raté — <b>${labelFor(currentQ.correct)}</b></span>`;
+  const pct = Math.round((store.getItem(state, currentQ.skill, currentQ.item).m || 0) * 100);
+  const skillName = games.SKILLS[currentQ.skill] || currentQ.skill;
+  let sub = `Maîtrise « ${skillName} » : ${pct} %`;
+  if (currentQ.explain) sub += ` · ${currentQ.explain}`;
+
+  fb.innerHTML = `<div class="fb-row">${badge}</div><div class="fb-sub">${sub}</div>`;
+  fb.onclick = newRound; // un clic passe plus vite
+  clearTimeout(advanceTimer);
+  advanceTimer = setTimeout(newRound, correct ? ADVANCE_OK : ADVANCE_KO);
+}
+
+function renderSession() {
+  const s = sessionOf();
+  if (!s.asked) { $("session").textContent = ""; return; }
+  let txt = `Session : ${s.ok}/${s.asked} bonnes réponses`;
+  if (s.streak >= 3) txt += ` · 🔥 série : ${s.streak}`;
+  if (s.best >= 5) txt += ` · record : ${s.best}`;
+  $("session").textContent = txt;
+}
+
+// --------------------------------------------------------------------------- //
+async function selectLearn() {
+  clearTimeout(advanceTimer);
+  $("game").hidden = true;
+  $("dashboard").hidden = true;
+  document.querySelectorAll(".nav-item").forEach((b) => b.classList.remove("active"));
+  const lrn = $("learn");
+  lrn.hidden = false;
+  await learn.render(lrn);
+}
+
+function selectDashboard() {
+  clearTimeout(advanceTimer);
+  $("game").hidden = true;
+  $("learn").hidden = true;
+  $("dashboard").hidden = false;
+  document.querySelectorAll(".nav-item").forEach((b) => b.classList.remove("active"));
+
+  const skills = Object.keys(games.SKILLS);
+  const now = Date.now() / 1000;
+  const allItems = Object.values(state.items);
+  const total = allItems.length;
+  const overall = total ? allItems.reduce((a, it) => a + (it.m || 0), 0) / total : 0;
+  const learned = allItems.filter((it) => (it.m || 0) >= 0.8).length;
+  const inProgress = allItems.filter((it) => (it.m || 0) > 0 && (it.m || 0) < 0.8).length;
+  const due = allItems.filter((it) => it.seen && now >= it.due).length;
+
+  const bar = (label, frac) =>
+    `<div class="row"><span>${label}</span><b>${Math.round(frac * 100)} %</b></div>
+     <div class="track"><div class="fill" style="width:${Math.round(frac * 100)}%"></div></div>`;
+
+  const itemsOfSkill = (skill) =>
+    Object.keys(state.items)
+      .filter((k) => k.startsWith(skill + ":"))
+      .map((k) => ({ id: k.slice(skill.length + 1), m: state.items[k].m || 0 }));
+
+  const skillBars = skills.map((s) => {
+    const items = itemsOfSkill(s);
+    const mean = items.length ? items.reduce((a, it) => a + it.m, 0) / items.length : 0;
+    return bar(games.SKILLS[s], mean);
+  }).join("");
+
+  const detail = skills.map((s) => {
+    const rows = itemsOfSkill(s).sort((a, b) => a.m - b.m);
+    if (!rows.length) return "";
+    const learnedN = rows.filter((r) => r.m >= 0.8).length;
+    const chips = rows.map((r) => {
+      const cls = r.m >= 0.8 ? "good" : r.m > 0.4 ? "mid" : "low";
+      const label = games.ITEMS[r.id] || r.id;
+      return `<span class="chip ${cls}">${label} · ${Math.round(r.m * 100)} %</span>`;
+    }).join("");
+    return `<details><summary>${games.SKILLS[s]} — ${learnedN}/${rows.length} acquis</summary><div class="chips">${chips}</div></details>`;
+  }).join("");
+
+  $("dashboard").innerHTML = `
+    <h1>📊 Tableau de bord</h1>
+    <p class="muted">Ton niveau mesure tes connaissances réelles — pas le score d'un quiz. Les questions ratées reviennent plus souvent.</p>
+    <div class="metrics">
+      <div class="metric"><div class="big">${Math.round(overall * 100)} %</div><div>Niveau global</div></div>
+      <div class="metric"><div class="big">${learned} / ${total}</div><div>Connaissances acquises</div></div>
+      <div class="metric"><div class="big">${inProgress}</div><div>En cours</div></div>
+      <div class="metric"><div class="big">${due}</div><div>À revoir</div></div>
+    </div>
+    ${skills.length ? `<div class="cols"><div><h3>Par compétence</h3>${skillBars}</div></div>` : `<p class="muted">Aucun jeu pour l'instant — reviens ici une fois les premiers jeux ajoutés.</p>`}
+    ${detail ? `<h3 style="margin-top:22px">Détail par connaissance</h3>
+    <p class="muted">Ta maîtrise pour chaque item déjà rencontré (du plus faible au plus sûr).</p>
+    <div class="detail">${detail}</div>` : ""}`;
+}
+
+document.addEventListener("keydown", (e) => {
+  if (!gameKey || $("game").hidden) return;
+  if (e.key === "Enter" && answered) newRound();
+  else if (/^[1-9]$/.test(e.key) && !answered) {
+    const btns = [...document.querySelectorAll("#options [data-id]")];
+    const i = parseInt(e.key, 10) - 1;
+    if (btns[i]) btns[i].click();
+  }
+});
+
+init();

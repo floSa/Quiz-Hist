@@ -1,0 +1,9 @@
+# Outils Python (scripts de génération de données)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Divers
+.DS_Store
