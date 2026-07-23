@@ -1,0 +1,21 @@
+[
+  { "id": "imprimerie", "label": "Imprimerie de Gutenberg", "year": 1455, "wp": "Bible de Gutenberg" },
+  { "id": "heliocentrisme", "label": "Héliocentrisme (Copernic)", "year": 1543, "wp": "De revolutionibus orbium coelestium" },
+  { "id": "gravitation", "label": "Loi de la gravitation (Newton)", "year": 1687, "wp": "Philosophiæ Naturalis Principia Mathematica" },
+  { "id": "machine-vapeur", "label": "Machine à vapeur (Watt)", "year": 1769, "wp": "Machine à vapeur" },
+  { "id": "vaccination", "label": "Vaccination (Jenner)", "year": 1796, "wp": "Vaccination" },
+  { "id": "pile-electrique", "label": "Pile électrique (Volta)", "year": 1800, "wp": "Pile Volta" },
+  { "id": "photographie", "label": "Photographie (Niépce)", "year": 1826, "wp": "Point de vue du Gras" },
+  { "id": "locomotive", "label": "Locomotive à vapeur (Stephenson)", "year": 1825, "wp": "Locomotion No. 1" },
+  { "id": "evolution", "label": "Théorie de l'évolution (Darwin)", "year": 1859, "wp": "L'Origine des espèces" },
+  { "id": "telephone", "label": "Téléphone (Bell)", "year": 1876, "wp": "Téléphone" },
+  { "id": "ampoule", "label": "Ampoule électrique (Edison)", "year": 1879, "wp": "Lampe à incandescence" },
+  { "id": "vaccin-rage", "label": "Vaccin contre la rage (Pasteur)", "year": 1885, "wp": "Louis Pasteur" },
+  { "id": "rayons-x", "label": "Rayons X (Röntgen)", "year": 1895, "wp": "Rayon X" },
+  { "id": "radioactivite", "label": "Radioactivité (Becquerel)", "year": 1896, "wp": "Radioactivité" },
+  { "id": "avion", "label": "Premier vol motorisé (frères Wright)", "year": 1903, "wp": "Wright Flyer" },
+  { "id": "relativite", "label": "Relativité restreinte (Einstein)", "year": 1905, "wp": "Relativité restreinte" },
+  { "id": "penicilline", "label": "Pénicilline (Fleming)", "year": 1928, "wp": "Pénicilline" },
+  { "id": "adn", "label": "Structure de l'ADN (Watson & Crick)", "year": 1953, "wp": "Acide désoxyribonucléique" },
+  { "id": "web", "label": "Naissance du Web (Berners-Lee)", "year": 1989, "wp": "World Wide Web" }
+]

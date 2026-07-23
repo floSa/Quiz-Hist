@@ -1,0 +1,22 @@
+[
+  { "id": "fondation-rome", "label": "Fondation de Rome (traditionnelle)", "year": -753, "wp": "Fondation de Rome" },
+  { "id": "mort-cesar", "label": "Assassinat de Jules César", "year": -44, "wp": "Assassinat de Jules César" },
+  { "id": "chute-rome", "label": "Chute de l'Empire romain d'Occident", "year": 476, "wp": "Chute de l'Empire romain d'Occident" },
+  { "id": "couronnement-charlemagne", "label": "Couronnement de Charlemagne", "year": 800, "wp": "Couronnement de Charlemagne" },
+  { "id": "hastings", "label": "Bataille de Hastings", "year": 1066, "wp": "Bataille de Hastings" },
+  { "id": "premiere-croisade", "label": "Première croisade", "year": 1096, "fin": 1099, "wp": "Première croisade" },
+  { "id": "chute-constantinople", "label": "Chute de Constantinople", "year": 1453, "wp": "Chute de Constantinople" },
+  { "id": "amerique", "label": "Découverte de l'Amérique (Colomb)", "year": 1492, "wp": "Premier voyage de Christophe Colomb" },
+  { "id": "reforme", "label": "Début de la Réforme (Luther)", "year": 1517, "wp": "Réforme protestante" },
+  { "id": "saint-barthelemy", "label": "Massacre de la Saint-Barthélemy", "year": 1572, "wp": "Massacre de la Saint-Barthélemy" },
+  { "id": "edit-nantes", "label": "Édit de Nantes", "year": 1598, "wp": "Édit de Nantes" },
+  { "id": "independance-usa", "label": "Indépendance des États-Unis", "year": 1776, "wp": "Déclaration d'indépendance des États-Unis" },
+  { "id": "revolution-francaise", "label": "Révolution française (prise de la Bastille)", "year": 1789, "wp": "Prise de la Bastille" },
+  { "id": "sacre-napoleon", "label": "Sacre de Napoléon Ier", "year": 1804, "wp": "Sacre de Napoléon Ier" },
+  { "id": "waterloo", "label": "Bataille de Waterloo", "year": 1815, "wp": "Bataille de Waterloo" },
+  { "id": "premiere-gm", "label": "Première Guerre mondiale", "year": 1914, "fin": 1918, "wp": "Première Guerre mondiale" },
+  { "id": "revolution-russe", "label": "Révolution russe", "year": 1917, "wp": "Révolution russe" },
+  { "id": "seconde-gm", "label": "Seconde Guerre mondiale", "year": 1939, "fin": 1945, "wp": "Seconde Guerre mondiale" },
+  { "id": "lune", "label": "Premiers pas sur la Lune", "year": 1969, "wp": "Apollo 11" },
+  { "id": "mur-berlin", "label": "Chute du mur de Berlin", "year": 1989, "wp": "Chute du mur de Berlin" }
+]

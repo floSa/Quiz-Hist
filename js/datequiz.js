@@ -1,22 +1,19 @@
-// Moteur générique du jeu "Datation" : on pioche une carte { id, label, year, fin }
-// et on doit retrouver SA période. Les leurres sont les périodes d'AUTRES cartes,
-// choisies selon la difficulté (les plus éloignées = facile, les plus proches =
-// difficile). Réutilisable pour rois, découvertes, personnages…
+// Moteur générique du jeu "Datation" : on pioche une carte { id, label, year, fin? }
+// et on doit retrouver SA période (ou son année). Les leurres sont les périodes
+// d'AUTRES cartes, choisies selon la difficulté (les plus éloignées = facile, les
+// plus proches = difficile). Réutilisable pour rois, découvertes, événements…
 // Voir createDateGame() en bas de fichier.
 import * as store from "./store.js";
 import * as srs from "./srs.js";
 import * as settings from "./settings.js";
+import { periodLabel } from "./format.js";
 
 // --------------------------------------------------------------------------- //
 // Fonctions pures (testées dans tests/run_datequiz.mjs)
 
-export function periodLabel(card) {
-  return card.fin ? `${card.year}–${card.fin}` : `${card.year}`;
-}
-
-// Choisit `count` leurres parmi `others` selon la difficulté, par distance de
-// début de règne avec la bonne carte. facile → les plus éloignés ; difficile →
-// les plus proches ; normal → un tirage aléatoire.
+// Choisit `count` leurres parmi `others` selon la difficulté, par distance dans
+// le temps avec la bonne carte. facile → les plus éloignés ; difficile → les
+// plus proches ; normal → un tirage aléatoire.
 export function pickDistractors(card, others, difficulty, count = 3, rng = Math.random) {
   const byDist = [...others].sort((a, b) => Math.abs(a.year - card.year) - Math.abs(b.year - card.year));
   if (difficulty === "difficile") return byDist.slice(0, count);
@@ -26,9 +23,11 @@ export function pickDistractors(card, others, difficulty, count = 3, rng = Math.
 
 export function buildOptions(card, others, difficulty, rng = Math.random) {
   const distractors = pickDistractors(card, others, difficulty, 3, rng);
-  const opts = [card, ...distractors].map((c) => ({ id: c.id, label: periodLabel(c) }));
-  // tri chronologique : plus lisible qu'un ordre aléatoire, et ne trahit pas la réponse
-  opts.sort((a, b) => parseInt(a.label, 10) - parseInt(b.label, 10));
+  // on trie sur l'année (numérique) — pas sur le libellé, sinon les dates
+  // « av. J.-C. » seraient mal ordonnées.
+  const opts = [card, ...distractors]
+    .sort((a, b) => a.year - b.year)
+    .map((c) => ({ id: c.id, label: periodLabel(c) }));
   return opts;
 }
 
@@ -52,17 +51,22 @@ function pickCard(cards, state, skill, recent, rng = Math.random) {
 }
 
 // --------------------------------------------------------------------------- //
-// Fabrique un jeu de datation à partir d'un paquet de cartes { id, label, year, fin }.
-// `noun` : comment nommer une carte dans l'énoncé (ex. "le roi", "la découverte").
-export function createDateGame({ key, title, sub, skill, cards, noun = "" }) {
+// Fabrique un jeu de datation à partir d'un paquet de cartes { id, label, year, fin? }.
+// `periodNoun` : complément pour les cartes à intervalle (ex. "du règne de",
+// "de construction de"). Les cartes à année unique donnent « En quelle année… ».
+export function createDateGame({ key, title, sub, skill, cards, periodNoun = "de" }) {
   function build(state, recent) {
     const card = pickCard(cards, state, skill, recent);
     const others = cards.filter((c) => c.id !== card.id);
     const options = buildOptions(card, others, settings.difficulty());
+    const ranged = card.fin && card.fin !== card.year;
+    const prompt = ranged
+      ? `Quelle est la période ${periodNoun} <b>${card.label}</b> ?`
+      : `En quelle année : <b>${card.label}</b> ?`;
     return {
       skill,
       item: card.id,
-      prompt: `Quelle est la période ${noun ? noun + " " : ""}<b>${card.label}</b> ?`,
+      prompt,
       stimulus: card.img ? { kind: "image", value: card.img } : { kind: "text" },
       options,
       correct: card.id,

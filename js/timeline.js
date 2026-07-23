@@ -5,17 +5,20 @@
 import * as store from "./store.js";
 import * as srs from "./srs.js";
 import * as settings from "./settings.js";
+import { formatYear, periodLabel } from "./format.js";
 
 // --------------------------------------------------------------------------- //
 // Fonctions pures (testées dans tests/run_timeline.mjs)
 
 export function gapsFor(timeline) {
+  const y = (i) => formatYear(timeline[i].year);
+  const at = (i) => `${timeline[i].label} (${y(i)})`;
   const gaps = [];
   for (let i = 0; i <= timeline.length; i++) {
     if (timeline.length === 0) gaps.push({ index: 0, label: "…" });
-    else if (i === 0) gaps.push({ index: 0, label: `Avant ${timeline[0].label} (${timeline[0].year})` });
-    else if (i === timeline.length) gaps.push({ index: i, label: `Après ${timeline[i - 1].label} (${timeline[i - 1].year})` });
-    else gaps.push({ index: i, label: `Entre ${timeline[i - 1].label} (${timeline[i - 1].year}) et ${timeline[i].label} (${timeline[i].year})` });
+    else if (i === 0) gaps.push({ index: 0, label: `Avant ${at(0)}` });
+    else if (i === timeline.length) gaps.push({ index: i, label: `Après ${at(i - 1)}` });
+    else gaps.push({ index: i, label: `Entre ${at(i - 1)} et ${at(i)}` });
   }
   return gaps;
 }
@@ -97,7 +100,7 @@ export function createTimelineGame({ key, title, sub, skill, cards }) {
       options: shown.map((g) => ({ id: String(g.index), label: g.label })),
       correct: String(correctIndex),
       correctLabel: gaps[correctIndex].label,
-      explain: `${card.label} : ${card.year}${card.fin ? "–" + card.fin : ""}`,
+      explain: `${card.label} : ${periodLabel(card)}`,
     };
   }
 

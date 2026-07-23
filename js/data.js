@@ -1,12 +1,23 @@
 // Chargement des données de jeu (fetch paresseux, mise en cache).
 export const cache = {};
 
+const FILES = {
+  roisFrance: "data/rois_france.json",
+  decouvertes: "data/decouvertes.json",
+  evenements: "data/evenements.json",
+  monuments: "data/monuments.json",
+};
+
 let loaded = null;
 
 export async function load() {
   if (loaded) return loaded;
   loaded = (async () => {
-    cache.roisFrance = await (await fetch("data/rois_france.json")).json();
+    await Promise.all(
+      Object.entries(FILES).map(async ([key, path]) => {
+        cache[key] = await (await fetch(path)).json();
+      })
+    );
   })();
   return loaded;
 }

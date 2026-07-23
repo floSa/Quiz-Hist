@@ -1,6 +1,7 @@
 // Tests du moteur Datation (js/datequiz.js), fonctions pures.
 // Lancer :  node tests/run_datequiz.mjs   (ou : npm test)
-import { periodLabel, pickDistractors, buildOptions } from "../js/datequiz.js";
+import { pickDistractors, buildOptions } from "../js/datequiz.js";
+import { periodLabel } from "../js/format.js";
 
 let failures = 0;
 function ok(cond, msg) {
@@ -24,8 +25,9 @@ const cards = [
 ];
 
 // --- periodLabel ---
-ok(periodLabel({ year: 1643, fin: 1715 }) === "1643–1715", "période avec fin");
+ok(periodLabel({ year: 1643, fin: 1715 }) === "1643 – 1715", "période avec fin");
 ok(periodLabel({ year: 800 }) === "800", "période sans fin");
+ok(periodLabel({ year: -753 }) === "753 av. J.-C.", "année avant notre ère");
 
 // --- pickDistractors ---
 const card = cards[0]; // A (1000)
