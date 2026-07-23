@@ -1,22 +1,145 @@
 [
-  { "id": "fondation-rome", "label": "Fondation de Rome (traditionnelle)", "year": -753, "wp": "Fondation de Rome" },
-  { "id": "mort-cesar", "label": "Assassinat de Jules César", "year": -44, "wp": "Assassinat de Jules César" },
-  { "id": "chute-rome", "label": "Chute de l'Empire romain d'Occident", "year": 476, "wp": "Chute de l'Empire romain d'Occident" },
-  { "id": "couronnement-charlemagne", "label": "Couronnement de Charlemagne", "year": 800, "wp": "Couronnement de Charlemagne" },
-  { "id": "hastings", "label": "Bataille de Hastings", "year": 1066, "wp": "Bataille de Hastings" },
-  { "id": "premiere-croisade", "label": "Première croisade", "year": 1096, "fin": 1099, "wp": "Première croisade" },
-  { "id": "chute-constantinople", "label": "Chute de Constantinople", "year": 1453, "wp": "Chute de Constantinople" },
-  { "id": "amerique", "label": "Découverte de l'Amérique (Colomb)", "year": 1492, "wp": "Premier voyage de Christophe Colomb" },
-  { "id": "reforme", "label": "Début de la Réforme (Luther)", "year": 1517, "wp": "Réforme protestante" },
-  { "id": "saint-barthelemy", "label": "Massacre de la Saint-Barthélemy", "year": 1572, "wp": "Massacre de la Saint-Barthélemy" },
-  { "id": "edit-nantes", "label": "Édit de Nantes", "year": 1598, "wp": "Édit de Nantes" },
-  { "id": "independance-usa", "label": "Indépendance des États-Unis", "year": 1776, "wp": "Déclaration d'indépendance des États-Unis" },
-  { "id": "revolution-francaise", "label": "Révolution française (prise de la Bastille)", "year": 1789, "wp": "Prise de la Bastille" },
-  { "id": "sacre-napoleon", "label": "Sacre de Napoléon Ier", "year": 1804, "wp": "Sacre de Napoléon Ier" },
-  { "id": "waterloo", "label": "Bataille de Waterloo", "year": 1815, "wp": "Bataille de Waterloo" },
-  { "id": "premiere-gm", "label": "Première Guerre mondiale", "year": 1914, "fin": 1918, "wp": "Première Guerre mondiale" },
-  { "id": "revolution-russe", "label": "Révolution russe", "year": 1917, "wp": "Révolution russe" },
-  { "id": "seconde-gm", "label": "Seconde Guerre mondiale", "year": 1939, "fin": 1945, "wp": "Seconde Guerre mondiale" },
-  { "id": "lune", "label": "Premiers pas sur la Lune", "year": 1969, "wp": "Apollo 11" },
-  { "id": "mur-berlin", "label": "Chute du mur de Berlin", "year": 1989, "wp": "Chute du mur de Berlin" }
+  {
+    "id": "fondation-rome",
+    "label": "Fondation de Rome (traditionnelle)",
+    "year": -753,
+    "wp": "Fondation de Rome",
+    "img": "data/images/evenements/fondation-rome.jpg"
+  },
+  {
+    "id": "mort-cesar",
+    "label": "Assassinat de Jules César",
+    "year": -44,
+    "wp": "Assassinat de Jules César",
+    "img": "data/images/evenements/mort-cesar.jpg"
+  },
+  {
+    "id": "chute-rome",
+    "label": "Chute de l'Empire romain d'Occident",
+    "year": 476,
+    "wp": "Chute de l'Empire romain d'Occident",
+    "img": "data/images/evenements/chute-rome.jpg"
+  },
+  {
+    "id": "couronnement-charlemagne",
+    "label": "Couronnement de Charlemagne",
+    "year": 800,
+    "wp": "Couronnement de Charlemagne",
+    "img": "data/images/evenements/couronnement-charlemagne.jpg"
+  },
+  {
+    "id": "hastings",
+    "label": "Bataille de Hastings",
+    "year": 1066,
+    "wp": "Bataille de Hastings",
+    "img": "data/images/evenements/hastings.jpg"
+  },
+  {
+    "id": "premiere-croisade",
+    "label": "Première croisade",
+    "year": 1096,
+    "fin": 1099,
+    "wp": "Première croisade",
+    "img": "data/images/evenements/premiere-croisade.jpg"
+  },
+  {
+    "id": "chute-constantinople",
+    "label": "Chute de Constantinople",
+    "year": 1453,
+    "wp": "Chute de Constantinople",
+    "img": "data/images/evenements/chute-constantinople.jpg"
+  },
+  {
+    "id": "amerique",
+    "label": "Découverte de l'Amérique (Colomb)",
+    "year": 1492,
+    "wp": "Christophe Colomb",
+    "img": "data/images/evenements/amerique.jpg"
+  },
+  {
+    "id": "reforme",
+    "label": "Début de la Réforme (Luther)",
+    "year": 1517,
+    "wp": "Réforme protestante",
+    "img": "data/images/evenements/reforme.jpg"
+  },
+  {
+    "id": "saint-barthelemy",
+    "label": "Massacre de la Saint-Barthélemy",
+    "year": 1572,
+    "wp": "Massacre de la Saint-Barthélemy",
+    "img": "data/images/evenements/saint-barthelemy.jpg"
+  },
+  {
+    "id": "edit-nantes",
+    "label": "Édit de Nantes",
+    "year": 1598,
+    "wp": "Édit de Nantes",
+    "img": "data/images/evenements/edit-nantes.jpg"
+  },
+  {
+    "id": "independance-usa",
+    "label": "Indépendance des États-Unis",
+    "year": 1776,
+    "wp": "Déclaration d'indépendance des États-Unis",
+    "img": "data/images/evenements/independance-usa.jpg"
+  },
+  {
+    "id": "revolution-francaise",
+    "label": "Révolution française (prise de la Bastille)",
+    "year": 1789,
+    "wp": "Prise de la Bastille",
+    "img": "data/images/evenements/revolution-francaise.jpg"
+  },
+  {
+    "id": "sacre-napoleon",
+    "label": "Sacre de Napoléon Ier",
+    "year": 1804,
+    "wp": "Sacre de Napoléon Ier",
+    "img": "data/images/evenements/sacre-napoleon.jpg"
+  },
+  {
+    "id": "waterloo",
+    "label": "Bataille de Waterloo",
+    "year": 1815,
+    "wp": "Bataille de Waterloo",
+    "img": "data/images/evenements/waterloo.jpg"
+  },
+  {
+    "id": "premiere-gm",
+    "label": "Première Guerre mondiale",
+    "year": 1914,
+    "fin": 1918,
+    "wp": "Première Guerre mondiale",
+    "img": "data/images/evenements/premiere-gm.jpg"
+  },
+  {
+    "id": "revolution-russe",
+    "label": "Révolution russe",
+    "year": 1917,
+    "wp": "Révolution russe",
+    "img": "data/images/evenements/revolution-russe.jpg"
+  },
+  {
+    "id": "seconde-gm",
+    "label": "Seconde Guerre mondiale",
+    "year": 1939,
+    "fin": 1945,
+    "wp": "Seconde Guerre mondiale",
+    "img": "data/images/evenements/seconde-gm.jpg"
+  },
+  {
+    "id": "lune",
+    "label": "Premiers pas sur la Lune",
+    "year": 1969,
+    "wp": "Apollo 11",
+    "img": "data/images/evenements/lune.jpg"
+  },
+  {
+    "id": "mur-berlin",
+    "label": "Chute du mur de Berlin",
+    "year": 1989,
+    "wp": "Chute du mur de Berlin",
+    "img": "data/images/evenements/mur-berlin.jpg"
+  }
 ]

@@ -1,18 +1,128 @@
 [
-  { "id": "pyramide-kheops", "label": "Pyramide de Khéops", "year": -2560, "wp": "Pyramide de Khéops" },
-  { "id": "parthenon", "label": "Parthénon", "year": -447, "fin": -432, "wp": "Parthénon" },
-  { "id": "colisee", "label": "Colisée de Rome", "year": 72, "fin": 80, "wp": "Colisée" },
-  { "id": "pantheon-rome", "label": "Panthéon de Rome", "year": 118, "fin": 128, "wp": "Panthéon (Rome)" },
-  { "id": "sainte-sophie", "label": "Sainte-Sophie", "year": 532, "fin": 537, "wp": "Sainte-Sophie (Constantinople)" },
-  { "id": "angkor-vat", "label": "Angkor Vat", "year": 1113, "fin": 1150, "wp": "Angkor Vat" },
-  { "id": "notre-dame", "label": "Notre-Dame de Paris", "year": 1163, "fin": 1345, "wp": "Cathédrale Notre-Dame de Paris" },
-  { "id": "chambord", "label": "Château de Chambord", "year": 1519, "fin": 1547, "wp": "Château de Chambord" },
-  { "id": "taj-mahal", "label": "Taj Mahal", "year": 1631, "fin": 1653, "wp": "Taj Mahal" },
-  { "id": "versailles", "label": "Château de Versailles (grands travaux)", "year": 1661, "fin": 1682, "wp": "Château de Versailles" },
-  { "id": "statue-liberte", "label": "Statue de la Liberté", "year": 1886, "wp": "Statue de la Liberté" },
-  { "id": "tour-eiffel", "label": "Tour Eiffel", "year": 1887, "fin": 1889, "wp": "Tour Eiffel" },
-  { "id": "empire-state", "label": "Empire State Building", "year": 1930, "fin": 1931, "wp": "Empire State Building" },
-  { "id": "golden-gate", "label": "Golden Gate Bridge", "year": 1933, "fin": 1937, "wp": "Golden Gate Bridge" },
-  { "id": "sydney", "label": "Opéra de Sydney", "year": 1959, "fin": 1973, "wp": "Opéra de Sydney" },
-  { "id": "burj-khalifa", "label": "Burj Khalifa", "year": 2004, "fin": 2010, "wp": "Burj Khalifa" }
+  {
+    "id": "pyramide-kheops",
+    "label": "Pyramide de Khéops",
+    "year": -2560,
+    "wp": "Pyramide de Khéops",
+    "img": "data/images/monuments/pyramide-kheops.jpg"
+  },
+  {
+    "id": "parthenon",
+    "label": "Parthénon",
+    "year": -447,
+    "fin": -432,
+    "wp": "Parthénon",
+    "img": "data/images/monuments/parthenon.jpg"
+  },
+  {
+    "id": "colisee",
+    "label": "Colisée de Rome",
+    "year": 72,
+    "fin": 80,
+    "wp": "Colisée",
+    "img": "data/images/monuments/colisee.jpg"
+  },
+  {
+    "id": "pantheon-rome",
+    "label": "Panthéon de Rome",
+    "year": 118,
+    "fin": 128,
+    "wp": "Panthéon (Rome)",
+    "img": "data/images/monuments/pantheon-rome.jpg"
+  },
+  {
+    "id": "sainte-sophie",
+    "label": "Sainte-Sophie",
+    "year": 532,
+    "fin": 537,
+    "wp": "Sainte-Sophie (Constantinople)",
+    "img": "data/images/monuments/sainte-sophie.jpg"
+  },
+  {
+    "id": "angkor-vat",
+    "label": "Angkor Vat",
+    "year": 1113,
+    "fin": 1150,
+    "wp": "Angkor Vat",
+    "img": "data/images/monuments/angkor-vat.jpg"
+  },
+  {
+    "id": "notre-dame",
+    "label": "Notre-Dame de Paris",
+    "year": 1163,
+    "fin": 1345,
+    "wp": "Cathédrale Notre-Dame de Paris",
+    "img": "data/images/monuments/notre-dame.jpg"
+  },
+  {
+    "id": "chambord",
+    "label": "Château de Chambord",
+    "year": 1519,
+    "fin": 1547,
+    "wp": "Château de Chambord",
+    "img": "data/images/monuments/chambord.jpg"
+  },
+  {
+    "id": "taj-mahal",
+    "label": "Taj Mahal",
+    "year": 1631,
+    "fin": 1653,
+    "wp": "Taj Mahal",
+    "img": "data/images/monuments/taj-mahal.jpg"
+  },
+  {
+    "id": "versailles",
+    "label": "Château de Versailles (grands travaux)",
+    "year": 1661,
+    "fin": 1682,
+    "wp": "Château de Versailles",
+    "img": "data/images/monuments/versailles.jpg"
+  },
+  {
+    "id": "statue-liberte",
+    "label": "Statue de la Liberté",
+    "year": 1886,
+    "wp": "Statue de la Liberté",
+    "img": "data/images/monuments/statue-liberte.jpg"
+  },
+  {
+    "id": "tour-eiffel",
+    "label": "Tour Eiffel",
+    "year": 1887,
+    "fin": 1889,
+    "wp": "Tour Eiffel",
+    "img": "data/images/monuments/tour-eiffel.jpg"
+  },
+  {
+    "id": "empire-state",
+    "label": "Empire State Building",
+    "year": 1930,
+    "fin": 1931,
+    "wp": "Empire State Building",
+    "img": "data/images/monuments/empire-state.jpg"
+  },
+  {
+    "id": "golden-gate",
+    "label": "Golden Gate Bridge",
+    "year": 1933,
+    "fin": 1937,
+    "wp": "Golden Gate Bridge",
+    "img": "data/images/monuments/golden-gate.jpg"
+  },
+  {
+    "id": "sydney",
+    "label": "Opéra de Sydney",
+    "year": 1959,
+    "fin": 1973,
+    "wp": "Opéra de Sydney",
+    "img": "data/images/monuments/sydney.jpg"
+  },
+  {
+    "id": "burj-khalifa",
+    "label": "Burj Khalifa",
+    "year": 2004,
+    "fin": 2010,
+    "wp": "Burj Khalifa",
+    "img": "data/images/monuments/burj-khalifa.jpg"
+  }
 ]

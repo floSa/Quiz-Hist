@@ -21,18 +21,25 @@ python scripts/serve.py        # serveur de dev statique sans cache, port 8531
 
 ## Les jeux
 
-| Jeu | Principe |
+Quatre **thématiques** (paquets de cartes), chacune illustrée et jouable de deux
+façons ; les rois ont en plus un jeu de règne ; une frise mélange tout.
+
+| Thématique | Cartes |
 |---|---|
-| 🏰 **Timeline — Rois de France** | on pioche un roi (avec son portrait), on doit le placer entre deux rois déjà posés sur la frise (sans connaître sa date à l'avance). 41 rois, de Clovis Ier (481) à Louis-Philippe Ier (1830). |
-| 📅 **Dater les rois** | on montre le portrait d'un roi, on retrouve sa période de règne parmi 4 propositions. En difficile, les leurres sont les règnes immédiatement voisins. |
+| 🏰 **Rois de France** | 41 rois, de Clovis Ier (481) à Louis-Philippe Ier (1830) |
+| 🔬 **Découvertes & inventions** | de l'imprimerie (1455) au Web (1989) |
+| ⚔️ **Grands événements** | de la fondation de Rome (−753) à la chute du mur de Berlin (1989) |
+| 🏛️ **Monuments & merveilles** | de la pyramide de Khéops à Burj Khalifa (dates de construction) |
 
-Chaque roi est illustré par un portrait (ou, pour les souverains médiévaux dont
-aucun portrait n'existe, une pièce, un sceau ou une enluminure d'époque).
+| Mode de jeu | Principe |
+|---|---|
+| **Timeline** | on pioche une carte (avec son image) et on la place entre deux cartes déjà posées, sans connaître sa date à l'avance. En difficile, les positions candidates encadrent la bonne. |
+| **Dater** | on montre l'image d'une carte, on retrouve sa date/période parmi 4 propositions. En difficile, les leurres sont les dates les plus proches. |
+| 👑 **Quel roi régnait ?** | on donne une année, on trouve le souverain (rois uniquement). |
+| 🌍 **Timeline mélangée** | comme la Timeline, mais toutes catégories confondues. |
 
-D'autres paquets de cartes sont prévus pour le même moteur Timeline
-(découvertes scientifiques, personnalités historiques, grands événements),
-avec un mode « toutes les cartes mélangées » une fois plusieurs catégories
-disponibles.
+Chaque carte est illustrée (portrait, gravure, photo…). Pour les rois médiévaux
+sans portrait, on utilise une pièce, un sceau ou une enluminure d'époque.
 
 ## Comment ça marche (le moteur, déjà en place)
 
@@ -74,37 +81,47 @@ quiz-histo/
 │   ├── srs.js        moteur de maîtrise (répétition espacée, pur)
 │   ├── store.js       persistance localStorage
 │   ├── settings.js     difficulté globale
-│   ├── timeline.js      moteur générique du jeu Timeline (pur)
-│   ├── datequiz.js       moteur générique du jeu Datation (pur)
-│   ├── data.js            chargement des données de jeu (fetch data/*.json)
-│   ├── games.js             catalogue des jeux (Rois de France pour l'instant)
-│   ├── learn.js               page Apprendre (tableau des rois)
-│   └── app.js                   navigation, cycle de jeu QCM, tableau de bord
+│   ├── format.js        formatage des années (dont av. J.-C.)
+│   ├── timeline.js       moteur générique du jeu Timeline (pur)
+│   ├── datequiz.js        moteur générique du jeu Datation (pur)
+│   ├── reign.js            jeu « quel roi régnait ? » (pur)
+│   ├── data.js             chargement des paquets (fetch data/*.json)
+│   ├── games.js             assemblage des jeux à partir des catégories
+│   ├── learn.js              page Apprendre (sections par thème)
+│   └── app.js                 navigation, cycle de jeu QCM, tableau de bord
 ├── data/
-│   ├── rois_france.json  cartes des jeux (rois + périodes + portraits)
-│   └── portraits/         un JPEG par roi (Wikimedia Commons)
+│   ├── rois_france.json   cartes (rois + règnes + portraits)
+│   ├── decouvertes.json   découvertes & inventions
+│   ├── evenements.json    grands événements
+│   ├── monuments.json     monuments & merveilles
+│   ├── portraits/         un JPEG par roi (Wikimedia Commons)
+│   └── images/            illustrations des autres thèmes (Commons)
 ├── scripts/
 │   ├── serve.py           serveur de dev statique sans cache
-│   └── build_portraits.py récupère les portraits (Wikipédia FR / Commons)
-├── tests/               run.mjs (srs), run_timeline.mjs, run_datequiz.mjs
+│   ├── build_portraits.py récupère les portraits des rois
+│   └── build_images.py    récupère les images des autres thèmes (champ `wp`)
+├── tests/               run.mjs (srs) + run_timeline / run_datequiz / run_reign
 └── docs/               CADRAGE.md, ARCHITECTURE.md
 ```
 
 ## Données & crédits
 
-- **Dates de règne** : liste des monarques de France (Wikipédia), 41 rois de
-  Clovis Ier à Louis-Philippe Ier (empereurs exclus).
-- **Portraits** : [Wikimedia Commons](https://commons.wikimedia.org) via l'API
-  `pageimages` de Wikipédia FR (`python scripts/build_portraits.py`). Licences
-  libres variées selon chaque fichier — voir la page correspondante sur
-  Commons. Merci aux contributeurs. À défaut de portrait (souverains
-  médiévaux), une pièce, un sceau ou une enluminure d'époque est utilisé.
+- **Dates** : dates canoniques (Wikipédia) — 41 rois de France, et des
+  découvertes, événements et monuments célèbres. Les monuments à longue
+  construction et les guerres sont donnés en **périodes** (début–fin).
+- **Images** : [Wikimedia Commons](https://commons.wikimedia.org) via l'API
+  `pageimages` de Wikipédia FR (`scripts/build_portraits.py` pour les rois,
+  `scripts/build_images.py` pour les autres thèmes, à partir du champ `wp` de
+  chaque carte). Licences libres variées selon chaque fichier — voir la page
+  correspondante sur Commons. Merci aux contributeurs. À défaut de portrait
+  (souverains médiévaux), une pièce, un sceau ou une enluminure d'époque est
+  utilisé.
 
 ## Licences & composants
 
 | Composant | Rôle | Licence |
 |---|---|---|
-| [Wikimedia Commons](https://commons.wikimedia.org) | Portraits des rois | licences libres variées (voir chaque fichier) |
+| [Wikimedia Commons](https://commons.wikimedia.org) | Portraits & illustrations | licences libres variées (voir chaque fichier) |
 | **Ce projet** | Code applicatif | MIT — Copyright (c) 2026 floSa |
 
 > Le dépôt ne contient pas de fichier `LICENSE` : le code est destiné à être
