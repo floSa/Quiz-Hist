@@ -19,6 +19,23 @@ export function setDifficulty(v) {
   localStorage.setItem(KEY, v);
 }
 
+// Thématiques cochées dans un jeu (Dater, Qui régnait…), retenues d'une session
+// à l'autre. Retourne [] si rien n'est mémorisé — au jeu de choisir son défaut.
+const SEL_KEY = (game) => `quizhisto.selection.${game}.v1`;
+
+export function getSelection(game) {
+  try {
+    const v = JSON.parse(localStorage.getItem(SEL_KEY(game)));
+    return Array.isArray(v) ? v.filter((x) => typeof x === "string") : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+export function setSelection(game, keys) {
+  localStorage.setItem(SEL_KEY(game), JSON.stringify(keys));
+}
+
 export const DIFFICULTY_LEVELS = [
   { key: "facile", label: "🟢 Facile" },
   { key: "normal", label: "🟡 Normal" },

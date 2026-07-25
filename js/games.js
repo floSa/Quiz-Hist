@@ -1,19 +1,24 @@
-// Catalogue des jeux — assemblé à partir d'une liste de catégories. Chaque
-// catégorie (paquet de cartes { id, label, year, fin? }) génère automatiquement
-// un jeu Timeline et un jeu Datation ; les rois ont en plus un jeu de règne.
-// Une Timeline « mélangée » réunit toutes les cartes.
+// Catalogue des jeux. Un jeu = un MÉCANISME, pas une thématique : la thématique
+// est un simple filtre que le joueur choisit dans le jeu (chips au-dessus du
+// plateau). D'où trois jeux seulement, chacun ouvert à toutes les thématiques
+// pertinentes :
+//   🎴 Timeline      écran dédié (js/timeline_game.js), multi-thématiques
+//   📅 Dater         QCM, multi-thématiques
+//   👑 Qui régnait ? QCM, une thématique de personnes à la fois
 //
 // Exports pour le reste de l'app :
-//   GAMES      liste des jeux (nav + cycle de jeu, voir js/app.js)
+//   GAMES      liste des jeux QCM (nav + cycle de jeu, voir js/app.js)
+//   THEMES     paquets { key, emoji, name, skill, cards } pour la Timeline
 //   SKILLS     clé de compétence -> libellé (tableau de bord)
 //   ITEMS      identifiant d'item -> libellé lisible (détail du tableau de bord)
 //   CATEGORIES paquets pour la page Apprendre (voir js/learn.js)
 import * as data from "./data.js";
-import { createTimelineGame } from "./timeline.js";
+import * as settings from "./settings.js";
 import { createDateGame } from "./datequiz.js";
 import { createReignGame } from "./reign.js";
 
 export const GAMES = [];
+export const THEMES = [];
 export const SKILLS = {};
 export const ITEMS = {};
 export const CATEGORIES = [];
@@ -21,6 +26,7 @@ export const CATEGORIES = [];
 export async function ready() {
   await data.load();
   GAMES.length = 0;
+  THEMES.length = 0;
   CATEGORIES.length = 0;
   for (const k of Object.keys(SKILLS)) delete SKILLS[k];
   for (const k of Object.keys(ITEMS)) delete ITEMS[k];
@@ -28,16 +34,13 @@ export async function ready() {
   const cats = [
     { key: "rois", emoji: "🏰", name: "Rois de France", cards: data.cache.roisFrance,
       periodNoun: "du règne de", info: "dynastie",
-      reign: true, reignTitle: "👑 Quel roi régnait ?",
-      reignQuestion: (y) => `Quel roi régnait en <b>${y}</b> ?` },
-    { key: "presidents", emoji: "🇫🇷", name: "Présidents de la Ve République", cards: data.cache.presidents,
+      reign: true, reignQuestion: "Qui régnait sur la France ?" },
+    { key: "presidents", emoji: "🇫🇷", name: "Présidents de la République", cards: data.cache.presidents,
       periodNoun: "de la présidence de",
-      reign: true, reignTitle: "🗳️ Qui présidait ?",
-      reignQuestion: (y) => `Qui présidait la France en <b>${y}</b> ?` },
+      reign: true, reignQuestion: "Qui présidait la République française ?" },
     { key: "empereurs", emoji: "🏛️", name: "Empereurs romains", cards: data.cache.empereursRomains,
       periodNoun: "du règne de",
-      reign: true, reignTitle: "⚜️ Quel empereur régnait ?",
-      reignQuestion: (y) => `Quel empereur romain régnait en <b>${y}</b> ?` },
+      reign: true, reignQuestion: "Qui régnait sur l'Empire romain ?" },
     { key: "decouvertes", emoji: "🔬", name: "Découvertes & inventions", cards: data.cache.decouvertes,
       periodNoun: "de" },
     { key: "evenements", emoji: "⚔️", name: "Grands événements", cards: data.cache.evenements,
@@ -54,62 +57,45 @@ export async function ready() {
       periodNoun: "de la vie de" },
   ];
 
-  const all = [];
+  const dateThemes = [];
+  const reignThemes = [];
+
   for (const cat of cats) {
     const cards = cat.cards;
-    cards.forEach((c) => (ITEMS[c.id] = c.label));
-    all.push(...cards);
+    // On étiquette chaque carte avec sa catégorie : les jeux mélangent plusieurs
+    // paquets et doivent savoir sous quelle compétence noter chaque réponse.
+    cards.forEach((c) => {
+      ITEMS[c.id] = c.label;
+      c._cat = cat.key;
+    });
 
-    const friseSkill = `frise_${cat.key}`;
-    const dateSkill = `date_${cat.key}`;
-    SKILLS[friseSkill] = `${cat.emoji} ${cat.name} — frise`;
-    SKILLS[dateSkill] = `${cat.emoji} ${cat.name} — dates`;
+    SKILLS[`frise_${cat.key}`] = `${cat.emoji} ${cat.name} — frise`;
+    SKILLS[`date_${cat.key}`] = `${cat.emoji} ${cat.name} — dates`;
 
-    GAMES.push(
-      createTimelineGame({
-        key: `timeline_${cat.key}`,
-        title: `${cat.emoji} ${cat.name}`,
-        sub: "Timeline — place la carte sur la frise",
-        skill: friseSkill,
-        cards,
-      }),
-      createDateGame({
-        key: `date_${cat.key}`,
-        title: `📅 Dater — ${cat.name}`,
-        sub: "Retrouve la date",
-        skill: dateSkill,
-        cards,
-        periodNoun: cat.periodNoun,
-      })
-    );
+    const theme = { key: cat.key, emoji: cat.emoji, name: cat.name, cards };
+    THEMES.push({ ...theme, skill: `frise_${cat.key}` });
+    dateThemes.push({ ...theme, periodNoun: cat.periodNoun });
 
     if (cat.reign) {
-      const reignSkill = `regne_${cat.key}`;
-      SKILLS[reignSkill] = `${cat.emoji} ${cat.name} — qui régnait`;
-      GAMES.push(
-        createReignGame({
-          key: `reign_${cat.key}`,
-          title: cat.reignTitle,
-          sub: "On donne une année, trouve la bonne personne",
-          skill: reignSkill,
-          cards,
-          question: cat.reignQuestion,
-        })
-      );
+      SKILLS[`regne_${cat.key}`] = `${cat.emoji} ${cat.name} — qui régnait`;
+      reignThemes.push({ ...theme, question: cat.reignQuestion });
     }
 
     CATEGORIES.push({ title: `${cat.emoji} ${cat.name}`, cards, info: cat.info });
   }
 
-  // Timeline mélangée : toutes les cartes, tous domaines confondus.
-  SKILLS.frise_mixte = "🌍 Timeline mélangée — frise";
   GAMES.push(
-    createTimelineGame({
-      key: "timeline_mixte",
-      title: "🌍 Timeline mélangée",
-      sub: "Toutes catégories confondues",
-      skill: "frise_mixte",
-      cards: all,
+    createDateGame({
+      key: "dater",
+      title: "📅 Dater",
+      themes: dateThemes,
+      selection: settings.getSelection("dater"),
+    }),
+    createReignGame({
+      key: "reign",
+      title: "👑 Qui régnait ?",
+      themes: reignThemes,
+      selection: settings.getSelection("reign"),
     })
   );
 }

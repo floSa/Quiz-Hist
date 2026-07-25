@@ -5,7 +5,11 @@
     "year": 1678,
     "fin": 1741,
     "wp": "Antonio Vivaldi",
-    "img": "data/images/compositeurs/vivaldi.jpg"
+    "img": "data/images/compositeurs/vivaldi.jpg",
+    "tl": {
+      "event": "Vivaldi publie Les Quatre Saisons",
+      "y": 1725
+    }
   },
   {
     "id": "bach",
@@ -13,7 +17,11 @@
     "year": 1685,
     "fin": 1750,
     "wp": "Jean-Sébastien Bach",
-    "img": "data/images/compositeurs/bach.jpg"
+    "img": "data/images/compositeurs/bach.jpg",
+    "tl": {
+      "event": "Bach devient Cantor à Leipzig",
+      "y": 1723
+    }
   },
   {
     "id": "haendel",
@@ -21,7 +29,12 @@
     "year": 1685,
     "fin": 1759,
     "wp": "Georg Friedrich Haendel",
-    "img": "data/images/compositeurs/haendel.jpg"
+    "img": "data/images/compositeurs/haendel.jpg",
+    "tl": {
+      "event": "Haendel crée Le Messie",
+      "y": 1742,
+      "m": 4
+    }
   },
   {
     "id": "mozart",
@@ -29,7 +42,12 @@
     "year": 1756,
     "fin": 1791,
     "wp": "Wolfgang Amadeus Mozart",
-    "img": "data/images/compositeurs/mozart.jpg"
+    "img": "data/images/compositeurs/mozart.jpg",
+    "tl": {
+      "event": "Création des Noces de Figaro",
+      "y": 1786,
+      "m": 5
+    }
   },
   {
     "id": "beethoven",
@@ -37,7 +55,12 @@
     "year": 1770,
     "fin": 1827,
     "wp": "Ludwig van Beethoven",
-    "img": "data/images/compositeurs/beethoven.jpg"
+    "img": "data/images/compositeurs/beethoven.jpg",
+    "tl": {
+      "event": "Création de la 9e symphonie de Beethoven",
+      "y": 1824,
+      "m": 5
+    }
   },
   {
     "id": "schubert",
@@ -45,7 +68,11 @@
     "year": 1797,
     "fin": 1828,
     "wp": "Franz Schubert",
-    "img": "data/images/compositeurs/schubert.jpg"
+    "img": "data/images/compositeurs/schubert.jpg",
+    "tl": {
+      "event": "Schubert compose la Symphonie inachevée",
+      "y": 1822
+    }
   },
   {
     "id": "chopin",
@@ -53,7 +80,11 @@
     "year": 1810,
     "fin": 1849,
     "wp": "Frédéric Chopin",
-    "img": "data/images/compositeurs/chopin.jpg"
+    "img": "data/images/compositeurs/chopin.jpg",
+    "tl": {
+      "event": "Chopin s'installe à Paris",
+      "y": 1831
+    }
   },
   {
     "id": "liszt",
@@ -61,7 +92,11 @@
     "year": 1811,
     "fin": 1886,
     "wp": "Franz Liszt",
-    "img": "data/images/compositeurs/liszt.jpg"
+    "img": "data/images/compositeurs/liszt.jpg",
+    "tl": {
+      "event": "Liszt, maître de chapelle à Weimar",
+      "y": 1848
+    }
   },
   {
     "id": "verdi",
@@ -69,7 +104,12 @@
     "year": 1813,
     "fin": 1901,
     "wp": "Giuseppe Verdi",
-    "img": "data/images/compositeurs/verdi.jpg"
+    "img": "data/images/compositeurs/verdi.jpg",
+    "tl": {
+      "event": "Création de La Traviata",
+      "y": 1853,
+      "m": 3
+    }
   },
   {
     "id": "wagner",
@@ -77,7 +117,12 @@
     "year": 1813,
     "fin": 1883,
     "wp": "Richard Wagner",
-    "img": "data/images/compositeurs/wagner.jpg"
+    "img": "data/images/compositeurs/wagner.jpg",
+    "tl": {
+      "event": "Premier festival de Bayreuth",
+      "y": 1876,
+      "m": 8
+    }
   },
   {
     "id": "brahms",
@@ -85,7 +130,12 @@
     "year": 1833,
     "fin": 1897,
     "wp": "Johannes Brahms",
-    "img": "data/images/compositeurs/brahms.jpg"
+    "img": "data/images/compositeurs/brahms.jpg",
+    "tl": {
+      "event": "Création de la 1re symphonie de Brahms",
+      "y": 1876,
+      "m": 11
+    }
   },
   {
     "id": "tchaikovski",
@@ -93,7 +143,12 @@
     "year": 1840,
     "fin": 1893,
     "wp": "Piotr Ilitch Tchaïkovski",
-    "img": "data/images/compositeurs/tchaikovski.jpg"
+    "img": "data/images/compositeurs/tchaikovski.jpg",
+    "tl": {
+      "event": "Création du Lac des cygnes",
+      "y": 1877,
+      "m": 3
+    }
   },
   {
     "id": "debussy",
@@ -101,7 +156,11 @@
     "year": 1862,
     "fin": 1918,
     "wp": "Claude Debussy",
-    "img": "data/images/compositeurs/debussy.jpg"
+    "img": "data/images/compositeurs/debussy.jpg",
+    "tl": {
+      "event": "Prélude à l'après-midi d'un faune",
+      "y": 1894
+    }
   },
   {
     "id": "ravel",
@@ -109,7 +168,12 @@
     "year": 1875,
     "fin": 1937,
     "wp": "Maurice Ravel",
-    "img": "data/images/compositeurs/ravel.jpg"
+    "img": "data/images/compositeurs/ravel.jpg",
+    "tl": {
+      "event": "Création du Boléro de Ravel",
+      "y": 1928,
+      "m": 11
+    }
   },
   {
     "id": "stravinsky",
@@ -117,6 +181,11 @@
     "year": 1882,
     "fin": 1971,
     "wp": "Igor Stravinsky",
-    "img": "data/images/compositeurs/stravinsky.jpg"
+    "img": "data/images/compositeurs/stravinsky.jpg",
+    "tl": {
+      "event": "Création du Sacre du printemps (scandale)",
+      "y": 1913,
+      "m": 5
+    }
   }
 ]

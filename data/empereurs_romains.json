@@ -5,7 +5,12 @@
     "year": -27,
     "fin": 14,
     "wp": "Auguste",
-    "img": "data/images/empereurs_romains/auguste.jpg"
+    "img": "data/images/empereurs_romains/auguste.jpg",
+    "tl": {
+      "event": "Octave devient Auguste, premier empereur",
+      "y": -27,
+      "m": 1
+    }
   },
   {
     "id": "tibere",
@@ -13,7 +18,11 @@
     "year": 14,
     "fin": 37,
     "wp": "Tibère",
-    "img": "data/images/empereurs_romains/tibere.jpg"
+    "img": "data/images/empereurs_romains/tibere.jpg",
+    "tl": {
+      "event": "Avènement de Tibère",
+      "y": 14
+    }
   },
   {
     "id": "caligula",
@@ -21,7 +30,11 @@
     "year": 37,
     "fin": 41,
     "wp": "Caligula",
-    "img": "data/images/empereurs_romains/caligula.jpg"
+    "img": "data/images/empereurs_romains/caligula.jpg",
+    "tl": {
+      "event": "Avènement de Caligula",
+      "y": 37
+    }
   },
   {
     "id": "claude",
@@ -29,7 +42,11 @@
     "year": 41,
     "fin": 54,
     "wp": "Claude (empereur romain)",
-    "img": "data/images/empereurs_romains/claude.jpg"
+    "img": "data/images/empereurs_romains/claude.jpg",
+    "tl": {
+      "event": "Avènement de Claude",
+      "y": 41
+    }
   },
   {
     "id": "neron",
@@ -37,7 +54,12 @@
     "year": 54,
     "fin": 68,
     "wp": "Néron",
-    "img": "data/images/empereurs_romains/neron.jpg"
+    "img": "data/images/empereurs_romains/neron.jpg",
+    "tl": {
+      "event": "Suicide de Néron",
+      "y": 68,
+      "m": 6
+    }
   },
   {
     "id": "vespasien",
@@ -45,7 +67,11 @@
     "year": 69,
     "fin": 79,
     "wp": "Vespasien",
-    "img": "data/images/empereurs_romains/vespasien.jpg"
+    "img": "data/images/empereurs_romains/vespasien.jpg",
+    "tl": {
+      "event": "Avènement de Vespasien",
+      "y": 69
+    }
   },
   {
     "id": "titus",
@@ -53,7 +79,11 @@
     "year": 79,
     "fin": 81,
     "wp": "Titus (empereur romain)",
-    "img": "data/images/empereurs_romains/titus.jpg"
+    "img": "data/images/empereurs_romains/titus.jpg",
+    "tl": {
+      "event": "Avènement de Titus",
+      "y": 79
+    }
   },
   {
     "id": "domitien",
@@ -61,7 +91,12 @@
     "year": 81,
     "fin": 96,
     "wp": "Domitien",
-    "img": "data/images/empereurs_romains/domitien.jpg"
+    "img": "data/images/empereurs_romains/domitien.jpg",
+    "tl": {
+      "event": "Assassinat de Domitien",
+      "y": 96,
+      "m": 9
+    }
   },
   {
     "id": "trajan",
@@ -69,7 +104,11 @@
     "year": 98,
     "fin": 117,
     "wp": "Trajan",
-    "img": "data/images/empereurs_romains/trajan.jpg"
+    "img": "data/images/empereurs_romains/trajan.jpg",
+    "tl": {
+      "event": "Avènement de Trajan",
+      "y": 98
+    }
   },
   {
     "id": "hadrien",
@@ -77,7 +116,11 @@
     "year": 117,
     "fin": 138,
     "wp": "Hadrien",
-    "img": "data/images/empereurs_romains/hadrien.jpg"
+    "img": "data/images/empereurs_romains/hadrien.jpg",
+    "tl": {
+      "event": "Avènement d'Hadrien",
+      "y": 117
+    }
   },
   {
     "id": "marc-aurele",
@@ -85,7 +128,11 @@
     "year": 161,
     "fin": 180,
     "wp": "Marc Aurèle",
-    "img": "data/images/empereurs_romains/marc-aurele.jpg"
+    "img": "data/images/empereurs_romains/marc-aurele.jpg",
+    "tl": {
+      "event": "Avènement de Marc Aurèle",
+      "y": 161
+    }
   },
   {
     "id": "commode",
@@ -93,7 +140,12 @@
     "year": 180,
     "fin": 192,
     "wp": "Commode (empereur)",
-    "img": "data/images/empereurs_romains/commode.jpg"
+    "img": "data/images/empereurs_romains/commode.jpg",
+    "tl": {
+      "event": "Assassinat de Commode",
+      "y": 192,
+      "m": 12
+    }
   },
   {
     "id": "septime-severe",
@@ -101,7 +153,11 @@
     "year": 193,
     "fin": 211,
     "wp": "Septime Sévère",
-    "img": "data/images/empereurs_romains/septime-severe.jpg"
+    "img": "data/images/empereurs_romains/septime-severe.jpg",
+    "tl": {
+      "event": "Avènement de Septime Sévère",
+      "y": 193
+    }
   },
   {
     "id": "diocletien",
@@ -109,7 +165,12 @@
     "year": 284,
     "fin": 305,
     "wp": "Dioclétien",
-    "img": "data/images/empereurs_romains/diocletien.jpg"
+    "img": "data/images/empereurs_romains/diocletien.jpg",
+    "tl": {
+      "event": "Abdication de Dioclétien",
+      "y": 305,
+      "m": 5
+    }
   },
   {
     "id": "constantin",
@@ -117,7 +178,12 @@
     "year": 306,
     "fin": 337,
     "wp": "Constantin Ier (empereur romain)",
-    "img": "data/images/empereurs_romains/constantin.jpg"
+    "img": "data/images/empereurs_romains/constantin.jpg",
+    "tl": {
+      "event": "Fondation de Constantinople",
+      "y": 330,
+      "m": 5
+    }
   },
   {
     "id": "theodose",
@@ -125,6 +191,11 @@
     "year": 379,
     "fin": 395,
     "wp": "Théodose Ier",
-    "img": "data/images/empereurs_romains/theodose.jpg"
+    "img": "data/images/empereurs_romains/theodose.jpg",
+    "tl": {
+      "event": "Mort de Théodose : partage de l'Empire",
+      "y": 395,
+      "m": 1
+    }
   }
 ]

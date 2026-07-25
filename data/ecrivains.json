@@ -5,7 +5,11 @@
     "year": 1547,
     "fin": 1616,
     "wp": "Miguel de Cervantès",
-    "img": "data/images/ecrivains/cervantes.jpg"
+    "img": "data/images/ecrivains/cervantes.jpg",
+    "tl": {
+      "event": "Cervantès publie Don Quichotte",
+      "y": 1605
+    }
   },
   {
     "id": "shakespeare",
@@ -13,7 +17,11 @@
     "year": 1564,
     "fin": 1616,
     "wp": "William Shakespeare",
-    "img": "data/images/ecrivains/shakespeare.jpg"
+    "img": "data/images/ecrivains/shakespeare.jpg",
+    "tl": {
+      "event": "Construction du théâtre du Globe",
+      "y": 1599
+    }
   },
   {
     "id": "moliere",
@@ -21,7 +29,12 @@
     "year": 1622,
     "fin": 1673,
     "wp": "Molière",
-    "img": "data/images/ecrivains/moliere.jpg"
+    "img": "data/images/ecrivains/moliere.jpg",
+    "tl": {
+      "event": "Molière meurt en scène (Le Malade imaginaire)",
+      "y": 1673,
+      "m": 2
+    }
   },
   {
     "id": "racine",
@@ -29,7 +42,11 @@
     "year": 1639,
     "fin": 1699,
     "wp": "Jean Racine",
-    "img": "data/images/ecrivains/racine.jpg"
+    "img": "data/images/ecrivains/racine.jpg",
+    "tl": {
+      "event": "Racine crée Phèdre",
+      "y": 1677
+    }
   },
   {
     "id": "voltaire",
@@ -37,7 +54,11 @@
     "year": 1694,
     "fin": 1778,
     "wp": "Voltaire",
-    "img": "data/images/ecrivains/voltaire.jpg"
+    "img": "data/images/ecrivains/voltaire.jpg",
+    "tl": {
+      "event": "Voltaire publie Candide",
+      "y": 1759
+    }
   },
   {
     "id": "rousseau",
@@ -45,7 +66,11 @@
     "year": 1712,
     "fin": 1778,
     "wp": "Jean-Jacques Rousseau",
-    "img": "data/images/ecrivains/rousseau.jpg"
+    "img": "data/images/ecrivains/rousseau.jpg",
+    "tl": {
+      "event": "Rousseau publie Du contrat social",
+      "y": 1762
+    }
   },
   {
     "id": "goethe",
@@ -53,7 +78,11 @@
     "year": 1749,
     "fin": 1832,
     "wp": "Johann Wolfgang von Goethe",
-    "img": "data/images/ecrivains/goethe.jpg"
+    "img": "data/images/ecrivains/goethe.jpg",
+    "tl": {
+      "event": "Goethe publie Werther",
+      "y": 1774
+    }
   },
   {
     "id": "balzac",
@@ -61,7 +90,11 @@
     "year": 1799,
     "fin": 1850,
     "wp": "Honoré de Balzac",
-    "img": "data/images/ecrivains/balzac.jpg"
+    "img": "data/images/ecrivains/balzac.jpg",
+    "tl": {
+      "event": "Balzac publie Le Père Goriot",
+      "y": 1835
+    }
   },
   {
     "id": "hugo",
@@ -69,7 +102,11 @@
     "year": 1802,
     "fin": 1885,
     "wp": "Victor Hugo",
-    "img": "data/images/ecrivains/hugo.jpg"
+    "img": "data/images/ecrivains/hugo.jpg",
+    "tl": {
+      "event": "Hugo publie Les Misérables",
+      "y": 1862
+    }
   },
   {
     "id": "baudelaire",
@@ -77,7 +114,11 @@
     "year": 1821,
     "fin": 1867,
     "wp": "Charles Baudelaire",
-    "img": "data/images/ecrivains/baudelaire.jpg"
+    "img": "data/images/ecrivains/baudelaire.jpg",
+    "tl": {
+      "event": "Baudelaire publie Les Fleurs du mal",
+      "y": 1857
+    }
   },
   {
     "id": "dostoievski",
@@ -85,7 +126,11 @@
     "year": 1821,
     "fin": 1881,
     "wp": "Fiodor Dostoïevski",
-    "img": "data/images/ecrivains/dostoievski.jpg"
+    "img": "data/images/ecrivains/dostoievski.jpg",
+    "tl": {
+      "event": "Dostoïevski publie Crime et Châtiment",
+      "y": 1866
+    }
   },
   {
     "id": "tolstoi",
@@ -93,7 +138,11 @@
     "year": 1828,
     "fin": 1910,
     "wp": "Léon Tolstoï",
-    "img": "data/images/ecrivains/tolstoi.jpg"
+    "img": "data/images/ecrivains/tolstoi.jpg",
+    "tl": {
+      "event": "Tolstoï achève Guerre et Paix",
+      "y": 1869
+    }
   },
   {
     "id": "zola",
@@ -101,7 +150,12 @@
     "year": 1840,
     "fin": 1902,
     "wp": "Émile Zola",
-    "img": "data/images/ecrivains/zola.jpg"
+    "img": "data/images/ecrivains/zola.jpg",
+    "tl": {
+      "event": "Zola publie « J'accuse…! »",
+      "y": 1898,
+      "m": 1
+    }
   },
   {
     "id": "proust",
@@ -109,7 +163,12 @@
     "year": 1871,
     "fin": 1922,
     "wp": "Marcel Proust",
-    "img": "data/images/ecrivains/proust.jpg"
+    "img": "data/images/ecrivains/proust.jpg",
+    "tl": {
+      "event": "Proust publie Du côté de chez Swann",
+      "y": 1913,
+      "m": 11
+    }
   },
   {
     "id": "camus",
@@ -117,6 +176,10 @@
     "year": 1913,
     "fin": 1960,
     "wp": "Albert Camus",
-    "img": "data/images/ecrivains/camus.jpg"
+    "img": "data/images/ecrivains/camus.jpg",
+    "tl": {
+      "event": "Camus publie L'Étranger",
+      "y": 1942
+    }
   }
 ]

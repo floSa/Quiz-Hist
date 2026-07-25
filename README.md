@@ -6,8 +6,8 @@
 ![Build](https://img.shields.io/badge/build-aucun-555555)
 
 Même architecture que son cousin [quiz-trainer](https://github.com/floSa/quiz-trainer) (géographie) :
-moteur de maîtrise, persistance locale, tableau de bord. Premier jeu en
-place : **Timeline — Rois de France**.
+moteur de maîtrise, persistance locale, tableau de bord. Jeu phare :
+**Timeline** interactif (place les cartes sur la frise, modes mort subite / infini).
 
 ## Démarrage
 
@@ -28,7 +28,7 @@ frise mélange tout.
 | Thématique | Cartes |
 |---|---|
 | 🏰 **Rois de France** | 41 rois, de Clovis Ier (481) à Louis-Philippe Ier (1830) |
-| 🇫🇷 **Présidents de la Ve République** | de De Gaulle à Macron |
+| 🇫🇷 **Présidents de la République** | 25 présidents, de Louis-Napoléon Bonaparte (IIe, 1848) à Macron (Ve) |
 | 🏛️ **Empereurs romains** | 16 empereurs, d'Auguste à Théodose Ier |
 | 🔬 **Découvertes & inventions** | de l'imprimerie (1455) au Web (1989) |
 | ⚔️ **Grands événements** | de la fondation de Rome (−753) à la chute du mur de Berlin (1989) |
@@ -40,10 +40,19 @@ frise mélange tout.
 
 | Mode de jeu | Principe |
 |---|---|
-| **Timeline** | on pioche une carte (avec son image) et on la place entre deux cartes déjà posées, sans connaître sa date à l'avance. En difficile, les positions candidates encadrent la bonne. |
-| **Dater** | on montre l'image d'une carte, on retrouve sa date/période parmi 4 propositions. En difficile, les leurres sont les dates les plus proches. |
-| 👑 **Qui régnait ?** | on donne une année, on trouve la bonne personne (rois, présidents, empereurs). |
-| 🌍 **Timeline mélangée** | comme la Timeline, mais toutes catégories confondues. |
+| 🎴 **Timeline** | jeu interactif transverse. À l'écran de départ on choisit un **mode** et une ou plusieurs **thématiques** (ou toutes). Deux cartes tirées au hasard forment la frise ; on pioche une carte (image + **événement daté**, sans sa date) et on la place dans **n'importe quel trou** — au début, à la fin, ou entre deux cartes. La date n'est révélée qu'après. Chaque carte « période » (règne, mandat, vie, monument) est ancrée sur un **fait marquant précis et propre au sujet de la carte** (une personne → sacre, mort, acte personnel ; un monument → son inauguration ; un artiste → son œuvre — jamais une bataille ou une loi générale, qui aurait sa propre carte). L'intervalle reste réservé aux jeux Dater / Qui régnait. |
+| 📅 **Dater** | on montre l'image d'une carte (à côté des réponses), on retrouve sa date/période parmi 4 propositions. Les thématiques se cochent en haut du jeu — une, plusieurs ou toutes. En difficile, les leurres sont les dates les plus proches. |
+| 👑 **Qui régnait ?** | une année s'affiche en grand, on retrouve qui gouvernait parmi 4 **portraits**. Une thématique de personnes à la fois (rois / présidents / empereurs), sinon la réponse ne serait pas unique. |
+
+> Un jeu = un **mécanisme**, pas une thématique : celle-ci est un filtre choisi
+> dans le jeu (et mémorisé), pas une entrée de menu de plus.
+
+Deux modes de Timeline :
+
+| Mode | Principe |
+|---|---|
+| ☠️ **Mort subite** | la première erreur arrête la partie (le bon trou est montré). |
+| ♾️ **Infini** | une carte mal placée est quand même remise au bon endroit, signalée par un voile rouge, et l'on enchaîne jusqu'à 50 cartes ; au-delà de 25, la frise passe sur deux lignes. |
 
 Chaque carte est illustrée (portrait, tableau, photo, gravure…). Pour les rois
 médiévaux sans portrait, on utilise une pièce, un sceau ou une enluminure.
@@ -62,11 +71,12 @@ médiévaux sans portrait, on utilise une pièce, un sceau ou une enluminure.
 
 ## Ajouter un jeu
 
-Le contrat générique est documenté en tête de [`js/games.js`](js/games.js) :
-un objet `{ key, title, sub, build(state, recent) }` qui retourne une
-question QCM (texte ou image). Le jeu Timeline en est une implémentation
-prête à réutiliser pour d'autres paquets de cartes : voir
-[`js/timeline.js`](js/timeline.js) et
+Le contrat générique des jeux QCM (Dater, Qui régnait) est documenté en tête de
+[`js/games.js`](js/games.js) : un objet `{ key, title, sub, build(state,
+recent) }` qui retourne une question QCM (texte ou image). Le jeu **Timeline**,
+lui, est interactif et transverse : il pilote son propre écran
+([`js/timeline_game.js`](js/timeline_game.js)) et se sert de `games.THEMES` pour
+proposer les paquets de cartes. Voir
 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## Tests
@@ -89,7 +99,8 @@ quiz-histo/
 │   ├── store.js       persistance localStorage
 │   ├── settings.js     difficulté globale
 │   ├── format.js        formatage des années (dont av. J.-C.)
-│   ├── timeline.js       moteur générique du jeu Timeline (pur)
+│   ├── timeline.js       helpers de frise (trous, insertion triée — purs)
+│   ├── timeline_game.js  jeu Timeline interactif (écran, modes, placement)
 │   ├── datequiz.js        moteur générique du jeu Datation (pur)
 │   ├── reign.js            jeu « quel roi régnait ? » (pur)
 │   ├── data.js             chargement des paquets (fetch data/*.json)
@@ -103,9 +114,10 @@ quiz-histo/
 │   ├── portraits/         un JPEG par roi (Wikimedia Commons)
 │   └── images/<thème>/    illustrations des autres thèmes (Commons)
 ├── scripts/
-│   ├── serve.py           serveur de dev statique sans cache
-│   ├── build_portraits.py récupère les portraits des rois
-│   └── build_images.py    récupère les images des autres thèmes (champ `wp`)
+│   ├── serve.py                serveur de dev statique sans cache
+│   ├── build_portraits.py      récupère les portraits des rois
+│   ├── build_images.py         images des autres thèmes (champ `wp`)
+│   └── build_timeline_events.py ancrage Timeline `tl` (faits marquants datés)
 ├── tests/               run.mjs (srs) + run_timeline / run_datequiz / run_reign
 └── docs/               CADRAGE.md, ARCHITECTURE.md
 ```

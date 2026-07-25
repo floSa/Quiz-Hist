@@ -5,7 +5,11 @@
     "dynastie": "Mérovingiens",
     "year": 481,
     "fin": 511,
-    "img": "data/portraits/clovis-i.jpg"
+    "img": "data/portraits/clovis-i.jpg",
+    "tl": {
+      "event": "Baptême de Clovis à Reims",
+      "y": 496
+    }
   },
   {
     "id": "dagobert-i",
@@ -13,7 +17,11 @@
     "dynastie": "Mérovingiens",
     "year": 629,
     "fin": 639,
-    "img": "data/portraits/dagobert-i.jpg"
+    "img": "data/portraits/dagobert-i.jpg",
+    "tl": {
+      "event": "Avènement de Dagobert Ier",
+      "y": 629
+    }
   },
   {
     "id": "pepin-le-bref",
@@ -21,7 +29,11 @@
     "dynastie": "Carolingiens",
     "year": 751,
     "fin": 768,
-    "img": "data/portraits/pepin-le-bref.jpg"
+    "img": "data/portraits/pepin-le-bref.jpg",
+    "tl": {
+      "event": "Sacre de Pépin le Bref",
+      "y": 751
+    }
   },
   {
     "id": "charlemagne",
@@ -29,7 +41,12 @@
     "dynastie": "Carolingiens",
     "year": 768,
     "fin": 814,
-    "img": "data/portraits/charlemagne.jpg"
+    "img": "data/portraits/charlemagne.jpg",
+    "tl": {
+      "event": "Couronnement impérial de Charlemagne",
+      "y": 800,
+      "m": 12
+    }
   },
   {
     "id": "louis-i-le-pieux",
@@ -37,7 +54,11 @@
     "dynastie": "Carolingiens",
     "year": 814,
     "fin": 840,
-    "img": "data/portraits/louis-i-le-pieux.jpg"
+    "img": "data/portraits/louis-i-le-pieux.jpg",
+    "tl": {
+      "event": "Avènement de Louis Ier le Pieux",
+      "y": 814
+    }
   },
   {
     "id": "charles-ii-le-chauve",
@@ -45,7 +66,11 @@
     "dynastie": "Carolingiens",
     "year": 843,
     "fin": 877,
-    "img": "data/portraits/charles-ii-le-chauve.jpg"
+    "img": "data/portraits/charles-ii-le-chauve.jpg",
+    "tl": {
+      "event": "Avènement de Charles II le Chauve",
+      "y": 843
+    }
   },
   {
     "id": "hugues-capet",
@@ -53,7 +78,11 @@
     "dynastie": "Capétiens directs",
     "year": 987,
     "fin": 996,
-    "img": "data/portraits/hugues-capet.jpg"
+    "img": "data/portraits/hugues-capet.jpg",
+    "tl": {
+      "event": "Sacre de Hugues Capet",
+      "y": 987
+    }
   },
   {
     "id": "robert-ii-le-pieux",
@@ -61,7 +90,11 @@
     "dynastie": "Capétiens directs",
     "year": 996,
     "fin": 1031,
-    "img": "data/portraits/robert-ii-le-pieux.jpg"
+    "img": "data/portraits/robert-ii-le-pieux.jpg",
+    "tl": {
+      "event": "Avènement de Robert II le Pieux",
+      "y": 996
+    }
   },
   {
     "id": "henri-i",
@@ -69,7 +102,11 @@
     "dynastie": "Capétiens directs",
     "year": 1031,
     "fin": 1060,
-    "img": "data/portraits/henri-i.jpg"
+    "img": "data/portraits/henri-i.jpg",
+    "tl": {
+      "event": "Avènement d'Henri Ier",
+      "y": 1031
+    }
   },
   {
     "id": "philippe-i",
@@ -77,7 +114,11 @@
     "dynastie": "Capétiens directs",
     "year": 1060,
     "fin": 1108,
-    "img": "data/portraits/philippe-i.jpg"
+    "img": "data/portraits/philippe-i.jpg",
+    "tl": {
+      "event": "Avènement de Philippe Ier",
+      "y": 1060
+    }
   },
   {
     "id": "louis-vi-le-gros",
@@ -85,7 +126,11 @@
     "dynastie": "Capétiens directs",
     "year": 1108,
     "fin": 1137,
-    "img": "data/portraits/louis-vi-le-gros.jpg"
+    "img": "data/portraits/louis-vi-le-gros.jpg",
+    "tl": {
+      "event": "Avènement de Louis VI le Gros",
+      "y": 1108
+    }
   },
   {
     "id": "louis-vii-le-jeune",
@@ -93,7 +138,11 @@
     "dynastie": "Capétiens directs",
     "year": 1137,
     "fin": 1180,
-    "img": "data/portraits/louis-vii-le-jeune.jpg"
+    "img": "data/portraits/louis-vii-le-jeune.jpg",
+    "tl": {
+      "event": "Avènement de Louis VII le Jeune",
+      "y": 1137
+    }
   },
   {
     "id": "philippe-ii-auguste",
@@ -101,7 +150,11 @@
     "dynastie": "Capétiens directs",
     "year": 1180,
     "fin": 1223,
-    "img": "data/portraits/philippe-ii-auguste.jpg"
+    "img": "data/portraits/philippe-ii-auguste.jpg",
+    "tl": {
+      "event": "Avènement de Philippe II Auguste",
+      "y": 1180
+    }
   },
   {
     "id": "louis-viii-le-lion",
@@ -109,7 +162,11 @@
     "dynastie": "Capétiens directs",
     "year": 1223,
     "fin": 1226,
-    "img": "data/portraits/louis-viii-le-lion.jpg"
+    "img": "data/portraits/louis-viii-le-lion.jpg",
+    "tl": {
+      "event": "Avènement de Louis VIII le Lion",
+      "y": 1223
+    }
   },
   {
     "id": "louis-ix-saint-louis",
@@ -117,7 +174,11 @@
     "dynastie": "Capétiens directs",
     "year": 1226,
     "fin": 1270,
-    "img": "data/portraits/louis-ix-saint-louis.jpg"
+    "img": "data/portraits/louis-ix-saint-louis.jpg",
+    "tl": {
+      "event": "Avènement de Louis IX (Saint Louis)",
+      "y": 1226
+    }
   },
   {
     "id": "philippe-iii-le-hardi",
@@ -125,7 +186,11 @@
     "dynastie": "Capétiens directs",
     "year": 1270,
     "fin": 1285,
-    "img": "data/portraits/philippe-iii-le-hardi.jpg"
+    "img": "data/portraits/philippe-iii-le-hardi.jpg",
+    "tl": {
+      "event": "Avènement de Philippe III le Hardi",
+      "y": 1270
+    }
   },
   {
     "id": "philippe-iv-le-bel",
@@ -133,7 +198,11 @@
     "dynastie": "Capétiens directs",
     "year": 1285,
     "fin": 1314,
-    "img": "data/portraits/philippe-iv-le-bel.jpg"
+    "img": "data/portraits/philippe-iv-le-bel.jpg",
+    "tl": {
+      "event": "Avènement de Philippe IV le Bel",
+      "y": 1285
+    }
   },
   {
     "id": "louis-x-le-hutin",
@@ -141,7 +210,11 @@
     "dynastie": "Capétiens directs",
     "year": 1314,
     "fin": 1316,
-    "img": "data/portraits/louis-x-le-hutin.jpg"
+    "img": "data/portraits/louis-x-le-hutin.jpg",
+    "tl": {
+      "event": "Avènement de Louis X le Hutin",
+      "y": 1314
+    }
   },
   {
     "id": "philippe-v-le-long",
@@ -149,7 +222,11 @@
     "dynastie": "Capétiens directs",
     "year": 1316,
     "fin": 1322,
-    "img": "data/portraits/philippe-v-le-long.jpg"
+    "img": "data/portraits/philippe-v-le-long.jpg",
+    "tl": {
+      "event": "Avènement de Philippe V le Long",
+      "y": 1316
+    }
   },
   {
     "id": "charles-iv-le-bel",
@@ -157,7 +234,11 @@
     "dynastie": "Capétiens directs",
     "year": 1322,
     "fin": 1328,
-    "img": "data/portraits/charles-iv-le-bel.jpg"
+    "img": "data/portraits/charles-iv-le-bel.jpg",
+    "tl": {
+      "event": "Avènement de Charles IV le Bel",
+      "y": 1322
+    }
   },
   {
     "id": "philippe-vi",
@@ -165,7 +246,11 @@
     "dynastie": "Valois",
     "year": 1328,
     "fin": 1350,
-    "img": "data/portraits/philippe-vi.jpg"
+    "img": "data/portraits/philippe-vi.jpg",
+    "tl": {
+      "event": "Avènement de Philippe VI de Valois",
+      "y": 1328
+    }
   },
   {
     "id": "jean-ii-le-bon",
@@ -173,7 +258,11 @@
     "dynastie": "Valois",
     "year": 1350,
     "fin": 1364,
-    "img": "data/portraits/jean-ii-le-bon.jpg"
+    "img": "data/portraits/jean-ii-le-bon.jpg",
+    "tl": {
+      "event": "Avènement de Jean II le Bon",
+      "y": 1350
+    }
   },
   {
     "id": "charles-v-le-sage",
@@ -181,7 +270,11 @@
     "dynastie": "Valois",
     "year": 1364,
     "fin": 1380,
-    "img": "data/portraits/charles-v-le-sage.jpg"
+    "img": "data/portraits/charles-v-le-sage.jpg",
+    "tl": {
+      "event": "Avènement de Charles V le Sage",
+      "y": 1364
+    }
   },
   {
     "id": "charles-vi",
@@ -189,7 +282,11 @@
     "dynastie": "Valois",
     "year": 1380,
     "fin": 1422,
-    "img": "data/portraits/charles-vi.jpg"
+    "img": "data/portraits/charles-vi.jpg",
+    "tl": {
+      "event": "Première crise de folie de Charles VI",
+      "y": 1392
+    }
   },
   {
     "id": "charles-vii",
@@ -197,7 +294,12 @@
     "dynastie": "Valois",
     "year": 1422,
     "fin": 1461,
-    "img": "data/portraits/charles-vii.jpg"
+    "img": "data/portraits/charles-vii.jpg",
+    "tl": {
+      "event": "Sacre de Charles VII à Reims",
+      "y": 1429,
+      "m": 7
+    }
   },
   {
     "id": "louis-xi",
@@ -205,7 +307,11 @@
     "dynastie": "Valois",
     "year": 1461,
     "fin": 1483,
-    "img": "data/portraits/louis-xi.jpg"
+    "img": "data/portraits/louis-xi.jpg",
+    "tl": {
+      "event": "Avènement de Louis XI",
+      "y": 1461
+    }
   },
   {
     "id": "charles-viii",
@@ -213,7 +319,11 @@
     "dynastie": "Valois",
     "year": 1483,
     "fin": 1498,
-    "img": "data/portraits/charles-viii.jpg"
+    "img": "data/portraits/charles-viii.jpg",
+    "tl": {
+      "event": "Avènement de Charles VIII",
+      "y": 1483
+    }
   },
   {
     "id": "louis-xii",
@@ -221,7 +331,11 @@
     "dynastie": "Valois",
     "year": 1498,
     "fin": 1515,
-    "img": "data/portraits/louis-xii.jpg"
+    "img": "data/portraits/louis-xii.jpg",
+    "tl": {
+      "event": "Avènement de Louis XII",
+      "y": 1498
+    }
   },
   {
     "id": "francois-i",
@@ -229,7 +343,12 @@
     "dynastie": "Valois",
     "year": 1515,
     "fin": 1547,
-    "img": "data/portraits/francois-i.jpg"
+    "img": "data/portraits/francois-i.jpg",
+    "tl": {
+      "event": "François Ier fait prisonnier à Pavie",
+      "y": 1525,
+      "m": 2
+    }
   },
   {
     "id": "henri-ii",
@@ -237,7 +356,12 @@
     "dynastie": "Valois",
     "year": 1547,
     "fin": 1559,
-    "img": "data/portraits/henri-ii.jpg"
+    "img": "data/portraits/henri-ii.jpg",
+    "tl": {
+      "event": "Mort d'Henri II en tournoi",
+      "y": 1559,
+      "m": 7
+    }
   },
   {
     "id": "francois-ii",
@@ -245,7 +369,12 @@
     "dynastie": "Valois",
     "year": 1559,
     "fin": 1560,
-    "img": "data/portraits/francois-ii.jpg"
+    "img": "data/portraits/francois-ii.jpg",
+    "tl": {
+      "event": "Mort précoce de François II",
+      "y": 1560,
+      "m": 12
+    }
   },
   {
     "id": "charles-ix",
@@ -253,7 +382,12 @@
     "dynastie": "Valois",
     "year": 1560,
     "fin": 1574,
-    "img": "data/portraits/charles-ix.jpg"
+    "img": "data/portraits/charles-ix.jpg",
+    "tl": {
+      "event": "Mort de Charles IX",
+      "y": 1574,
+      "m": 5
+    }
   },
   {
     "id": "henri-iii",
@@ -261,7 +395,12 @@
     "dynastie": "Valois",
     "year": 1574,
     "fin": 1589,
-    "img": "data/portraits/henri-iii.jpg"
+    "img": "data/portraits/henri-iii.jpg",
+    "tl": {
+      "event": "Assassinat d'Henri III",
+      "y": 1589,
+      "m": 8
+    }
   },
   {
     "id": "henri-iv",
@@ -269,7 +408,12 @@
     "dynastie": "Bourbons",
     "year": 1589,
     "fin": 1610,
-    "img": "data/portraits/henri-iv.jpg"
+    "img": "data/portraits/henri-iv.jpg",
+    "tl": {
+      "event": "Assassinat d'Henri IV par Ravaillac",
+      "y": 1610,
+      "m": 5
+    }
   },
   {
     "id": "louis-xiii",
@@ -277,7 +421,12 @@
     "dynastie": "Bourbons",
     "year": 1610,
     "fin": 1643,
-    "img": "data/portraits/louis-xiii.jpg"
+    "img": "data/portraits/louis-xiii.jpg",
+    "tl": {
+      "event": "Sacre de Louis XIII à Reims",
+      "y": 1610,
+      "m": 10
+    }
   },
   {
     "id": "louis-xiv",
@@ -285,7 +434,12 @@
     "dynastie": "Bourbons",
     "year": 1643,
     "fin": 1715,
-    "img": "data/portraits/louis-xiv.jpg"
+    "img": "data/portraits/louis-xiv.jpg",
+    "tl": {
+      "event": "Début du règne personnel de Louis XIV",
+      "y": 1661,
+      "m": 3
+    }
   },
   {
     "id": "louis-xv",
@@ -293,7 +447,12 @@
     "dynastie": "Bourbons",
     "year": 1715,
     "fin": 1774,
-    "img": "data/portraits/louis-xv.jpg"
+    "img": "data/portraits/louis-xv.jpg",
+    "tl": {
+      "event": "Attentat de Damiens contre Louis XV",
+      "y": 1757,
+      "m": 1
+    }
   },
   {
     "id": "louis-xvi",
@@ -301,7 +460,12 @@
     "dynastie": "Bourbons",
     "year": 1774,
     "fin": 1792,
-    "img": "data/portraits/louis-xvi.jpg"
+    "img": "data/portraits/louis-xvi.jpg",
+    "tl": {
+      "event": "Exécution de Louis XVI",
+      "y": 1793,
+      "m": 1
+    }
   },
   {
     "id": "louis-xviii",
@@ -309,7 +473,12 @@
     "dynastie": "Bourbons (Restauration)",
     "year": 1814,
     "fin": 1824,
-    "img": "data/portraits/louis-xviii.jpg"
+    "img": "data/portraits/louis-xviii.jpg",
+    "tl": {
+      "event": "Retour de Louis XVIII (Restauration)",
+      "y": 1814,
+      "m": 5
+    }
   },
   {
     "id": "charles-x",
@@ -317,7 +486,12 @@
     "dynastie": "Bourbons (Restauration)",
     "year": 1824,
     "fin": 1830,
-    "img": "data/portraits/charles-x.jpg"
+    "img": "data/portraits/charles-x.jpg",
+    "tl": {
+      "event": "Sacre de Charles X à Reims",
+      "y": 1825,
+      "m": 5
+    }
   },
   {
     "id": "louis-philippe-i",
@@ -325,6 +499,11 @@
     "dynastie": "Maison d'Orléans",
     "year": 1830,
     "fin": 1848,
-    "img": "data/portraits/louis-philippe-i.jpg"
+    "img": "data/portraits/louis-philippe-i.jpg",
+    "tl": {
+      "event": "Louis-Philippe, roi des Français (Trois Glorieuses)",
+      "y": 1830,
+      "m": 8
+    }
   }
 ]

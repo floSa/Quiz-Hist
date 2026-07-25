@@ -4,7 +4,11 @@
     "label": "Pyramide de Khéops",
     "year": -2560,
     "wp": "Pyramide de Khéops",
-    "img": "data/images/monuments/pyramide-kheops.jpg"
+    "img": "data/images/monuments/pyramide-kheops.jpg",
+    "tl": {
+      "event": "Achèvement de la grande pyramide de Khéops",
+      "y": -2560
+    }
   },
   {
     "id": "parthenon",
@@ -12,7 +16,11 @@
     "year": -447,
     "fin": -432,
     "wp": "Parthénon",
-    "img": "data/images/monuments/parthenon.jpg"
+    "img": "data/images/monuments/parthenon.jpg",
+    "tl": {
+      "event": "Achèvement du Parthénon",
+      "y": -432
+    }
   },
   {
     "id": "colisee",
@@ -20,7 +28,11 @@
     "year": 72,
     "fin": 80,
     "wp": "Colisée",
-    "img": "data/images/monuments/colisee.jpg"
+    "img": "data/images/monuments/colisee.jpg",
+    "tl": {
+      "event": "Inauguration du Colisée",
+      "y": 80
+    }
   },
   {
     "id": "pantheon-rome",
@@ -28,7 +40,11 @@
     "year": 118,
     "fin": 128,
     "wp": "Panthéon (Rome)",
-    "img": "data/images/monuments/pantheon-rome.jpg"
+    "img": "data/images/monuments/pantheon-rome.jpg",
+    "tl": {
+      "event": "Achèvement du Panthéon d'Hadrien",
+      "y": 128
+    }
   },
   {
     "id": "sainte-sophie",
@@ -36,7 +52,12 @@
     "year": 532,
     "fin": 537,
     "wp": "Sainte-Sophie (Constantinople)",
-    "img": "data/images/monuments/sainte-sophie.jpg"
+    "img": "data/images/monuments/sainte-sophie.jpg",
+    "tl": {
+      "event": "Consécration de Sainte-Sophie",
+      "y": 537,
+      "m": 12
+    }
   },
   {
     "id": "angkor-vat",
@@ -44,7 +65,11 @@
     "year": 1113,
     "fin": 1150,
     "wp": "Angkor Vat",
-    "img": "data/images/monuments/angkor-vat.jpg"
+    "img": "data/images/monuments/angkor-vat.jpg",
+    "tl": {
+      "event": "Achèvement d'Angkor Vat",
+      "y": 1150
+    }
   },
   {
     "id": "notre-dame",
@@ -52,7 +77,11 @@
     "year": 1163,
     "fin": 1345,
     "wp": "Cathédrale Notre-Dame de Paris",
-    "img": "data/images/monuments/notre-dame.jpg"
+    "img": "data/images/monuments/notre-dame.jpg",
+    "tl": {
+      "event": "Achèvement de Notre-Dame de Paris",
+      "y": 1345
+    }
   },
   {
     "id": "chambord",
@@ -60,7 +89,11 @@
     "year": 1519,
     "fin": 1547,
     "wp": "Château de Chambord",
-    "img": "data/images/monuments/chambord.jpg"
+    "img": "data/images/monuments/chambord.jpg",
+    "tl": {
+      "event": "François Ier lance la construction de Chambord",
+      "y": 1519
+    }
   },
   {
     "id": "taj-mahal",
@@ -68,7 +101,11 @@
     "year": 1631,
     "fin": 1653,
     "wp": "Taj Mahal",
-    "img": "data/images/monuments/taj-mahal.jpg"
+    "img": "data/images/monuments/taj-mahal.jpg",
+    "tl": {
+      "event": "Achèvement du Taj Mahal",
+      "y": 1653
+    }
   },
   {
     "id": "versailles",
@@ -76,14 +113,24 @@
     "year": 1661,
     "fin": 1682,
     "wp": "Château de Versailles",
-    "img": "data/images/monuments/versailles.jpg"
+    "img": "data/images/monuments/versailles.jpg",
+    "tl": {
+      "event": "La cour s'installe à Versailles",
+      "y": 1682,
+      "m": 5
+    }
   },
   {
     "id": "statue-liberte",
     "label": "Statue de la Liberté",
     "year": 1886,
     "wp": "Statue de la Liberté",
-    "img": "data/images/monuments/statue-liberte.jpg"
+    "img": "data/images/monuments/statue-liberte.jpg",
+    "tl": {
+      "event": "Inauguration de la statue de la Liberté",
+      "y": 1886,
+      "m": 10
+    }
   },
   {
     "id": "tour-eiffel",
@@ -91,7 +138,12 @@
     "year": 1887,
     "fin": 1889,
     "wp": "Tour Eiffel",
-    "img": "data/images/monuments/tour-eiffel.jpg"
+    "img": "data/images/monuments/tour-eiffel.jpg",
+    "tl": {
+      "event": "Inauguration de la tour Eiffel",
+      "y": 1889,
+      "m": 3
+    }
   },
   {
     "id": "empire-state",
@@ -99,7 +151,12 @@
     "year": 1930,
     "fin": 1931,
     "wp": "Empire State Building",
-    "img": "data/images/monuments/empire-state.jpg"
+    "img": "data/images/monuments/empire-state.jpg",
+    "tl": {
+      "event": "Inauguration de l'Empire State Building",
+      "y": 1931,
+      "m": 5
+    }
   },
   {
     "id": "golden-gate",
@@ -107,7 +164,12 @@
     "year": 1933,
     "fin": 1937,
     "wp": "Golden Gate Bridge",
-    "img": "data/images/monuments/golden-gate.jpg"
+    "img": "data/images/monuments/golden-gate.jpg",
+    "tl": {
+      "event": "Inauguration du Golden Gate Bridge",
+      "y": 1937,
+      "m": 5
+    }
   },
   {
     "id": "sydney",
@@ -115,7 +177,12 @@
     "year": 1959,
     "fin": 1973,
     "wp": "Opéra de Sydney",
-    "img": "data/images/monuments/sydney.jpg"
+    "img": "data/images/monuments/sydney.jpg",
+    "tl": {
+      "event": "Inauguration de l'Opéra de Sydney",
+      "y": 1973,
+      "m": 10
+    }
   },
   {
     "id": "burj-khalifa",
@@ -123,6 +190,11 @@
     "year": 2004,
     "fin": 2010,
     "wp": "Burj Khalifa",
-    "img": "data/images/monuments/burj-khalifa.jpg"
+    "img": "data/images/monuments/burj-khalifa.jpg",
+    "tl": {
+      "event": "Inauguration du Burj Khalifa",
+      "y": 2010,
+      "m": 1
+    }
   }
 ]

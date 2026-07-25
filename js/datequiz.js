@@ -6,7 +6,7 @@
 import * as store from "./store.js";
 import * as srs from "./srs.js";
 import * as settings from "./settings.js";
-import { periodLabel } from "./format.js";
+import { periodLabel, elide } from "./format.js";
 
 // --------------------------------------------------------------------------- //
 // Fonctions pures (testées dans tests/run_datequiz.mjs)
@@ -42,29 +42,53 @@ function weightedPick(items, weights, rng = Math.random) {
   return items[items.length - 1];
 }
 
-function pickCard(cards, state, skill, recent, rng = Math.random) {
+function pickCard(cards, state, skillOf, recent, rng = Math.random) {
   const recentIds = new Set((recent || []).slice(-4));
   const pref = cards.filter((c) => !recentIds.has(c.id));
   const from = pref.length ? pref : cards;
-  const weights = from.map((c) => srs.weight(store.getItem(state, skill, c.id)));
+  const weights = from.map((c) => srs.weight(store.getItem(state, skillOf(c), c.id)));
   return weightedPick(from, weights, rng);
 }
 
 // --------------------------------------------------------------------------- //
-// Fabrique un jeu de datation à partir d'un paquet de cartes { id, label, year, fin? }.
-// `periodNoun` : complément pour les cartes à intervalle (ex. "du règne de",
-// "de construction de"). Les cartes à année unique donnent « En quelle année… ».
-export function createDateGame({ key, title, sub, skill, cards, periodNoun = "de" }) {
+// Fabrique LE jeu de datation, commun à toutes les thématiques : le joueur choisit
+// les paquets qui l'intéressent (chips au-dessus du jeu, voir app.js) et les
+// cartes sont tirées dans l'union des paquets cochés. Chaque carte reste notée
+// sous la compétence de SA thématique (`date_<thème>`), pour que le tableau de
+// bord garde le détail par thème.
+//
+// `themes` : [{ key, emoji, name, cards, periodNoun }] — `periodNoun` est le
+// complément des cartes à intervalle (ex. "du règne de") ; les cartes à année
+// unique donnent « En quelle année… ».
+export function createDateGame({ key, title, themes, selection }) {
+  let selected = new Set(selection && selection.length ? selection : themes.map((t) => t.key));
+  const nounOf = Object.fromEntries(themes.map((t) => [t.key, t.periodNoun || "de"]));
+  const skillOf = (c) => `date_${c._cat}`;
+
+  const pool = () => {
+    const seen = new Set();
+    const out = [];
+    themes.forEach((t) => {
+      if (!selected.has(t.key)) return;
+      t.cards.forEach((c) => { if (!seen.has(c.id)) { seen.add(c.id); out.push(c); } });
+    });
+    return out;
+  };
+
   function build(state, recent) {
-    const card = pickCard(cards, state, skill, recent);
-    const others = cards.filter((c) => c.id !== card.id);
+    const cards = pool();
+    const card = pickCard(cards, state, skillOf, recent);
+    // Les leurres viennent du même paquet que la bonne réponse : comparer des
+    // périodes de règne à des dates de tableaux n'aurait pas de sens.
+    const sameTheme = cards.filter((c) => c._cat === card._cat && c.id !== card.id);
+    const others = sameTheme.length >= 3 ? sameTheme : cards.filter((c) => c.id !== card.id);
     const options = buildOptions(card, others, settings.difficulty());
     const ranged = card.fin && card.fin !== card.year;
     const prompt = ranged
-      ? `Quelle est la période ${periodNoun} <b>${card.label}</b> ?`
+      ? `Quelle est la période ${elide(nounOf[card._cat] || "de", card.label)}<b>${card.label}</b> ?`
       : `En quelle année : <b>${card.label}</b> ?`;
     return {
-      skill,
+      skill: skillOf(card),
       item: card.id,
       prompt,
       stimulus: card.img ? { kind: "image", value: card.img } : { kind: "text" },
@@ -75,5 +99,10 @@ export function createDateGame({ key, title, sub, skill, cards, periodNoun = "de
     };
   }
 
-  return { key, title, sub, build };
+  return {
+    key, title, build,
+    themes, themeMode: "multi",
+    selection: () => [...selected],
+    setSelection: (keys) => { if (keys.length) selected = new Set(keys); },
+  };
 }

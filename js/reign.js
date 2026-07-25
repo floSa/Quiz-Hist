@@ -46,11 +46,24 @@ function pickCard(cards, state, skill, recent, rng = Math.random) {
 }
 
 // --------------------------------------------------------------------------- //
-// `question(yearLabel)` construit l'énoncé (défaut : formulation royale).
-export function createReignGame({ key, title, sub, skill, cards, question }) {
-  const ask = question || ((y) => `Quel souverain régnait en <b>${y}</b> ?`);
+// LE jeu « qui régnait ? », commun aux thématiques de personnes (rois,
+// présidents, empereurs) : le joueur choisit UNE thématique (chips au-dessus du
+// jeu, voir app.js) — une seule à la fois, sinon deux dirigeants de deux pays
+// pourraient régner la même année et la question n'aurait plus de réponse unique.
+//
+// L'année est le vrai stimulus : elle s'affiche en grand (stimulus `year`) et
+// l'énoncé se limite à une question courte propre à la thématique — le titre du
+// jeu ne la répète plus. Les propositions portent la miniature de chaque
+// personne.
+//
+// `themes` : [{ key, emoji, name, cards, question }] — `question` est la
+// formulation courte (ex. « Qui présidait la France ? »).
+export function createReignGame({ key, title, themes, selection }) {
+  let current = themes.find((t) => t.key === (selection && selection[0])) || themes[0];
 
   function build(state, recent) {
+    const cards = current.cards;
+    const skill = `regne_${current.key}`;
     const card = pickCard(cards, state, skill, recent);
     let year = unambiguousYear(card);
     // garde-fou : si l'année choisie est couverte par un autre règne, on retombe
@@ -61,13 +74,13 @@ export function createReignGame({ key, title, sub, skill, cards, question }) {
     const distractors = pickDistractors(card, others, settings.difficulty(), 3);
     const options = [card, ...distractors]
       .sort((a, b) => a.year - b.year)
-      .map((c) => ({ id: c.id, label: c.label }));
+      .map((c) => ({ id: c.id, label: c.label, img: c.img }));
 
     return {
       skill,
       item: card.id,
-      prompt: ask(formatYear(year)),
-      stimulus: { kind: "text" },
+      prompt: current.question || "Qui régnait ?",
+      stimulus: { kind: "year", value: formatYear(year) },
       options,
       correct: card.id,
       correctLabel: card.label,
@@ -75,5 +88,10 @@ export function createReignGame({ key, title, sub, skill, cards, question }) {
     };
   }
 
-  return { key, title, sub, build };
+  return {
+    key, title, build,
+    themes, themeMode: "single",
+    selection: () => [current.key],
+    setSelection: (keys) => { current = themes.find((t) => t.key === keys[0]) || current; },
+  };
 }

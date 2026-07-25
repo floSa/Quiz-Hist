@@ -13,22 +13,24 @@ cousin dont ce projet reprend l'architecture.
 
 ## 2. État actuel
 
-**Dix thématiques** illustrées, chacune jouable en **Timeline** (placer une
-carte sur la frise) et en **Datation** (retrouver sa date) : rois de France,
-présidents de la Ve République, empereurs romains, découvertes & inventions,
-grands événements, batailles célèbres, monuments, peinture, compositeurs,
-écrivains. Rois, présidents et empereurs ont en plus un jeu **« qui régnait ? »**
-(année → personne). Une **Timeline mélangée** réunit toutes les cartes.
+**Dix thématiques** illustrées : rois de France, présidents de la République
+(IIe → Ve), empereurs romains, découvertes & inventions, grands événements,
+batailles célèbres, monuments, peinture, compositeurs, écrivains. Un jeu
+**Timeline interactif** transverse (on place les cartes sur une frise, modes mort
+subite / infini, thématiques au choix) ; chaque thématique est aussi jouable en
+**Datation** (retrouver sa date). Rois, présidents et empereurs ont en plus un
+jeu **« qui régnait ? »** (année → personne).
 
-Trois moteurs de jeu **génériques et purs** (testés) : Timeline
-([`js/timeline.js`](../js/timeline.js)), Datation
+La logique métier est **pure et testée** : helpers de frise
+([`js/timeline.js`](../js/timeline.js)) et tirages du jeu Timeline
+([`js/timeline_game.js`](../js/timeline_game.js)), Datation
 ([`js/datequiz.js`](../js/datequiz.js)) et « qui régnait ? »
 ([`js/reign.js`](../js/reign.js)). Ajouter une thématique ne demande qu'un
 fichier de données et une entrée de configuration (voir
 [ARCHITECTURE.md](ARCHITECTURE.md) §2).
 
-**Pistes** : nouvelles thématiques (explorateurs, sciences, cinéma…), mode
-« frise complète » chronométré, filtres par thème dans la Timeline mélangée.
+**Pistes** : nouvelles thématiques (explorateurs, sciences, cinéma…), Timeline
+chronométrée, score de partie persistant, glisser-déposer des cartes.
 
 ## 3. Objectifs & périmètre
 

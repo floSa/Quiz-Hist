@@ -35,23 +35,30 @@ flowchart LR
 | [`js/settings.js`](../js/settings.js) | Difficulté globale, persistée | ✅ générique |
 | [`js/app.js`](../js/app.js) | Navigation, cycle de jeu QCM, tableau de bord | ✅ générique |
 | [`js/format.js`](../js/format.js) | Formatage des années (dont « av. J.-C. »), pur | ✅ générique |
-| [`js/timeline.js`](../js/timeline.js) | Moteur du jeu Timeline (pur, testé) — voir §3bis | ✅ générique, réutilisable |
+| [`js/timeline.js`](../js/timeline.js) | Helpers de frise : trous, insertion triée (purs, testés) | ✅ générique, réutilisable |
+| [`js/timeline_game.js`](../js/timeline_game.js) | Jeu Timeline **interactif** (écran, modes, placement) — voir §3bis | ✅ écran dédié |
 | [`js/datequiz.js`](../js/datequiz.js) | Moteur du jeu Datation (pur, testé) — voir §3ter | ✅ générique, réutilisable |
 | [`js/reign.js`](../js/reign.js) | Moteur du jeu « qui régnait ? » (pur, testé) | ✅ générique, réutilisable |
-| [`js/games.js`](../js/games.js) | Assemble les jeux depuis la liste `cats` (10 thématiques) | catalogue |
+| [`js/games.js`](../js/games.js) | Assemble les 3 jeux et leurs thématiques (liste `cats`) | catalogue |
 | [`js/data.js`](../js/data.js) | Chargement des paquets (`fetch` + cache) | charge `data/*.json` |
 | [`js/learn.js`](../js/learn.js) | Page « Apprendre » (une section repliable par thème) | générique |
 
 Ajouter une thématique = un fichier `data/<thème>.json` (cartes
-`{ id, label, year, fin?, wp }`), une entrée dans `data.js` (`FILES`) et une
-dans le tableau `cats` de `games.js`. Les jeux Timeline + Datation (et, si
-`reign: true`, le jeu « qui régnait ») sont créés automatiquement, la carte est
-ajoutée à la Timeline mélangée, et la page Apprendre gagne une section. Aucun
-autre fichier à toucher.
+`{ id, label, year, fin?, wp, tl? }` — `tl` = ancrage Timeline, voir §3bis), une
+entrée dans `data.js` (`FILES`) et une dans le tableau `cats` de `games.js`. La
+thématique apparaît alors comme **chip** dans Dater (et dans « Qui régnait ? » si
+`reign: true`), devient jouable dans la Timeline (seule ou mélangée) et gagne une
+section dans Apprendre. Aucun autre fichier à toucher — et **aucun jeu de plus
+dans la nav**.
 
 ## 3. Contrat d'un jeu
 
-Un jeu est un objet ajouté au tableau `games.GAMES` :
+**Un jeu = un mécanisme, pas une thématique.** La thématique est un *filtre*
+choisi dans le jeu (chips au-dessus du plateau, sélection persistée par
+`settings.getSelection` / `setSelection`) — pas une entrée de nav de plus. D'où
+trois jeux : Timeline, Dater, Qui régnait ?
+
+Un jeu QCM est un objet ajouté au tableau `games.GAMES` :
 
 ```js
 {
@@ -59,6 +66,11 @@ Un jeu est un objet ajouté au tableau `games.GAMES` :
   title: "Titre affiché dans la nav",
   sub:   "Sous-titre optionnel",
   build(state, recent) => Question,
+  // optionnel — active les chips de thématiques (voir app.js/buildThemeBar) :
+  themes: [{ key, emoji, name, cards, … }],
+  themeMode: "multi" | "single",   // multi : au moins une cochée
+  selection() => [clés],
+  setSelection([clés]),
 }
 ```
 
@@ -69,11 +81,12 @@ connaissances faibles/en retard via `srs.weight`) et les derniers items posés
 
 ```js
 {
-  skill:   "cle_competence",      // préfixe srs, ex. "date", "personnage"
+  skill:   "cle_competence",      // préfixe srs, ex. "date_rois" (peut varier par carte)
   item:    "identifiant_item",    // la connaissance suivie, ex. "revolution_francaise"
   prompt:  "Énoncé de la question",
-  stimulus: { kind: "text" } | { kind: "image", value: "chemin_relatif" },  // ex. un portrait
-  options: [{ id, label }, ...], // QCM, 2 à 4 propositions
+  // image → affichée À CÔTÉ des réponses ; year → l'année en gros (c'est elle la question)
+  stimulus: { kind: "text" } | { kind: "image", value: "chemin" } | { kind: "year", value: "1625" },
+  options: [{ id, label, img? }, ...], // QCM, 2 à 4 propositions ; `img` = miniature
   correct: "id_de_la_bonne_option",
   explain: "précision optionnelle affichée après la réponse",
 }
@@ -89,22 +102,38 @@ Un jeu peut aussi exposer `onAnswered(question, correct)` (optionnel) pour
 réagir à l'issue d'une manche — utilisé par le jeu Timeline (§3bis) pour
 insérer la carte révélée dans la frise de session.
 
-### 3bis. Le jeu Timeline (implémentation de référence)
+### 3bis. Le jeu Timeline (interactif, écran dédié)
 
-[`js/timeline.js`](../js/timeline.js) fournit `createTimelineGame({ key,
-title, sub, skill, cards })` : à partir d'un paquet de cartes `{ id, label,
-year }`, il génère un jeu complet où on pioche une carte et on doit la placer
-dans le bon « trou » d'une frise qui se construit au fil de la session
-(pondérée par `srs.weight` : les items faibles/en retard reviennent plus
-souvent). Les options affichées sont les trous de la frise, filtrés selon la
-difficulté (`js/settings.js`) : les plus éloignés du bon trou en facile, les
-plus proches (voisins immédiats) en difficile — même logique que les
-distracteurs de quiz-trainer.
+Contrairement aux jeux QCM, la Timeline n'est **pas** dans `GAMES` et ne passe
+pas par le cycle question/réponse de `app.js` : c'est un jeu de plateau qui gère
+son propre écran (`#timeline`). [`js/timeline_game.js`](../js/timeline_game.js)
+expose `create(container, { onScore })` → `{ open() }` :
 
-Pour ajouter une nouvelle catégorie Timeline (découvertes, personnages…) :
-adapter les données au format `{ id, label, year }` dans `games.js` et
-appeler `createTimelineGame` avec une nouvelle `skill`. Rien à toucher dans
-`timeline.js` ni `app.js`.
+- **Écran de départ** : choix d'un **mode** (mort subite / infini) et d'une ou
+  plusieurs **thématiques** (lues dans `games.THEMES` ; « Toutes » coche tout).
+- **Ancrage Timeline** : le jeu exige un **événement précisément daté**, pas un
+  intervalle. Chaque carte « période » (règne, mandat, vie, monument) porte donc
+  `tl = { event, y, m? }` (le fait marquant, son année, son mois facultatif) —
+  utilisé **uniquement** ici ; les jeux Dater / Qui régnait continuent d'utiliser
+  `{ year, fin }`. `tlAnchor` / `tlKey` / `tlDateLabel` lisent cet ancrage (à
+  défaut de `tl`, la carte est déjà ponctuelle → `{ label, year }`). Le mois
+  départage deux cartes de la même année (Deschanel / Millerand, 1920) et affine
+  l'affichage (« mai 2017 »). Les événements curés sont dans
+  [`scripts/build_timeline_events.py`](../scripts/build_timeline_events.py)
+  (ré-applicable, vérifie l'absence de collision année+mois par thème).
+- **Partie** : `pickInitial` tire deux cartes (frise de départ), `pickNext`
+  pioche la carte suivante, et un clic sur un « trou » déclenche `judge` (le trou
+  est-il le bon ? via `gapFor`, ordonné par `tlKey`). En **mort subite**, la
+  première erreur termine la partie ; en **infini**, la carte mal placée est
+  remise au bon endroit avec un **voile rouge** et l'on continue jusqu'à
+  `MAX_CARDS` (50 ; au-delà de `WRAP_AT` = 25 cartes, la frise passe sur deux
+  lignes via `flex-wrap`).
+- Chaque placement est noté via `onScore(skill, item, correct)` (fourni par
+  `app.js`), avec `skill = frise_<thème>` — les cartes sont étiquetées `_cat`
+  dans `games.js` pour retrouver leur thème dans une partie mélangée.
+
+`pickInitial`, `pickNext`, `judge`, `tlAnchor`, `tlKey` et `gapFor` sont **purs**
+(testés dans [`tests/run_timeline_game.mjs`](../tests/run_timeline_game.mjs)).
 
 ### 3ter. Le jeu Datation
 

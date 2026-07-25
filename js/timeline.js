@@ -1,14 +1,8 @@
-// Moteur générique du jeu "Timeline" : on pioche une carte (roi, découverte,
-// personnage…) et on doit la placer dans le bon "trou" d'une frise qui se
-// construit au fil de la session. Réutilisable pour n'importe quel jeu de
-// cartes { id, label, year } — voir createTimelineGame() en bas de fichier.
-import * as store from "./store.js";
-import * as srs from "./srs.js";
-import * as settings from "./settings.js";
-import { formatYear, periodLabel } from "./format.js";
-
-// --------------------------------------------------------------------------- //
-// Fonctions pures (testées dans tests/run_timeline.mjs)
+// Helpers PURS de « frise » (timeline), sans état ni DOM : découpage en trous,
+// trou correct pour une année donnée, sélection des trous à afficher, insertion
+// triée. Utilisés par le jeu Timeline interactif (js/timeline_game.js) et
+// testés dans tests/run_timeline.mjs.
+import { formatYear } from "./format.js";
 
 export function gapsFor(timeline) {
   const y = (i) => formatYear(timeline[i].year);
@@ -28,9 +22,9 @@ export function correctGapIndex(timeline, year) {
   return timeline.length;
 }
 
-// Parmi tous les trous, n'en affiche que `max` (dont toujours le bon) : les
-// plus éloignés du bon trou (facile), un mélange (normal), ou les voisins
-// immédiats du bon trou (difficile — les plus piégeux).
+// Parmi tous les trous, n'en garde que `max` (dont toujours le bon) : les plus
+// éloignés du bon trou (facile), un mélange (normal), ou les voisins immédiats
+// (difficile). Conservé comme utilitaire de frise (distracteurs de type QCM).
 export function selectDisplayedGaps(gaps, correctIndex, difficulty, max = 4) {
   if (gaps.length <= max) return gaps;
   const others = gaps.filter((g) => g.index !== correctIndex);
@@ -47,68 +41,4 @@ export function insertSorted(timeline, card) {
   const next = [...timeline];
   next.splice(idx, 0, { id: card.id, label: card.label, year: card.year });
   return next;
-}
-
-function weightedPick(items, weights) {
-  const total = weights.reduce((a, b) => a + b, 0);
-  let r = Math.random() * total;
-  for (let i = 0; i < items.length; i++) {
-    r -= weights[i];
-    if (r <= 0) return items[i];
-  }
-  return items[items.length - 1];
-}
-
-function pickCard(cards, timeline, state, skill, recent) {
-  const placed = new Set(timeline.map((t) => t.id));
-  const candidates = cards.filter((c) => !placed.has(c.id));
-  if (!candidates.length) return null; // deck épuisé pour cette session
-  const recentIds = new Set((recent || []).slice(-3));
-  const pref = candidates.filter((c) => !recentIds.has(c.id));
-  const from = pref.length ? pref : candidates;
-  const weights = from.map((c) => srs.weight(store.getItem(state, skill, c.id)));
-  return weightedPick(from, weights);
-}
-
-// --------------------------------------------------------------------------- //
-// Fabrique d'un jeu Timeline à partir d'un paquet de cartes { id, label, year }.
-export function createTimelineGame({ key, title, sub, skill, cards }) {
-  let timeline = [];
-  let pendingCard = null;
-
-  function reseed() {
-    const seed = cards[Math.floor(Math.random() * cards.length)];
-    timeline = [{ id: seed.id, label: seed.label, year: seed.year }];
-  }
-
-  function build(state, recent) {
-    if (!timeline.length) reseed();
-    let card = pickCard(cards, timeline, state, skill, recent);
-    if (!card) {
-      reseed(); // frise complète pour cette session → on repart d'une nouvelle
-      card = pickCard(cards, timeline, state, skill, recent);
-    }
-    pendingCard = card;
-    const gaps = gapsFor(timeline);
-    const correctIndex = correctGapIndex(timeline, card.year);
-    const shown = selectDisplayedGaps(gaps, correctIndex, settings.difficulty());
-    return {
-      skill,
-      item: card.id,
-      prompt: `Place « <b>${card.label}</b> » sur la frise.`,
-      stimulus: card.img ? { kind: "image", value: card.img } : { kind: "text" },
-      options: shown.map((g) => ({ id: String(g.index), label: g.label })),
-      correct: String(correctIndex),
-      correctLabel: gaps[correctIndex].label,
-      explain: `${card.label} : ${periodLabel(card)}`,
-    };
-  }
-
-  function onAnswered() {
-    if (!pendingCard) return;
-    timeline = insertSorted(timeline, pendingCard);
-    pendingCard = null;
-  }
-
-  return { key, title, sub, build, onAnswered };
 }

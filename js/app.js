@@ -4,9 +4,11 @@ import * as store from "./store.js";
 import * as games from "./games.js";
 import * as learn from "./learn.js";
 import * as settings from "./settings.js";
+import * as timelineGame from "./timeline_game.js";
 
 let state = store.load();
 let gameKey = null;
+let timeline = null; // contrôleur du jeu Timeline interactif (créé à l'init)
 const recent = {};
 const session = {};
 let currentQ = null;
@@ -20,15 +22,25 @@ const $ = (id) => document.getElementById(id);
 async function init() {
   await games.ready();
   gameKey = games.GAMES[0]?.key || null;
+  timeline = timelineGame.create($("timeline"), {
+    onScore: (skill, item, correct) => store.record(state, skill, item, correct),
+  });
   buildSidebar();
-  if (gameKey) selectGame(gameKey);
-  else selectDashboard();
+  selectTimeline(); // le jeu Timeline est l'écran d'accueil
 }
 
 // --------------------------------------------------------------------------- //
 function buildSidebar() {
   const nav = $("nav");
   nav.innerHTML = "";
+
+  const tl = document.createElement("button");
+  tl.className = "nav-item nav-timeline";
+  tl.dataset.view = "timeline";
+  tl.innerHTML = `<span class="nav-title">🎴 Timeline</span><span class="nav-sub">Place les cartes sur la frise</span>`;
+  tl.onclick = selectTimeline;
+  nav.appendChild(tl);
+
   games.GAMES.forEach((g) => {
     const b = document.createElement("button");
     b.className = "nav-item";
@@ -67,15 +79,26 @@ function buildSidebar() {
     if (confirm("Effacer toute ta progression ?")) {
       store.reset();
       state = store.load();
-      gameKey ? selectGame(gameKey) : selectDashboard();
+      selectTimeline();
     }
   };
 }
 
 // --------------------------------------------------------------------------- //
+function selectTimeline() {
+  clearTimeout(advanceTimer);
+  $("game").hidden = true;
+  $("dashboard").hidden = true;
+  $("learn").hidden = true;
+  $("timeline").hidden = false;
+  document.querySelectorAll(".nav-item").forEach((b) => b.classList.toggle("active", b.dataset.view === "timeline"));
+  timeline.open();
+}
+
 function selectGame(key) {
   clearTimeout(advanceTimer);
   gameKey = key;
+  $("timeline").hidden = true;
   $("dashboard").hidden = true;
   $("learn").hidden = true;
   $("game").hidden = false;
@@ -83,7 +106,56 @@ function selectGame(key) {
   const g = games.GAMES.find((x) => x.key === key);
   $("g-title").textContent = g.title;
   $("g-sub").textContent = g.sub || "";
+  buildThemeBar(g);
   newRound();
+}
+
+// Chips de thématiques du jeu courant : « multi » (Dater — au moins une cochée)
+// ou « single » (Qui régnait — une seule à la fois). La sélection est persistée.
+function buildThemeBar(g) {
+  const bar = $("g-themes");
+  bar.innerHTML = "";
+  bar.hidden = !g.themes;
+  if (!g.themes) return;
+
+  const multi = g.themeMode === "multi";
+  const sel = new Set(g.selection());
+  const apply = () => {
+    g.setSelection([...sel]);
+    settings.setSelection(g.key, [...sel]);
+    bar.querySelectorAll("[data-theme]").forEach((x) => x.classList.toggle("active", sel.has(x.dataset.theme)));
+    if (allBtn) allBtn.classList.toggle("active", sel.size === g.themes.length);
+    newRound();
+  };
+
+  let allBtn = null;
+  if (multi) {
+    allBtn = document.createElement("button");
+    allBtn.className = "l-chip tl-theme-all" + (sel.size === g.themes.length ? " active" : "");
+    allBtn.textContent = "🌍 Toutes";
+    allBtn.onclick = () => {
+      const turnOn = sel.size < g.themes.length;
+      sel.clear();
+      if (turnOn) g.themes.forEach((t) => sel.add(t.key));
+      else sel.add(g.themes[0].key); // au moins une thématique reste cochée
+      apply();
+    };
+    bar.appendChild(allBtn);
+  }
+
+  g.themes.forEach((t) => {
+    const b = document.createElement("button");
+    b.className = "l-chip" + (sel.has(t.key) ? " active" : "");
+    b.dataset.theme = t.key;
+    b.textContent = `${t.emoji} ${t.name}`;
+    b.onclick = () => {
+      if (!multi) { sel.clear(); sel.add(t.key); }
+      else if (sel.has(t.key)) { if (sel.size > 1) sel.delete(t.key); } // jamais zéro
+      else sel.add(t.key);
+      apply();
+    };
+    bar.appendChild(b);
+  });
 }
 
 const recentOf = () => (recent[gameKey] = recent[gameKey] || []);
@@ -104,24 +176,45 @@ function newRound() {
 function renderStimulus(q) {
   $("prompt").innerHTML = q.prompt || "";
   const stim = $("stim");
+  const kind = (q.stimulus && q.stimulus.kind) || "text";
   stim.innerHTML = "";
-  if (q.stimulus && q.stimulus.kind === "image") {
+  // Image : à CÔTÉ des réponses (et non au milieu, ce qui repoussait le QCM hors
+  // de l'écran) ; année : en gros, c'est elle le vrai stimulus.
+  $("qbody").className = "qbody" + (kind === "image" ? " with-image" : "");
+  if (kind === "image") {
     const img = document.createElement("img");
     img.className = "stim-image";
     img.src = q.stimulus.value;
     stim.appendChild(img);
+  } else if (kind === "year") {
+    const y = document.createElement("div");
+    y.className = "stim-year";
+    y.textContent = q.stimulus.value;
+    stim.appendChild(y);
   }
 }
 
 function renderOptions(q) {
   const box = $("options");
   box.innerHTML = "";
-  box.className = "options";
+  const withPhoto = q.options.some((o) => o.img);
+  box.className = "options" + (withPhoto ? " with-photo" : "");
   q.options.forEach((o) => {
     const b = document.createElement("button");
-    b.className = "opt";
+    b.className = "opt" + (o.img ? " opt-photo" : "");
     b.dataset.id = o.id;
-    b.textContent = o.label;
+    if (o.img) {
+      const im = document.createElement("img");
+      im.className = "opt-thumb";
+      im.src = o.img;
+      im.alt = "";
+      b.appendChild(im);
+      const span = document.createElement("span");
+      span.textContent = o.label;
+      b.appendChild(span);
+    } else {
+      b.textContent = o.label;
+    }
     b.onclick = () => answer(o.id);
     box.appendChild(b);
   });
@@ -198,6 +291,7 @@ function renderSession() {
 async function selectLearn() {
   clearTimeout(advanceTimer);
   $("game").hidden = true;
+  $("timeline").hidden = true;
   $("dashboard").hidden = true;
   document.querySelectorAll(".nav-item").forEach((b) => b.classList.remove("active"));
   const lrn = $("learn");
@@ -208,6 +302,7 @@ async function selectLearn() {
 function selectDashboard() {
   clearTimeout(advanceTimer);
   $("game").hidden = true;
+  $("timeline").hidden = true;
   $("learn").hidden = true;
   $("dashboard").hidden = false;
   document.querySelectorAll(".nav-item").forEach((b) => b.classList.remove("active"));

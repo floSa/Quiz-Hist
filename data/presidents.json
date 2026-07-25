@@ -1,66 +1,352 @@
 [
   {
+    "id": "louis-napoleon",
+    "label": "Louis-Napoléon Bonaparte",
+    "year": 1848,
+    "fin": 1852,
+    "republique": "IIe",
+    "wp": "Napoléon III",
+    "img": "data/images/presidents/louis-napoleon.jpg",
+    "tl": {
+      "event": "Coup d'État du 2 décembre",
+      "y": 1851,
+      "m": 12
+    }
+  },
+  {
+    "id": "thiers",
+    "label": "Adolphe Thiers",
+    "year": 1871,
+    "fin": 1873,
+    "republique": "IIIe",
+    "wp": "Adolphe Thiers",
+    "img": "data/images/presidents/thiers.jpg",
+    "tl": {
+      "event": "Adolphe Thiers, premier président de la République",
+      "y": 1871,
+      "m": 8
+    }
+  },
+  {
+    "id": "mac-mahon",
+    "label": "Patrice de Mac-Mahon",
+    "year": 1873,
+    "fin": 1879,
+    "republique": "IIIe",
+    "wp": "Patrice de Mac Mahon",
+    "img": "data/images/presidents/mac-mahon.jpg",
+    "tl": {
+      "event": "Crise du 16 mai 1877",
+      "y": 1877,
+      "m": 5
+    }
+  },
+  {
+    "id": "grevy",
+    "label": "Jules Grévy",
+    "year": 1879,
+    "fin": 1887,
+    "republique": "IIIe",
+    "wp": "Jules Grévy",
+    "img": "data/images/presidents/grevy.jpg",
+    "tl": {
+      "event": "Démission de Grévy (scandale des décorations)",
+      "y": 1887,
+      "m": 12
+    }
+  },
+  {
+    "id": "sadi-carnot",
+    "label": "Sadi Carnot",
+    "year": 1887,
+    "fin": 1894,
+    "republique": "IIIe",
+    "wp": "Sadi Carnot (président)",
+    "img": "data/images/presidents/sadi-carnot.jpg",
+    "tl": {
+      "event": "Assassinat de Sadi Carnot",
+      "y": 1894,
+      "m": 6
+    }
+  },
+  {
+    "id": "casimir-perier",
+    "label": "Jean Casimir-Perier",
+    "year": 1894,
+    "fin": 1895,
+    "republique": "IIIe",
+    "wp": "Jean Casimir-Perier",
+    "img": "data/images/presidents/casimir-perier.jpg",
+    "tl": {
+      "event": "Démission surprise de Casimir-Perier",
+      "y": 1895,
+      "m": 1
+    }
+  },
+  {
+    "id": "felix-faure",
+    "label": "Félix Faure",
+    "year": 1895,
+    "fin": 1899,
+    "republique": "IIIe",
+    "wp": "Félix Faure",
+    "img": "data/images/presidents/felix-faure.jpg",
+    "tl": {
+      "event": "Mort de Félix Faure à l'Élysée",
+      "y": 1899,
+      "m": 2
+    }
+  },
+  {
+    "id": "loubet",
+    "label": "Émile Loubet",
+    "year": 1899,
+    "fin": 1906,
+    "republique": "IIIe",
+    "wp": "Émile Loubet",
+    "img": "data/images/presidents/loubet.jpg",
+    "tl": {
+      "event": "Émile Loubet gracie le capitaine Dreyfus",
+      "y": 1899,
+      "m": 9
+    }
+  },
+  {
+    "id": "fallieres",
+    "label": "Armand Fallières",
+    "year": 1906,
+    "fin": 1913,
+    "republique": "IIIe",
+    "wp": "Armand Fallières",
+    "img": "data/images/presidents/fallieres.jpg",
+    "tl": {
+      "event": "Investiture d'Armand Fallières",
+      "y": 1906,
+      "m": 2
+    }
+  },
+  {
+    "id": "poincare",
+    "label": "Raymond Poincaré",
+    "year": 1913,
+    "fin": 1920,
+    "republique": "IIIe",
+    "wp": "Raymond Poincaré",
+    "img": "data/images/presidents/poincare.jpg",
+    "tl": {
+      "event": "Poincaré appelle à l'Union sacrée",
+      "y": 1914,
+      "m": 8
+    }
+  },
+  {
+    "id": "deschanel",
+    "label": "Paul Deschanel",
+    "year": 1920,
+    "fin": 1920,
+    "republique": "IIIe",
+    "wp": "Paul Deschanel",
+    "img": "data/images/presidents/deschanel.jpg",
+    "tl": {
+      "event": "Paul Deschanel tombe d'un train",
+      "y": 1920,
+      "m": 5
+    }
+  },
+  {
+    "id": "millerand",
+    "label": "Alexandre Millerand",
+    "year": 1920,
+    "fin": 1924,
+    "republique": "IIIe",
+    "wp": "Alexandre Millerand",
+    "img": "data/images/presidents/millerand.jpg",
+    "tl": {
+      "event": "Investiture d'Alexandre Millerand",
+      "y": 1920,
+      "m": 9
+    }
+  },
+  {
+    "id": "doumergue",
+    "label": "Gaston Doumergue",
+    "year": 1924,
+    "fin": 1931,
+    "republique": "IIIe",
+    "wp": "Gaston Doumergue",
+    "img": "data/images/presidents/doumergue.jpg",
+    "tl": {
+      "event": "Investiture de Gaston Doumergue",
+      "y": 1924,
+      "m": 6
+    }
+  },
+  {
+    "id": "doumer",
+    "label": "Paul Doumer",
+    "year": 1931,
+    "fin": 1932,
+    "republique": "IIIe",
+    "wp": "Paul Doumer",
+    "img": "data/images/presidents/doumer.jpg",
+    "tl": {
+      "event": "Assassinat de Paul Doumer",
+      "y": 1932,
+      "m": 5
+    }
+  },
+  {
+    "id": "lebrun",
+    "label": "Albert Lebrun",
+    "year": 1932,
+    "fin": 1940,
+    "republique": "IIIe",
+    "wp": "Albert Lebrun",
+    "img": "data/images/presidents/lebrun.jpg",
+    "tl": {
+      "event": "Albert Lebrun cède les pleins pouvoirs à Pétain",
+      "y": 1940,
+      "m": 7
+    }
+  },
+  {
+    "id": "auriol",
+    "label": "Vincent Auriol",
+    "year": 1947,
+    "fin": 1954,
+    "republique": "IVe",
+    "wp": "Vincent Auriol",
+    "img": "data/images/presidents/auriol.jpg",
+    "tl": {
+      "event": "Vincent Auriol, premier président de la IVe République",
+      "y": 1947,
+      "m": 1
+    }
+  },
+  {
+    "id": "coty",
+    "label": "René Coty",
+    "year": 1954,
+    "fin": 1959,
+    "republique": "IVe",
+    "wp": "René Coty",
+    "img": "data/images/presidents/coty.jpg",
+    "tl": {
+      "event": "René Coty rappelle de Gaulle au pouvoir",
+      "y": 1958,
+      "m": 5
+    }
+  },
+  {
     "id": "de-gaulle",
     "label": "Charles de Gaulle",
     "year": 1959,
     "fin": 1969,
+    "republique": "Ve",
     "wp": "Charles de Gaulle",
-    "img": "data/images/presidents/de-gaulle.jpg"
+    "img": "data/images/presidents/de-gaulle.jpg",
+    "tl": {
+      "event": "Démission du général de Gaulle",
+      "y": 1969,
+      "m": 4
+    }
   },
   {
     "id": "pompidou",
     "label": "Georges Pompidou",
     "year": 1969,
     "fin": 1974,
+    "republique": "Ve",
     "wp": "Georges Pompidou",
-    "img": "data/images/presidents/pompidou.jpg"
+    "img": "data/images/presidents/pompidou.jpg",
+    "tl": {
+      "event": "Mort de Georges Pompidou à l'Élysée",
+      "y": 1974,
+      "m": 4
+    }
   },
   {
     "id": "giscard",
     "label": "Valéry Giscard d'Estaing",
     "year": 1974,
     "fin": 1981,
+    "republique": "Ve",
     "wp": "Valéry Giscard d'Estaing",
-    "img": "data/images/presidents/giscard.jpg"
+    "img": "data/images/presidents/giscard.jpg",
+    "tl": {
+      "event": "Élection de Valéry Giscard d'Estaing",
+      "y": 1974,
+      "m": 5
+    }
   },
   {
     "id": "mitterrand",
     "label": "François Mitterrand",
     "year": 1981,
     "fin": 1995,
+    "republique": "Ve",
     "wp": "François Mitterrand",
-    "img": "data/images/presidents/mitterrand.jpg"
+    "img": "data/images/presidents/mitterrand.jpg",
+    "tl": {
+      "event": "Élection de François Mitterrand (1re alternance)",
+      "y": 1981,
+      "m": 5
+    }
   },
   {
     "id": "chirac",
     "label": "Jacques Chirac",
     "year": 1995,
     "fin": 2007,
+    "republique": "Ve",
     "wp": "Jacques Chirac",
-    "img": "data/images/presidents/chirac.jpg"
+    "img": "data/images/presidents/chirac.jpg",
+    "tl": {
+      "event": "Élection de Jacques Chirac",
+      "y": 1995,
+      "m": 5
+    }
   },
   {
     "id": "sarkozy",
     "label": "Nicolas Sarkozy",
     "year": 2007,
     "fin": 2012,
+    "republique": "Ve",
     "wp": "Nicolas Sarkozy",
-    "img": "data/images/presidents/sarkozy.jpg"
+    "img": "data/images/presidents/sarkozy.jpg",
+    "tl": {
+      "event": "Élection de Nicolas Sarkozy",
+      "y": 2007,
+      "m": 5
+    }
   },
   {
     "id": "hollande",
     "label": "François Hollande",
     "year": 2012,
     "fin": 2017,
+    "republique": "Ve",
     "wp": "François Hollande",
-    "img": "data/images/presidents/hollande.jpg"
+    "img": "data/images/presidents/hollande.jpg",
+    "tl": {
+      "event": "Élection de François Hollande",
+      "y": 2012,
+      "m": 5
+    }
   },
   {
     "id": "macron",
     "label": "Emmanuel Macron",
     "year": 2017,
     "fin": 2027,
+    "republique": "Ve",
     "wp": "Emmanuel Macron",
-    "img": "data/images/presidents/macron.jpg"
+    "img": "data/images/presidents/macron.jpg",
+    "tl": {
+      "event": "Début du premier mandat d'Emmanuel Macron",
+      "y": 2017,
+      "m": 5
+    }
   }
 ]

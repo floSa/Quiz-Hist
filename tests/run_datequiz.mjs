@@ -1,7 +1,7 @@
 // Tests du moteur Datation (js/datequiz.js), fonctions pures.
 // Lancer :  node tests/run_datequiz.mjs   (ou : npm test)
 import { pickDistractors, buildOptions } from "../js/datequiz.js";
-import { periodLabel } from "../js/format.js";
+import { periodLabel, elide } from "../js/format.js";
 
 let failures = 0;
 function ok(cond, msg) {
@@ -48,6 +48,16 @@ const years = opts.map((o) => parseInt(o.label, 10));
 const sorted = [...years].every((y, i) => i === 0 || y >= years[i - 1]);
 ok(sorted, "options triées chronologiquement");
 ok(new Set(opts.map((o) => o.id)).size === 4, "pas de doublon d'option");
+
+// --- élision du « de » dans l'énoncé ---
+const N = "du règne de";
+ok(elide(N, "Henri IV") === "du règne d'", "élision devant un h muet (Henri)");
+ok(elide(N, "Émile Loubet") === "du règne d'", "élision devant une voyelle accentuée (Émile)");
+ok(elide(N, "Auguste") === "du règne d'", "élision devant une voyelle (Auguste)");
+ok(elide(N, "Louis XIV") === "du règne de ", "pas d'élision devant une consonne (Louis)");
+ok(elide(N, "Hugues Capet") === "du règne de ", "pas d'élision devant un h aspiré (Hugues)");
+ok(elide("de la vie de", "Émile Zola") === "de la vie d'", "élision sur « de la vie de »");
+ok(elide("de", "Auguste") === "d'", "élision sur le « de » seul");
 
 console.log("");
 if (failures) {
