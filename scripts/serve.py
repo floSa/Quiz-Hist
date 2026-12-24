@@ -3,14 +3,14 @@
 Évite de devoir faire Ctrl+Shift+R après chaque modif (les fichiers sont
 toujours re-téléchargés). À ne PAS utiliser en production.
 
-Lancer :  python scripts/serve.py [port]      # port par défaut : 8531
+Lancer :  python scripts/serve.py [port]      # port par défaut : 8532
 """
 
 import http.server
 import os
 import sys
 
-PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8531
+PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8532
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 os.chdir(ROOT)
 

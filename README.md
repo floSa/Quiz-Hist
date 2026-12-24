@@ -17,8 +17,8 @@ Sous Windows, double-cliquer sur `start.bat` ; sous Ubuntu ou WSL, lancer `./sta
 `file://` ne marche **pas** — les modules JS exigent http.
 
 ```bash
-python scripts/serve.py        # serveur de dev statique sans cache, port 8531
-# → http://localhost:8531
+python scripts/serve.py        # serveur de dev statique sans cache, port 8532
+# → http://localhost:8532
 ```
 
 ## Les jeux

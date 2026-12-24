@@ -167,5 +167,5 @@ quiz-trainer) ou de l'ignorer.
 ## 6. Outillage de dev
 
 - `python scripts/serve.py` : serveur statique sans cache navigateur (port
-  8531 par défaut).
+  8532 par défaut).
 - `node tests/run.mjs` (ou `npm test`) : tests du moteur `srs.js`.

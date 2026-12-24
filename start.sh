@@ -6,7 +6,7 @@ cd "$(dirname "$(readlink -f "$0")")"
 
 JEU="Quiz-Histo"
 HOTE=localhost
-PORT=8531
+PORT=8532
 
 erreur() { echo "$*" >&2; exit 1; }
 trap 'echo; echo "Jeu arrêté."; exit 0' INT TERM HUP

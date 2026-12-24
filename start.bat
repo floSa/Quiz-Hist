@@ -15,7 +15,7 @@ if not defined PYTHON (
 )
 
 rem Port pris (l'autre quiz, par exemple) : on essaie le suivant.
-set PORT=8531
+set PORT=8532
 :port
 netstat -an -p tcp | findstr /r /c:":%PORT% .* 0\.0\.0\.0:0 " >nul && set /a PORT+=1 >nul && goto port
 
