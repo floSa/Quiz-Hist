@@ -11,6 +11,8 @@ moteur de maîtrise, persistance locale, tableau de bord. Jeu phare :
 
 ## Démarrage
 
+Sous Windows, double-cliquer sur `start.bat` ; sous Ubuntu ou WSL, lancer `./start.sh`. Le jeu s'ouvre dans le navigateur ; Ctrl+C pour arrêter.
+
 **Prérequis** : Python 3 (pour le serveur de dev fourni). Ouvrir le projet en
 `file://` ne marche **pas** — les modules JS exigent http.
 
