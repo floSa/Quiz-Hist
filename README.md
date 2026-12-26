@@ -32,13 +32,13 @@ frise mélange tout.
 | 🏰 **Rois de France** | 41 rois, de Clovis Ier (481) à Louis-Philippe Ier (1830) |
 | 🇫🇷 **Présidents de la République** | 25 présidents, de Louis-Napoléon Bonaparte (IIe, 1848) à Macron (Ve) |
 | 🏛️ **Empereurs romains** | 16 empereurs, d'Auguste à Théodose Ier |
-| 🔬 **Découvertes & inventions** | de l'imprimerie (1455) au Web (1989) |
-| ⚔️ **Grands événements** | de la fondation de Rome (−753) à la chute du mur de Berlin (1989) |
-| 🛡️ **Batailles célèbres** | de Marathon (−490) au débarquement de Normandie (1944) |
+| 🔬 **Découvertes & inventions** | de l'imprimerie (1455) à l'iPhone (2007) |
+| ⚔️ **Grands événements** | de la fondation de Rome (−753) à l'arrivée de l'euro (2002) |
+| 🛡️ **Batailles célèbres** | de Marathon (−490) à la guerre des Six Jours (1967) |
 | 🕌 **Monuments & merveilles** | de la pyramide de Khéops à Burj Khalifa (construction) |
 | 🎨 **Chefs-d'œuvre de la peinture** | de Botticelli (1485) à Guernica (1937) |
 | 🎼 **Compositeurs** | de Vivaldi à Stravinsky (dates de vie) |
-| ✍️ **Écrivains** | de Cervantès à Camus (dates de vie) |
+| ✍️ **Écrivains** | de Cervantès à Simone de Beauvoir (dates de vie) |
 
 | Mode de jeu | Principe |
 |---|---|
@@ -54,7 +54,7 @@ Deux modes de Timeline :
 | Mode | Principe |
 |---|---|
 | ☠️ **Mort subite** | la première erreur arrête la partie (le bon trou est montré). |
-| ♾️ **Infini** | une carte mal placée est quand même remise au bon endroit, signalée par un voile rouge, et l'on enchaîne jusqu'à 50 cartes ; au-delà de 25, la frise passe sur deux lignes. |
+| ♾️ **Infini** | une carte mal placée est quand même remise au bon endroit, signalée par un voile rouge, et l'on enchaîne jusqu'à 50 cartes . |
 
 Chaque carte est illustrée (portrait, tableau, photo, gravure…). Pour les rois
 médiévaux sans portrait, on utilise une pièce, un sceau ou une enluminure.
@@ -81,10 +81,16 @@ lui, est interactif et transverse : il pilote son propre écran
 proposer les paquets de cartes. Voir
 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
+## Écran
+
+Sur PC, la frise, les images et les réponses prennent toute la place. Sur
+téléphone, le menu s'ouvre avec ☰, la carte à placer reste visible et la frise
+défile dessous. Les cartes sont aussi grandes que l'écran le permet.
+
 ## Tests
 
 ```bash
-node tests/run.mjs    # ou : npm test
+npm test
 ```
 
 Harnais sans dépendance pour le moteur de maîtrise `srs.js` (logique pure,
@@ -120,7 +126,7 @@ quiz-histo/
 │   ├── build_portraits.py      récupère les portraits des rois
 │   ├── build_images.py         images des autres thèmes (champ `wp`)
 │   └── build_timeline_events.py ancrage Timeline `tl` (faits marquants datés)
-├── tests/               run.mjs (srs) + run_timeline / run_datequiz / run_reign
+├── tests/               run.mjs (srs) + run_timeline / run_datequiz / run_reign / run_data
 └── docs/               CADRAGE.md, ARCHITECTURE.md
 ```
 

@@ -123,11 +123,13 @@ expose `create(container, { onScore })` → `{ open() }` :
   (ré-applicable, vérifie l'absence de collision année+mois par thème).
 - **Partie** : `pickInitial` tire deux cartes (frise de départ), `pickNext`
   pioche la carte suivante, et un clic sur un « trou » déclenche `judge` (le trou
-  est-il le bon ? via `gapFor`, ordonné par `tlKey`). En **mort subite**, la
+  est-il bon ? via `compare`). Deux faits de la même année dont on ne connaît pas
+  les mois sont acceptés dans les deux ordres. `pickNext` tire d'abord une
+  thématique, puis une carte : chacune sort autant. En **mort subite**, la
   première erreur termine la partie ; en **infini**, la carte mal placée est
   remise au bon endroit avec un **voile rouge** et l'on continue jusqu'à
-  `MAX_CARDS` (50 ; au-delà de `WRAP_AT` = 25 cartes, la frise passe sur deux
-  lignes via `flex-wrap`).
+  `MAX_CARDS` (50). `fitBoard` donne aux cartes la plus grande taille qui tient à
+  l'écran.
 - Chaque placement est noté via `onScore(skill, item, correct)` (fourni par
   `app.js`), avec `skill = frise_<thème>` — les cartes sont étiquetées `_cat`
   dans `games.js` pour retrouver leur thème dans une partie mélangée.

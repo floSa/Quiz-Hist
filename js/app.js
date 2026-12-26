@@ -19,6 +19,19 @@ const ADVANCE_KO = 2100; // ms quand c'est raté (le temps de lire la bonne rép
 
 const $ = (id) => document.getElementById(id);
 
+// Sur téléphone, le menu s'ouvre par-dessus le jeu et se referme dès qu'on choisit.
+function menu(open) {
+  document.body.classList.toggle("menu-ouvert", open);
+  $("menu-btn").setAttribute("aria-expanded", String(open));
+}
+$("menu-btn").onclick = () => menu(!document.body.classList.contains("menu-ouvert"));
+$("menu-fond").onclick = () => menu(false);
+$("nav").addEventListener("click", (e) => e.target.closest(".nav-item") && menu(false));
+function topbar(title) {
+  $("top-title").textContent = title;
+  $("top-score").textContent = "";
+}
+
 async function init() {
   await games.ready();
   gameKey = games.GAMES[0]?.key || null;
@@ -86,6 +99,7 @@ function buildSidebar() {
 
 // --------------------------------------------------------------------------- //
 function selectTimeline() {
+  topbar("🎴 Timeline");
   clearTimeout(advanceTimer);
   $("game").hidden = true;
   $("dashboard").hidden = true;
@@ -106,6 +120,7 @@ function selectGame(key) {
   const g = games.GAMES.find((x) => x.key === key);
   $("g-title").textContent = g.title;
   $("g-sub").textContent = g.sub || "";
+  topbar(g.title);
   buildThemeBar(g);
   newRound();
 }
@@ -280,8 +295,9 @@ function showFeedback(correct) {
 
 function renderSession() {
   const s = sessionOf();
+  $("top-score").textContent = s.asked ? `✅ ${s.ok}/${s.asked}${s.streak >= 3 ? ` · 🔥 ${s.streak}` : ""}` : "";
   if (!s.asked) { $("session").textContent = ""; return; }
-  let txt = `Session : ${s.ok}/${s.asked} bonnes réponses`;
+  let txt = `${s.ok}/${s.asked} bonnes réponses`;
   if (s.streak >= 3) txt += ` · 🔥 série : ${s.streak}`;
   if (s.best >= 5) txt += ` · record : ${s.best}`;
   $("session").textContent = txt;
@@ -289,6 +305,7 @@ function renderSession() {
 
 // --------------------------------------------------------------------------- //
 async function selectLearn() {
+  topbar("📚 Apprendre");
   clearTimeout(advanceTimer);
   $("game").hidden = true;
   $("timeline").hidden = true;
@@ -300,6 +317,7 @@ async function selectLearn() {
 }
 
 function selectDashboard() {
+  topbar("📊 Tableau de bord");
   clearTimeout(advanceTimer);
   $("game").hidden = true;
   $("timeline").hidden = true;
