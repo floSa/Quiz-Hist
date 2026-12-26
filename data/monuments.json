@@ -185,6 +185,18 @@
     }
   },
   {
+    "id": "centre-pompidou",
+    "label": "Centre Pompidou",
+    "year": 1971,
+    "fin": 1977,
+    "wp": "Centre national d'art et de culture Georges-Pompidou",
+    "tl": {
+      "event": "Inauguration du Centre Pompidou",
+      "y": 1977,
+      "m": 1
+    }
+  },
+  {
     "id": "burj-khalifa",
     "label": "Burj Khalifa",
     "year": 2004,

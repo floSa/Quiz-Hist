@@ -14,6 +14,17 @@
     "img": "data/images/evenements/mort-cesar.jpg"
   },
   {
+    "id": "mort-cleopatre",
+    "label": "Mort de Cléopâtre",
+    "year": -30,
+    "wp": "Cléopâtre VII",
+    "tl": {
+      "event": "Mort de Cléopâtre",
+      "y": -30,
+      "m": 8
+    }
+  },
+  {
     "id": "chute-rome",
     "label": "Chute de l'Empire romain d'Occident",
     "year": 476,
@@ -25,7 +36,12 @@
     "label": "Couronnement de Charlemagne",
     "year": 800,
     "wp": "Couronnement de Charlemagne",
-    "img": "data/images/evenements/couronnement-charlemagne.jpg"
+    "img": "data/images/evenements/couronnement-charlemagne.jpg",
+    "tl": {
+      "event": "Couronnement de Charlemagne",
+      "y": 800,
+      "m": 12
+    }
   },
   {
     "id": "hastings",
@@ -40,14 +56,35 @@
     "year": 1096,
     "fin": 1099,
     "wp": "Première croisade",
-    "img": "data/images/evenements/premiere-croisade.jpg"
+    "img": "data/images/evenements/premiere-croisade.jpg",
+    "tl": {
+      "event": "Départ de la première croisade",
+      "y": 1096,
+      "m": 8
+    }
+  },
+  {
+    "id": "jeanne-arc",
+    "label": "Jeanne d'Arc brûlée à Rouen",
+    "year": 1431,
+    "wp": "Jeanne d'Arc",
+    "tl": {
+      "event": "Jeanne d'Arc brûlée à Rouen",
+      "y": 1431,
+      "m": 5
+    }
   },
   {
     "id": "chute-constantinople",
     "label": "Chute de Constantinople",
     "year": 1453,
     "wp": "Chute de Constantinople",
-    "img": "data/images/evenements/chute-constantinople.jpg"
+    "img": "data/images/evenements/chute-constantinople.jpg",
+    "tl": {
+      "event": "Chute de Constantinople",
+      "y": 1453,
+      "m": 5
+    }
   },
   {
     "id": "amerique",
@@ -68,42 +105,83 @@
     "label": "Massacre de la Saint-Barthélemy",
     "year": 1572,
     "wp": "Massacre de la Saint-Barthélemy",
-    "img": "data/images/evenements/saint-barthelemy.jpg"
+    "img": "data/images/evenements/saint-barthelemy.jpg",
+    "tl": {
+      "event": "Massacre de la Saint-Barthélemy",
+      "y": 1572,
+      "m": 8
+    }
   },
   {
     "id": "edit-nantes",
     "label": "Édit de Nantes",
     "year": 1598,
     "wp": "Édit de Nantes",
-    "img": "data/images/evenements/edit-nantes.jpg"
+    "img": "data/images/evenements/edit-nantes.jpg",
+    "tl": {
+      "event": "Édit de Nantes",
+      "y": 1598,
+      "m": 4
+    }
   },
   {
     "id": "independance-usa",
     "label": "Indépendance des États-Unis",
     "year": 1776,
     "wp": "Déclaration d'indépendance des États-Unis",
-    "img": "data/images/evenements/independance-usa.jpg"
+    "img": "data/images/evenements/independance-usa.jpg",
+    "tl": {
+      "event": "Indépendance des États-Unis",
+      "y": 1776,
+      "m": 7
+    }
   },
   {
     "id": "revolution-francaise",
     "label": "Révolution française (prise de la Bastille)",
     "year": 1789,
     "wp": "Prise de la Bastille",
-    "img": "data/images/evenements/revolution-francaise.jpg"
+    "img": "data/images/evenements/revolution-francaise.jpg",
+    "tl": {
+      "event": "Révolution française (prise de la Bastille)",
+      "y": 1789,
+      "m": 7
+    }
+  },
+  {
+    "id": "marie-antoinette",
+    "label": "Exécution de Marie-Antoinette",
+    "year": 1793,
+    "wp": "Marie-Antoinette d'Autriche",
+    "tl": {
+      "event": "Exécution de Marie-Antoinette",
+      "y": 1793,
+      "m": 10
+    }
   },
   {
     "id": "sacre-napoleon",
     "label": "Sacre de Napoléon Ier",
     "year": 1804,
     "wp": "Sacre de Napoléon Ier",
-    "img": "data/images/evenements/sacre-napoleon.jpg"
+    "img": "data/images/evenements/sacre-napoleon.jpg",
+    "tl": {
+      "event": "Sacre de Napoléon Ier",
+      "y": 1804,
+      "m": 12
+    }
   },
   {
     "id": "waterloo",
     "label": "Bataille de Waterloo",
     "year": 1815,
     "wp": "Bataille de Waterloo",
-    "img": "data/images/evenements/waterloo.jpg"
+    "img": "data/images/evenements/waterloo.jpg",
+    "tl": {
+      "event": "Bataille de Waterloo",
+      "y": 1815,
+      "m": 6
+    }
   },
   {
     "id": "premiere-gm",
@@ -111,7 +189,12 @@
     "year": 1914,
     "fin": 1918,
     "wp": "Première Guerre mondiale",
-    "img": "data/images/evenements/premiere-gm.jpg"
+    "img": "data/images/evenements/premiere-gm.jpg",
+    "tl": {
+      "event": "Début de la Première Guerre mondiale",
+      "y": 1914,
+      "m": 7
+    }
   },
   {
     "id": "revolution-russe",
@@ -126,20 +209,134 @@
     "year": 1939,
     "fin": 1945,
     "wp": "Seconde Guerre mondiale",
-    "img": "data/images/evenements/seconde-gm.jpg"
+    "img": "data/images/evenements/seconde-gm.jpg",
+    "tl": {
+      "event": "Début de la Seconde Guerre mondiale",
+      "y": 1939,
+      "m": 9
+    }
+  },
+  {
+    "id": "vote-femmes",
+    "label": "Droit de vote accordé aux femmes en France",
+    "year": 1944,
+    "wp": "Droit de vote des femmes",
+    "tl": {
+      "event": "Droit de vote accordé aux femmes en France",
+      "y": 1944,
+      "m": 4
+    }
+  },
+  {
+    "id": "independance-inde",
+    "label": "Indépendance de l'Inde (Gandhi)",
+    "year": 1947,
+    "wp": "Mohandas Karamchand Gandhi",
+    "tl": {
+      "event": "Indépendance de l'Inde (Gandhi)",
+      "y": 1947,
+      "m": 8
+    }
+  },
+  {
+    "id": "traite-rome",
+    "label": "Traité de Rome (naissance de la CEE)",
+    "year": 1957,
+    "wp": "Traité de Rome",
+    "tl": {
+      "event": "Traité de Rome (naissance de la CEE)",
+      "y": 1957,
+      "m": 3
+    }
+  },
+  {
+    "id": "independance-algerie",
+    "label": "Indépendance de l'Algérie",
+    "year": 1962,
+    "wp": "Guerre d'Algérie",
+    "tl": {
+      "event": "Indépendance de l'Algérie",
+      "y": 1962,
+      "m": 7
+    }
+  },
+  {
+    "id": "crise-cuba",
+    "label": "Crise des missiles de Cuba",
+    "year": 1962,
+    "wp": "Crise des missiles de Cuba",
+    "tl": {
+      "event": "Crise des missiles de Cuba",
+      "y": 1962,
+      "m": 10
+    }
   },
   {
     "id": "lune",
     "label": "Premiers pas sur la Lune",
     "year": 1969,
     "wp": "Apollo 11",
-    "img": "data/images/evenements/lune.jpg"
+    "img": "data/images/evenements/lune.jpg",
+    "tl": {
+      "event": "Premiers pas sur la Lune",
+      "y": 1969,
+      "m": 7
+    }
+  },
+  {
+    "id": "loi-veil",
+    "label": "Loi Veil sur l'avortement",
+    "year": 1975,
+    "wp": "Simone Veil",
+    "tl": {
+      "event": "Loi Veil sur l'avortement",
+      "y": 1975,
+      "m": 1
+    }
   },
   {
     "id": "mur-berlin",
     "label": "Chute du mur de Berlin",
     "year": 1989,
     "wp": "Chute du mur de Berlin",
-    "img": "data/images/evenements/mur-berlin.jpg"
+    "img": "data/images/evenements/mur-berlin.jpg",
+    "tl": {
+      "event": "Chute du mur de Berlin",
+      "y": 1989,
+      "m": 11
+    }
+  },
+  {
+    "id": "mandela",
+    "label": "Nelson Mandela devient président",
+    "year": 1994,
+    "wp": "Nelson Mandela",
+    "tl": {
+      "event": "Nelson Mandela devient président",
+      "y": 1994,
+      "m": 5
+    }
+  },
+  {
+    "id": "world-trade-center",
+    "label": "Attentats du World Trade Center",
+    "year": 2001,
+    "wp": "Attentats du 11 septembre 2001",
+    "tl": {
+      "event": "Attentats du World Trade Center",
+      "y": 2001,
+      "m": 9
+    }
+  },
+  {
+    "id": "euro",
+    "label": "Premières pièces et premiers billets en euros",
+    "year": 2002,
+    "wp": "Euro",
+    "tl": {
+      "event": "Premières pièces et premiers billets en euros",
+      "y": 2002,
+      "m": 1
+    }
   }
 ]

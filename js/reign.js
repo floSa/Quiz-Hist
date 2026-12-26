@@ -70,7 +70,9 @@ export function createReignGame({ key, title, themes, selection }) {
     // sur l'année de début (toujours attribuable à cette carte en tête de liste).
     if (reigningAt(cards, year).length > 1) year = card.year;
 
-    const others = cards.filter((c) => c.id !== card.id);
+    // année de transition (François II n'a régné qu'en 1559-1560) : l'autre
+    // souverain de cette année-là serait aussi une bonne réponse, on l'écarte
+    const others = cards.filter((c) => c.id !== card.id && !reigningAt([c], year).length);
     const distractors = pickDistractors(card, others, settings.difficulty(), 3);
     const options = [card, ...distractors]
       .sort((a, b) => a.year - b.year)

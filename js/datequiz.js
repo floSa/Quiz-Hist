@@ -12,16 +12,19 @@ import { periodLabel, elide } from "./format.js";
 // Fonctions pures (testées dans tests/run_datequiz.mjs)
 
 // Choisit `count` leurres parmi `others` selon la difficulté, par distance dans
-// le temps avec la bonne carte. facile → les plus éloignés ; difficile → les
-// plus proches ; normal → un tirage aléatoire.
+// le temps avec la bonne carte. facile → parmi la moitié la plus éloignée ;
+// difficile → les plus proches ; normal → un tirage aléatoire.
 export function pickDistractors(card, others, difficulty, count = 3, rng = Math.random) {
   const byDist = [...others].sort((a, b) => Math.abs(a.year - card.year) - Math.abs(b.year - card.year));
   if (difficulty === "difficile") return byDist.slice(0, count);
-  if (difficulty === "facile") return byDist.slice(-count);
+  if (difficulty === "facile") others = byDist.slice(-Math.max(count, Math.ceil(byDist.length / 2)));
   return [...others].sort(() => rng() - 0.5).slice(0, count);
 }
 
 export function buildOptions(card, others, difficulty, rng = Math.random) {
+  // jamais deux fois la même date parmi les réponses (Austerlitz et Trafalgar : 1805)
+  const seen = new Set([periodLabel(card)]);
+  others = [...others].sort(() => rng() - 0.5).filter((c) => !seen.has(periodLabel(c)) && seen.add(periodLabel(c)));
   const distractors = pickDistractors(card, others, difficulty, 3, rng);
   // on trie sur l'année (numérique) — pas sur le libellé, sinon les dates
   // « av. J.-C. » seraient mal ordonnées.
@@ -46,7 +49,10 @@ function pickCard(cards, state, skillOf, recent, rng = Math.random) {
   const recentIds = new Set((recent || []).slice(-4));
   const pref = cards.filter((c) => !recentIds.has(c.id));
   const from = pref.length ? pref : cards;
-  const weights = from.map((c) => srs.weight(store.getItem(state, skillOf(c), c.id)));
+  // chaque thématique cochée sort autant, quel que soit son nombre de cartes
+  const size = {};
+  from.forEach((c) => (size[c._cat] = (size[c._cat] || 0) + 1));
+  const weights = from.map((c) => srs.weight(store.getItem(state, skillOf(c), c.id)) / size[c._cat]);
   return weightedPick(from, weights, rng);
 }
 
@@ -84,9 +90,12 @@ export function createDateGame({ key, title, themes, selection }) {
     const others = sameTheme.length >= 3 ? sameTheme : cards.filter((c) => c.id !== card.id);
     const options = buildOptions(card, others, settings.difficulty());
     const ranged = card.fin && card.fin !== card.year;
-    const prompt = ranged
-      ? `Quelle est la période ${elide(nounOf[card._cat] || "de", card.label)}<b>${card.label}</b> ?`
-      : `En quelle année : <b>${card.label}</b> ?`;
+    const noun = nounOf[card._cat] || "de";
+    const prompt = !ranged
+      ? `En quelle année : <b>${card.label}</b> ?`
+      : noun === "de"
+        ? `De quand à quand : <b>${card.label}</b> ?`
+        : `Quelle est la période ${elide(noun, card.label)}<b>${card.label}</b> ?`;
     return {
       skill: skillOf(card),
       item: card.id,

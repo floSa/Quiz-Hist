@@ -70,6 +70,12 @@
     "img": "data/images/peinture/impression-soleil.jpg"
   },
   {
+    "id": "berceau",
+    "label": "Le Berceau (Berthe Morisot)",
+    "year": 1872,
+    "wp": "Le Berceau (Morisot)"
+  },
+  {
     "id": "grande-jatte",
     "label": "Un dimanche à la Grande Jatte (Seurat)",
     "year": 1886,
@@ -81,7 +87,12 @@
     "label": "La Nuit étoilée (Van Gogh)",
     "year": 1889,
     "wp": "La Nuit étoilée",
-    "img": "data/images/peinture/nuit-etoilee.jpg"
+    "img": "data/images/peinture/nuit-etoilee.jpg",
+    "tl": {
+      "event": "La Nuit étoilée (Van Gogh)",
+      "y": 1889,
+      "m": 6
+    }
   },
   {
     "id": "le-cri",
@@ -97,6 +108,12 @@
     "wp": "Les Demoiselles d'Avignon"
   },
   {
+    "id": "baiser-klimt",
+    "label": "Le Baiser (Klimt)",
+    "year": 1908,
+    "wp": "Le Baiser (Klimt)"
+  },
+  {
     "id": "persistance-memoire",
     "label": "La Persistance de la mémoire (Dalí)",
     "year": 1931,
@@ -107,6 +124,11 @@
     "label": "Guernica (Picasso)",
     "year": 1937,
     "wp": "Guernica (Picasso)",
-    "img": "data/images/peinture/guernica.jpg"
+    "img": "data/images/peinture/guernica.jpg",
+    "tl": {
+      "event": "Guernica (Picasso)",
+      "y": 1937,
+      "m": 6
+    }
   }
 ]

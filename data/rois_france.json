@@ -43,9 +43,9 @@
     "fin": 814,
     "img": "data/portraits/charlemagne.jpg",
     "tl": {
-      "event": "Couronnement impérial de Charlemagne",
-      "y": 800,
-      "m": 12
+      "event": "Avènement de Charlemagne",
+      "y": 768,
+      "m": 10
     }
   },
   {

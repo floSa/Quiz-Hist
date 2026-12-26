@@ -158,8 +158,9 @@
     "wp": "Claude Debussy",
     "img": "data/images/compositeurs/debussy.jpg",
     "tl": {
-      "event": "Prélude à l'après-midi d'un faune",
-      "y": 1894
+      "event": "Création du Prélude à l'après-midi d'un faune (Debussy)",
+      "y": 1894,
+      "m": 12
     }
   },
   {

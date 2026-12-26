@@ -24,7 +24,6 @@ import * as games from "./games.js";
 import { formatYear } from "./format.js";
 
 export const MAX_CARDS = 50; // plafond du mode infini ("une cinquantaine")
-export const WRAP_AT = 25; // au-delà, la frise passe sur deux lignes (cartes compactes)
 
 const MOIS = ["janvier", "février", "mars", "avril", "mai", "juin",
   "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
@@ -51,11 +50,18 @@ export function tlDateLabel(card) {
   return a.m ? `${MOIS[a.m - 1]} ${formatYear(a.y)}` : formatYear(a.y);
 }
 
-// Trou correct pour insérer `card` dans une frise triée par tlKey.
+// Avant (< 0), après (> 0) ou indécidable (0) : même année, et pas de mois connu
+// pour les deux.
+export function compare(a, b) {
+  const A = tlAnchor(a), B = tlAnchor(b);
+  return A.y - B.y || (A.m && B.m ? A.m - B.m : 0);
+}
+
+// Un trou correct pour insérer `card` dans une frise triée : juste avant la
+// première carte sûrement plus récente.
 export function gapFor(timeline, card) {
-  const k = tlKey(card);
-  for (let i = 0; i < timeline.length; i++) if (k < tlKey(timeline[i])) return i;
-  return timeline.length;
+  const i = timeline.findIndex((t) => compare(card, t) < 0);
+  return i < 0 ? timeline.length : i;
 }
 
 // Deux cartes distinctes tirées au hasard, triées chronologiquement : la frise
@@ -70,15 +76,24 @@ export function pickInitial(cards, rng = Math.random) {
 // Une carte au hasard parmi celles pas encore posées (null si le paquet est
 // épuisé).
 export function pickNext(cards, placedIds, rng = Math.random) {
-  const left = cards.filter((c) => !placedIds.has(c.id));
+  let left = cards.filter((c) => !placedIds.has(c.id));
   if (!left.length) return null;
+  // la thématique d'abord : sinon les 41 rois sortent trois fois plus souvent que
+  // les peintures
+  const cats = [...new Set(left.map((c) => c._cat))];
+  const cat = cats[Math.floor(rng() * cats.length)];
+  left = left.filter((c) => c._cat === cat);
   return left[Math.floor(rng() * left.length)];
 }
 
-// Verdict d'un placement : le trou choisi est-il le bon ?
+// Verdict d'un placement : rien de plus récent avant, rien de plus ancien après.
+// Entre deux faits de la même année qu'on ne sait pas départager, les deux ordres
+// sont donc bons ; la carte reste là où le joueur l'a mise.
 export function judge(timeline, gapIndex, card) {
-  const correctGap = gapFor(timeline, card);
-  return { correct: gapIndex === correctGap, correctGap };
+  const correct =
+    timeline.slice(0, gapIndex).every((t) => compare(t, card) <= 0) &&
+    timeline.slice(gapIndex).every((t) => compare(t, card) >= 0);
+  return { correct, correctGap: correct ? gapIndex : gapFor(timeline, card) };
 }
 
 // --------------------------------------------------------------------------- //
@@ -271,7 +286,7 @@ export function create(container, { onScore } = {}) {
     if (!S.over && S.pending) view.appendChild(pendingCard(S.pending));
 
     // Frise
-    const board = el("div", "tl-board" + (S.timeline.length > WRAP_AT ? " compact" : ""));
+    const board = el("div", "tl-board");
     const reveal = fx.reveal;
     for (let i = 0; i <= S.timeline.length; i++) {
       const gap = el("button", "tl-gap", '<span class="tl-plus">+</span>');
@@ -289,7 +304,28 @@ export function create(container, { onScore } = {}) {
     // Pied : feedback / fin de partie
     view.appendChild(footer(fx));
     container.appendChild(view);
+    fitBoard();
+    const seen = board.querySelector(".gap-correct, .just-ok, .just-ko");
+    if (seen) seen.scrollIntoView({ block: "center" });
   }
+
+  // Cartes aussi grandes que possible tant que toute la frise tient à l'écran ;
+  // en dessous de la taille mini, la frise défile (la carte à placer reste fixe).
+  function fitBoard() {
+    const board = container.querySelector(".tl-board");
+    if (!board) return;
+    const n = S.timeline.length;
+    const gap = matchMedia("(pointer: coarse)").matches ? 34 : 28;
+    const min = innerWidth <= 900 ? 84 : 104;
+    let w = 300;
+    for (; w > min; w -= 4) {
+      const perRow = Math.floor((board.clientWidth - gap - 8) / (w + gap + 6));
+      if (perRow >= 1 && Math.ceil(n / perRow) * (w * 1.36 + 34) <= board.clientHeight) break;
+    }
+    board.style.setProperty("--w", `${w}px`);
+    board.style.setProperty("--g", `${gap}px`);
+  }
+  window.addEventListener("resize", fitBoard);
 
   function imageOrPlaceholder(card, cls) {
     if (card.img) {

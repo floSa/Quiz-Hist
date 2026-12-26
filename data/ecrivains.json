@@ -37,6 +37,18 @@
     }
   },
   {
+    "id": "la-fayette",
+    "label": "Madame de La Fayette",
+    "year": 1634,
+    "fin": 1693,
+    "wp": "Madame de La Fayette",
+    "tl": {
+      "event": "Mme de La Fayette publie La Princesse de Clèves",
+      "y": 1678,
+      "m": 3
+    }
+  },
+  {
     "id": "racine",
     "label": "Jean Racine",
     "year": 1639,
@@ -85,6 +97,18 @@
     }
   },
   {
+    "id": "austen",
+    "label": "Jane Austen",
+    "year": 1775,
+    "fin": 1817,
+    "wp": "Jane Austen",
+    "tl": {
+      "event": "Jane Austen publie Orgueil et Préjugés",
+      "y": 1813,
+      "m": 1
+    }
+  },
+  {
     "id": "balzac",
     "label": "Honoré de Balzac",
     "year": 1799,
@@ -106,6 +130,17 @@
     "tl": {
       "event": "Hugo publie Les Misérables",
       "y": 1862
+    }
+  },
+  {
+    "id": "sand",
+    "label": "George Sand",
+    "year": 1804,
+    "fin": 1876,
+    "wp": "George Sand",
+    "tl": {
+      "event": "George Sand publie La Mare au diable",
+      "y": 1846
     }
   },
   {
@@ -168,6 +203,29 @@
       "event": "Proust publie Du côté de chez Swann",
       "y": 1913,
       "m": 11
+    }
+  },
+  {
+    "id": "yourcenar",
+    "label": "Marguerite Yourcenar",
+    "year": 1903,
+    "fin": 1987,
+    "wp": "Marguerite Yourcenar",
+    "tl": {
+      "event": "Yourcenar, première femme élue à l'Académie française",
+      "y": 1980,
+      "m": 3
+    }
+  },
+  {
+    "id": "beauvoir",
+    "label": "Simone de Beauvoir",
+    "year": 1908,
+    "fin": 1986,
+    "wp": "Simone de Beauvoir",
+    "tl": {
+      "event": "Simone de Beauvoir publie Le Deuxième Sexe",
+      "y": 1949
     }
   },
   {

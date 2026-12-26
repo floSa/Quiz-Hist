@@ -42,6 +42,18 @@
     "img": "data/images/decouvertes/pile-electrique.jpg"
   },
   {
+    "id": "locomotive",
+    "label": "Locomotive à vapeur (Stephenson)",
+    "year": 1825,
+    "wp": "Locomotive à vapeur",
+    "img": "data/images/decouvertes/locomotive.jpg",
+    "tl": {
+      "event": "Locomotive à vapeur (Stephenson)",
+      "y": 1825,
+      "m": 9
+    }
+  },
+  {
     "id": "photographie",
     "label": "Photographie (Niépce)",
     "year": 1826,
@@ -49,11 +61,10 @@
     "img": "data/images/decouvertes/photographie.jpg"
   },
   {
-    "id": "locomotive",
-    "label": "Locomotive à vapeur (Stephenson)",
-    "year": 1825,
-    "wp": "Locomotive à vapeur",
-    "img": "data/images/decouvertes/locomotive.jpg"
+    "id": "ada-lovelace",
+    "label": "Premier programme informatique (Ada Lovelace)",
+    "year": 1843,
+    "wp": "Ada Lovelace"
   },
   {
     "id": "evolution",
@@ -67,7 +78,12 @@
     "label": "Téléphone (Bell)",
     "year": 1876,
     "wp": "Téléphone",
-    "img": "data/images/decouvertes/telephone.jpg"
+    "img": "data/images/decouvertes/telephone.jpg",
+    "tl": {
+      "event": "Téléphone (Bell)",
+      "y": 1876,
+      "m": 3
+    }
   },
   {
     "id": "ampoule",
@@ -88,7 +104,12 @@
     "label": "Rayons X (Röntgen)",
     "year": 1895,
     "wp": "Rayon X",
-    "img": "data/images/decouvertes/rayons-x.jpg"
+    "img": "data/images/decouvertes/rayons-x.jpg",
+    "tl": {
+      "event": "Rayons X (Röntgen)",
+      "y": 1895,
+      "m": 11
+    }
   },
   {
     "id": "radioactivite",
@@ -96,6 +117,17 @@
     "year": 1896,
     "wp": "Radioactivité",
     "img": "data/images/decouvertes/radioactivite.jpg"
+  },
+  {
+    "id": "radium",
+    "label": "Découverte du radium (Marie Curie)",
+    "year": 1898,
+    "wp": "Marie Curie",
+    "tl": {
+      "event": "Découverte du radium (Marie Curie)",
+      "y": 1898,
+      "m": 12
+    }
   },
   {
     "id": "avion",
@@ -116,7 +148,12 @@
     "label": "Pénicilline (Fleming)",
     "year": 1928,
     "wp": "Pénicilline",
-    "img": "data/images/decouvertes/penicilline.jpg"
+    "img": "data/images/decouvertes/penicilline.jpg",
+    "tl": {
+      "event": "Pénicilline (Fleming)",
+      "y": 1928,
+      "m": 9
+    }
   },
   {
     "id": "adn",
@@ -126,10 +163,54 @@
     "img": "data/images/decouvertes/adn.jpg"
   },
   {
+    "id": "spoutnik",
+    "label": "Premier satellite artificiel (Spoutnik)",
+    "year": 1957,
+    "wp": "Spoutnik 1",
+    "tl": {
+      "event": "Premier satellite artificiel (Spoutnik)",
+      "y": 1957,
+      "m": 10
+    }
+  },
+  {
+    "id": "gagarine",
+    "label": "Premier homme dans l'espace (Gagarine)",
+    "year": 1961,
+    "wp": "Youri Gagarine",
+    "tl": {
+      "event": "Premier homme dans l'espace (Gagarine)",
+      "y": 1961,
+      "m": 4
+    }
+  },
+  {
+    "id": "greffe-coeur",
+    "label": "Première greffe du cœur (Barnard)",
+    "year": 1967,
+    "wp": "Christiaan Barnard",
+    "tl": {
+      "event": "Première greffe du cœur (Barnard)",
+      "y": 1967,
+      "m": 12
+    }
+  },
+  {
     "id": "web",
     "label": "Naissance du Web (Berners-Lee)",
     "year": 1989,
     "wp": "World Wide Web",
-    "img": "data/images/decouvertes/web.jpg"
+    "img": "data/images/decouvertes/web.jpg",
+    "tl": {
+      "event": "Naissance du Web (Berners-Lee)",
+      "y": 1989,
+      "m": 3
+    }
+  },
+  {
+    "id": "iphone",
+    "label": "Premier iPhone (Apple)",
+    "year": 2007,
+    "wp": "IPhone (1re génération)"
   }
 ]

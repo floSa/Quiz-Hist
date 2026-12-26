@@ -22,7 +22,7 @@
     "wp": "Adolphe Thiers",
     "img": "data/images/presidents/thiers.jpg",
     "tl": {
-      "event": "Adolphe Thiers, premier président de la République",
+      "event": "Thiers, premier président de la IIIe République",
       "y": 1871,
       "m": 8
     }
@@ -36,7 +36,7 @@
     "wp": "Patrice de Mac Mahon",
     "img": "data/images/presidents/mac-mahon.jpg",
     "tl": {
-      "event": "Crise du 16 mai 1877",
+      "event": "Mac-Mahon renvoie son gouvernement républicain (crise du 16 mai)",
       "y": 1877,
       "m": 5
     }

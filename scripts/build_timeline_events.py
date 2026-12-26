@@ -33,7 +33,7 @@ EVENTS = {
     "clovis-i": ("Baptême de Clovis à Reims", 496, None),
     "dagobert-i": ("Avènement de Dagobert Ier", 629, None),
     "pepin-le-bref": ("Sacre de Pépin le Bref", 751, None),
-    "charlemagne": ("Couronnement impérial de Charlemagne", 800, 12),
+    "charlemagne": ("Avènement de Charlemagne", 768, 10),
     "louis-i-le-pieux": ("Avènement de Louis Ier le Pieux", 814, None),
     "charles-ii-le-chauve": ("Avènement de Charles II le Chauve", 843, None),
     "hugues-capet": ("Sacre de Hugues Capet", 987, None),
@@ -121,7 +121,7 @@ EVENTS = {
     "wagner": ("Premier festival de Bayreuth", 1876, 8),
     "brahms": ("Création de la 1re symphonie de Brahms", 1876, 11),
     "tchaikovski": ("Création du Lac des cygnes", 1877, 3),
-    "debussy": ("Prélude à l'après-midi d'un faune", 1894, None),
+    "debussy": ("Création du Prélude à l'après-midi d'un faune (Debussy)", 1894, 12),
     "ravel": ("Création du Boléro de Ravel", 1928, 11),
     "stravinsky": ("Création du Sacre du printemps (scandale)", 1913, 5),
 
@@ -144,8 +144,8 @@ EVENTS = {
 
     # --- Présidents de la République (fait PERSONNEL : élection, mort, acte) - #
     "louis-napoleon": ("Coup d'État du 2 décembre", 1851, 12),
-    "thiers": ("Adolphe Thiers, premier président de la République", 1871, 8),
-    "mac-mahon": ("Crise du 16 mai 1877", 1877, 5),
+    "thiers": ("Thiers, premier président de la IIIe République", 1871, 8),
+    "mac-mahon": ("Mac-Mahon renvoie son gouvernement républicain (crise du 16 mai)", 1877, 5),
     "grevy": ("Démission de Grévy (scandale des décorations)", 1887, 12),
     "sadi-carnot": ("Assassinat de Sadi Carnot", 1894, 6),
     "casimir-perier": ("Démission surprise de Casimir-Perier", 1895, 1),
