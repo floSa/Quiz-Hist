@@ -22,7 +22,8 @@
       "event": "Mort de Cléopâtre",
       "y": -30,
       "m": 8
-    }
+    },
+    "img": "data/images/evenements/mort-cleopatre.jpg"
   },
   {
     "id": "chute-rome",
@@ -72,7 +73,8 @@
       "event": "Jeanne d'Arc brûlée à Rouen",
       "y": 1431,
       "m": 5
-    }
+    },
+    "img": "data/images/evenements/jeanne-arc.jpg"
   },
   {
     "id": "chute-constantinople",
@@ -157,7 +159,8 @@
       "event": "Exécution de Marie-Antoinette",
       "y": 1793,
       "m": 10
-    }
+    },
+    "img": "data/images/evenements/marie-antoinette.jpg"
   },
   {
     "id": "sacre-napoleon",
@@ -225,7 +228,8 @@
       "event": "Droit de vote accordé aux femmes en France",
       "y": 1944,
       "m": 4
-    }
+    },
+    "img": "data/images/evenements/vote-femmes.jpg"
   },
   {
     "id": "independance-inde",
@@ -236,7 +240,8 @@
       "event": "Indépendance de l'Inde (Gandhi)",
       "y": 1947,
       "m": 8
-    }
+    },
+    "img": "data/images/evenements/independance-inde.jpg"
   },
   {
     "id": "traite-rome",
@@ -258,7 +263,8 @@
       "event": "Indépendance de l'Algérie",
       "y": 1962,
       "m": 7
-    }
+    },
+    "img": "data/images/evenements/independance-algerie.jpg"
   },
   {
     "id": "crise-cuba",
@@ -269,7 +275,8 @@
       "event": "Crise des missiles de Cuba",
       "y": 1962,
       "m": 10
-    }
+    },
+    "img": "data/images/evenements/crise-cuba.jpg"
   },
   {
     "id": "lune",
@@ -292,7 +299,8 @@
       "event": "Loi Veil sur l'avortement",
       "y": 1975,
       "m": 1
-    }
+    },
+    "img": "data/images/evenements/loi-veil.jpg"
   },
   {
     "id": "mur-berlin",
@@ -315,7 +323,8 @@
       "event": "Nelson Mandela devient président",
       "y": 1994,
       "m": 5
-    }
+    },
+    "img": "data/images/evenements/mandela.jpg"
   },
   {
     "id": "world-trade-center",
@@ -326,7 +335,8 @@
       "event": "Attentats du World Trade Center",
       "y": 2001,
       "m": 9
-    }
+    },
+    "img": "data/images/evenements/world-trade-center.jpg"
   },
   {
     "id": "euro",
@@ -337,6 +347,7 @@
       "event": "Premières pièces et premiers billets en euros",
       "y": 2002,
       "m": 1
-    }
+    },
+    "img": "data/images/evenements/euro.jpg"
   }
 ]

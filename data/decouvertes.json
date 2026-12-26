@@ -64,7 +64,8 @@
     "id": "ada-lovelace",
     "label": "Premier programme informatique (Ada Lovelace)",
     "year": 1843,
-    "wp": "Ada Lovelace"
+    "wp": "Ada Lovelace",
+    "img": "data/images/decouvertes/ada-lovelace.jpg"
   },
   {
     "id": "evolution",
@@ -127,7 +128,8 @@
       "event": "Découverte du radium (Marie Curie)",
       "y": 1898,
       "m": 12
-    }
+    },
+    "img": "data/images/decouvertes/radium.jpg"
   },
   {
     "id": "avion",
@@ -171,7 +173,8 @@
       "event": "Premier satellite artificiel (Spoutnik)",
       "y": 1957,
       "m": 10
-    }
+    },
+    "img": "data/images/decouvertes/spoutnik.jpg"
   },
   {
     "id": "gagarine",
@@ -182,7 +185,8 @@
       "event": "Premier homme dans l'espace (Gagarine)",
       "y": 1961,
       "m": 4
-    }
+    },
+    "img": "data/images/decouvertes/gagarine.jpg"
   },
   {
     "id": "greffe-coeur",
@@ -193,7 +197,8 @@
       "event": "Première greffe du cœur (Barnard)",
       "y": 1967,
       "m": 12
-    }
+    },
+    "img": "data/images/decouvertes/greffe-coeur.jpg"
   },
   {
     "id": "web",
@@ -211,6 +216,7 @@
     "id": "iphone",
     "label": "Premier iPhone (Apple)",
     "year": 2007,
-    "wp": "IPhone (1re génération)"
+    "wp": "IPhone (1re génération)",
+    "img": "data/images/decouvertes/iphone.jpg"
   }
 ]

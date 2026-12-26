@@ -194,7 +194,8 @@
       "event": "Inauguration du Centre Pompidou",
       "y": 1977,
       "m": 1
-    }
+    },
+    "img": "data/images/monuments/centre-pompidou.jpg"
   },
   {
     "id": "burj-khalifa",

@@ -90,7 +90,8 @@
       "event": "Bataille de Valmy",
       "y": 1792,
       "m": 9
-    }
+    },
+    "img": "data/images/batailles/valmy.jpg"
   },
   {
     "id": "austerlitz",
@@ -125,7 +126,8 @@
       "event": "Bataille de la Marne",
       "y": 1914,
       "m": 9
-    }
+    },
+    "img": "data/images/batailles/marne.jpg"
   },
   {
     "id": "verdun",
@@ -143,7 +145,8 @@
       "event": "Attaque de Pearl Harbor",
       "y": 1941,
       "m": 12
-    }
+    },
+    "img": "data/images/batailles/pearl-harbor.jpg"
   },
   {
     "id": "stalingrad",
@@ -179,7 +182,8 @@
       "event": "Chute de Diên Biên Phu",
       "y": 1954,
       "m": 5
-    }
+    },
+    "img": "data/images/batailles/dien-bien-phu.jpg"
   },
   {
     "id": "six-jours",
@@ -190,6 +194,7 @@
       "event": "Guerre des Six Jours",
       "y": 1967,
       "m": 6
-    }
+    },
+    "img": "data/images/batailles/six-jours.jpg"
   }
 ]

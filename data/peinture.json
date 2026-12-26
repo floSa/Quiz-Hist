@@ -73,7 +73,8 @@
     "id": "berceau",
     "label": "Le Berceau (Berthe Morisot)",
     "year": 1872,
-    "wp": "Le Berceau (Morisot)"
+    "wp": "Le Berceau (Morisot)",
+    "img": "data/images/peinture/berceau.jpg"
   },
   {
     "id": "grande-jatte",
@@ -111,7 +112,8 @@
     "id": "baiser-klimt",
     "label": "Le Baiser (Klimt)",
     "year": 1908,
-    "wp": "Le Baiser (Klimt)"
+    "wp": "Le Baiser (Klimt)",
+    "img": "data/images/peinture/baiser-klimt.jpg"
   },
   {
     "id": "persistance-memoire",

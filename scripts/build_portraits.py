@@ -1,13 +1,12 @@
 """Télécharge un portrait (ou pièce/sceau à défaut) pour chaque roi de France,
 depuis Wikimedia Commons via l'API MediaWiki `pageimages` de Wikipédia FR.
 
-- N'utilise que la bibliothèque standard de Python.
 - Écrit les vignettes dans data/portraits/<id>.jpg et ajoute le champ `img`
   (chemin relatif) à data/rois_france.json.
 - Les images proviennent de Wikimedia Commons (licences libres variées, voir
   chaque fichier sur Commons). Attribution : voir README.
 
-Lancer :  python scripts/build_portraits.py
+Lancer :  uv run --no-project --with pillow python scripts/build_portraits.py
 """
 
 import json
@@ -15,12 +14,15 @@ import os
 import time
 import urllib.parse
 import urllib.request
+from io import BytesIO
+
+from PIL import Image
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 DATA = os.path.join(ROOT, "data", "rois_france.json")
 OUTDIR = os.path.join(ROOT, "data", "portraits")
-UA = {"User-Agent": "quiz-histo/0.1 (personal revision app; local dev)"}
-THUMB = 320
+UA = {"User-Agent": "quiz-histo/0.1"}
+THUMB = 960  # puis réduit à 800 px : net même en grand écran
 
 # id du roi -> titre de l'article Wikipédia FR (avec désambiguïsation au besoin).
 TITLES = {
@@ -74,7 +76,11 @@ def download(src, dest, tries=5):
         try:
             req = urllib.request.Request(src, headers=UA)
             with urllib.request.urlopen(req, timeout=60) as resp:
-                open(dest, "wb").write(resp.read())
+                img = Image.open(BytesIO(resp.read())).convert("RGBA")
+            page = Image.new("RGBA", img.size, "white")
+            page.alpha_composite(img)  # schémas transparents : fond blanc
+            page.thumbnail((800, 800))
+            page.convert("RGB").save(dest, "JPEG", quality=80, optimize=True)
             return
         except urllib.error.HTTPError as e:
             if e.code == 429 and attempt < tries - 1:
