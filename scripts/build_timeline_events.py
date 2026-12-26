@@ -99,7 +99,7 @@ EVENTS = {
     "angkor-vat": ("Achèvement d'Angkor Vat", 1150, None),
     "notre-dame": ("Achèvement de Notre-Dame de Paris", 1345, None),
     "chambord": ("François Ier lance la construction de Chambord", 1519, None),
-    "taj-mahal": ("Achèvement du Taj Mahal", 1653, None),
+    "taj-mahal": ("Achèvement du Taj Mahal", 1648, None),
     "versailles": ("La cour s'installe à Versailles", 1682, 5),
     "statue-liberte": ("Inauguration de la statue de la Liberté", 1886, 10),
     "tour-eiffel": ("Inauguration de la tour Eiffel", 1889, 3),

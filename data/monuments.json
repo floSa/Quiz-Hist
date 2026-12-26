@@ -99,12 +99,12 @@
     "id": "taj-mahal",
     "label": "Taj Mahal",
     "year": 1631,
-    "fin": 1653,
+    "fin": 1648,
     "wp": "Taj Mahal",
     "img": "data/images/monuments/taj-mahal.jpg",
     "tl": {
       "event": "Achèvement du Taj Mahal",
-      "y": 1653
+      "y": 1648
     }
   },
   {
